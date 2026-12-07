@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Turns the daily price files (tcg.py) into reel data: data/concepts/<key>.json.
+Every concept says which template renders it (make_reels.py). Raw (ungraded) TCGplayer market prices.
+
+  python3 concepts.py            -> all concepts
+  python3 concepts.py 151-movers -> one
+"""
+import json, re, statistics, subprocess, sys, time
+from datetime import date, timedelta
+from pathlib import Path
+import tcg
+
+R = Path(__file__).parent
+OUTD = R / "data" / "concepts"; OUTD.mkdir(parents=True, exist_ok=True)
+IMG = R / "site" / "img"; IMG.mkdir(parents=True, exist_ok=True)
+MIN_PRICE = 5.0
+
+_days = {}
+def day(d):
+    if d not in _days: _days[d] = tcg.load_day(d)
+    return _days[d]
+
+def days(): return tcg.available_days()
+
+def price_on(key, d, spread=1):
+    """Median market price over the available days within +-spread of d (damps one-day blips)."""
+    ds = [x for x in days() if abs((date.fromisoformat(x) - date.fromisoformat(d)).days) <= spread]
+    v = [day(x).get(key) for x in ds if day(x) and day(x).get(key)]
+    return statistics.median(v) if v else None
+
+def series(key, start):
+    return [(d, day(d)[key]) for d in days() if d >= start and day(d) and day(d).get(key)]
+
+def group_index(cat):
+    return {g["groupId"]: g for g in tcg.groups(cat)}
+
+_prod = {}
+def prod(cat, gid):
+    k = (cat, gid)
+    if k not in _prod: _prod[k] = tcg.products(cat, gid); time.sleep(0.15)
+    return _prod[k]
+
+def meta(key):
+    cat, pid, sub = key.split("/", 2)
+    return cat, int(pid), sub
+
+def pid_group(cat):
+    f = R / "cache" / "products" / f"pidmap-{cat}.json"
+    if not f.exists(): tcg.build_pidmap(days()[-1])
+    return {int(k): v for k, v in json.loads(f.read_text()).items()}
+
+def candidates(cat, gids=None, name=None, period=30, min_price=MIN_PRICE):
+    last = days()[-1]
+    start = (date.fromisoformat(last) - timedelta(days=period)).isoformat()
+    today = day(last)
+    pg = pid_group(cat)
+    gi = group_index(cat)
+    out = []
+    for key, v in today.items():
+        c, pid, sub = meta(key)
+        if c != cat or v < min_price: continue
+        gid = pg.get(pid)
+        if gid is None or (gids and gid not in gids): continue
+        p = prod(cat, gid).get(pid)
+        if not p or p["sealed"]: continue
+        if name and not re.search(name, p["name"], re.I): continue
+        now = price_on(key, last, 3); then = price_on(key, start, 3)
+        if not now or not then or then < min_price * 0.5 or now < min_price: continue
+        pts = [day(d).get(key) for d in days() if d >= start and day(d)]
+        if sum(1 for x in pts if x) < 20: continue          # needs steady daily prices
+        sub_lbl = "" if sub in ("Normal", "Holofoil") else f" ({sub.replace('Reverse Holofoil', 'Reverse Holo')})"
+        out.append(dict(key=key, pid=pid, cat=cat, name=clean(p["fullname"]) + sub_lbl, set=set_name(gi[gid]["name"]),
+                        num=p["num"], rarity=p["rarity"], img=p["img"], price=round(now, 2), from_=round(then, 2),
+                        chg=round((now - then) / then * 100, 1)))
+    return out
+
+def clean(n):
+    n = re.sub(r"\s*-\s*[A-Z]*\d+[a-z]?/[A-Z]*\d+", "", n)
+    n = re.sub(r"\s*-\s*[A-Z]{0,4}\d{2,4}[a-z]?$", "", n)
+    n = re.sub(r"\s*\((?:Full Art|Secret|Alternate Art|Borderless)\)$", lambda m: m.group(0), n)
+    return n.strip()
+
+def set_name(s): return re.sub(r"^(SV\d+[a-z]?|SWSH\d+|ME\d+|SV|ME|MEE|OP\d+|EB\d+|ST\d+|FB\d+|FS\d+):\s*", "", s)
+
+def op_img(c):
+    """TCGplayer's One Piece scans are stamped SAMPLE: use the official card list art instead."""
+    alt = re.search(r"Parallel|Alternate Art", c["name"])
+    return f"https://en.onepiece-cardgame.com/images/cardlist/card/{c['num']}{'_p1' if alt else ''}.png"
+
+def localize(c):
+    f = IMG / f"{c['cat']}-{c['pid']}.{'png' if c['cat'] == '68' else 'jpg'}"
+    if not f.exists():
+        url = op_img(c) if c["cat"] == "68" else c["img"]
+        subprocess.run(["curl", "-sfL", "--max-time", "60", "-A", "Mozilla/5.0", "-o", str(f), url])
+    c["imgl"] = f"img/{f.name}"
+    return c
+
+def finish(cards, period, hist_days=60):
+    last = days()[-1]; start = (date.fromisoformat(last) - timedelta(days=hist_days)).isoformat()
+    for c in cards:
+        c["from"] = c.pop("from_", c.get("from")); c["hist"] = series(c["key"], start); localize(c)
+    return cards
+
+def dedupe(cs):
+    seen, out = set(), []
+    for c in cs:
+        if c["pid"] in seen: continue
+        seen.add(c["pid"]); out.append(c)
+    return out
+
+def top_up(cs, n=5): return finish(dedupe(sorted([c for c in cs if c["chg"] > 0], key=lambda c: -c["chg"]))[:n], 30)
+def top_dn(cs, n=5): return finish(dedupe(sorted([c for c in cs if c["chg"] < 0], key=lambda c: c["chg"]))[:n], 30)
+def top_abs(cs, n=5): return finish(dedupe(sorted(cs, key=lambda c: -abs(c["chg"])))[:n], 30)
+def top_price(cs, n=10): return finish(dedupe(sorted(cs, key=lambda c: -c["price"]))[:n], 30)
+
+def gid_by_name(cat, name):
+    return [g["groupId"] for g in tcg.groups(cat) if g["name"] == name]
+
+def first_day(cat, gname, n=1, release=None):
+    """Chase card(s) of a set: price on release week vs now."""
+    gids = gid_by_name(cat, gname); g = group_index(cat)[gids[0]]
+    rel = release or g["publishedOn"][:10]
+    last = days()[-1]
+    cs = candidates(cat, gids=set(gids), min_price=20)
+    out = []
+    for c in sorted(cs, key=lambda c: -c["price"])[:12]:
+        d1 = price_on(c["key"], rel, 2)
+        if not d1: continue
+        c["day1"] = round(d1, 2); c["release"] = rel
+        c["chg_since"] = round((c["price"] - d1) / d1 * 100, 1)
+        out.append(c)
+    out = sorted(out, key=lambda c: -c["price"])[:n]             # the set's top chase
+    for c in out:
+        c["from"] = c.pop("from_"); c["hist"] = [(d, day(d)[c["key"]]) for d in days() if d >= rel and day(d) and day(d).get(c["key"])]
+        localize(c)
+    return out
+
+def stamp(period):
+    last = date.fromisoformat(days()[-1]); s = last - timedelta(days=period)
+    return f"{s:%b %-d} – {last:%b %-d}".upper()
+
+POKE, MTG, OP, DBF = "3", "1", "68", "80"
+
+def build():
+    C = {}
+    allp = [c for c in candidates(POKE, min_price=15) if not re.search(r"Reverse|Staff|Prerelease", c["name"])]
+    C["poke-gainers"] = dict(tpl="split", accent="#2BF59A", kicker="30-DAY GAINERS", hook=["BIGGEST", "POKÉMON", "GAINERS"],
+        sub=f"This month · {stamp(30)}", cards=top_up(allp), end=["WHICH ONE", "DID YOU", "SELL EARLY?"], game="Pokémon")
+    C["poke-drops"] = dict(tpl="terminal", accent="#FF4D6D", kicker="30-DAY DROPS", hook=["POKÉMON", "CARDS", "CRASHING"],
+        sub=f"Biggest drops · {stamp(30)}", cards=top_dn(allp), end=["BUY THE DIP", "OR STAY", "AWAY?"], game="Pokémon")
+    s151 = candidates(POKE, gids=set(gid_by_name(POKE, "SV: Scarlet & Violet 151")), min_price=15)
+    C["151-movers"] = dict(tpl="hero", accent="#FF3B5C", kicker="151 · THIS MONTH", hook=["TOP 151", "MOVERS", "THIS MONTH"],
+        sub=f"Scarlet & Violet 151 · {stamp(30)}", cards=top_abs(s151), end=["WHICH 151", "CARD ARE YOU", "CHASING?"], game="Pokémon")
+    dr = candidates(POKE, gids=set(gid_by_name(POKE, "SV10: Destined Rivals")), min_price=15)
+    C["destined-rivals"] = dict(tpl="race", accent="#FF9F1C", kicker="DESTINED RIVALS", hook=["DESTINED", "RIVALS", "MOVERS"],
+        sub=f"30-day race · {stamp(30)}", cards=top_abs(dr), end=["WHO WINS", "NEXT", "MONTH?"], game="Pokémon")
+    gg = candidates(POKE, name=r"\bgengar\b", min_price=10)
+    C["gengar-movers"] = dict(tpl="spotlight", accent="#A66BFF", kicker="GENGAR WATCH", hook=["BIGGEST", "GENGAR", "MOVERS"],
+        sub=f"Every Gengar card · {stamp(30)}", cards=top_abs(gg), end=["WHICH", "GENGAR", "IS YOUR GRAIL?"], game="Pokémon")
+    mt = candidates(POKE, name=r"\bmewtwo\b", min_price=10)
+    C["mewtwo-movers"] = dict(tpl="split", accent="#E77BFF", kicker="MEWTWO WATCH", hook=["BIGGEST", "MEWTWO", "MOVERS"],
+        sub=f"Every Mewtwo card · {stamp(30)}", cards=top_abs(mt), end=["WHICH", "MEWTWO", "IS YOUR GRAIL?"], game="Pokémon")
+    pe = candidates(POKE, gids=set(gid_by_name(POKE, "SV: Prismatic Evolutions")), min_price=20)
+    C["prismatic-top10"] = dict(tpl="grid", accent="#7FE7FF", kicker="PRISMATIC EVOLUTIONS", hook=["TOP 10", "MOST", "EXPENSIVE"],
+        sub="Prismatic Evolutions · raw prices", cards=top_price(pe, 10), end=["WHICH ONE", "DID YOU", "PULL?"], game="Pokémon")
+    fd = first_day(POKE, "ME04: Chaos Rising", 1)
+    C["chaos-rising-day1"] = dict(tpl="thennow", accent="#FFD23F", kicker="RELEASE DAY VS NOW", hook=["1ST DAY", "PRICE VS", "TODAY"],
+        sub="Chaos Rising chase", cards=fd, end=["BUY AT", "RELEASE OR", "WAIT?"], game="Pokémon")
+    op = [c for c in candidates(OP, min_price=12) if not re.search(r"Treasure|Prize|Promo|Championship|Judge|Winner|Pre-Release|Store|Manga|SP\b", c["name"])]
+    C["one-piece-movers"] = dict(tpl="poster", accent="#FF2E2E", kicker="ONE PIECE TCG", hook=["ONE PIECE", "BIGGEST", "MOVERS"],
+        sub=f"This month · {stamp(30)}", cards=top_up(op), end=["WHO'S", "YOUR", "CAPTAIN?"], game="One Piece")
+    ms = candidates(MTG, gids=set(gid_by_name(MTG, "Marvel Super Heroes")), min_price=5)
+    C["marvel-movers"] = dict(tpl="poster", accent="#E62429", kicker="MARVEL SUPER HEROES", hook=["MARVEL", "CARDS", "MOVING"],
+        sub=f"Magic: Marvel Super Heroes · {stamp(30)}", cards=top_abs(ms), end=["WHICH HERO", "ARE YOU", "HOLDING?"], game="Magic")
+    db = candidates(DBF, min_price=8)
+    C["dbz-fusion-movers"] = dict(tpl="hero", accent="#FF8A00", kicker="DBS FUSION WORLD", hook=["DRAGON BALL", "FUSION WORLD", "MOVERS"],
+        sub=f"This month · {stamp(30)}", cards=top_up(db), end=["WHICH ONE", "POWERS", "YOUR DECK?"], game="Dragon Ball")
+    mg = candidates(MTG, min_price=20)
+    C["magic-movers"] = dict(tpl="terminal", accent="#2BF59A", kicker="MAGIC: THE GATHERING", hook=["MAGIC", "CARDS", "SPIKING"],
+        sub=f"This month · {stamp(30)}", cards=top_up(mg), end=["WHAT'S", "SPIKING", "NEXT?"], game="Magic")
+    return C
+
+if __name__ == "__main__":
+    C = build()
+    only = sys.argv[1:]
+    for k, v in C.items():
+        if only and k not in only: continue
+        v["key"] = k; v["asof"] = days()[-1]
+        (OUTD / f"{k}.json").write_text(json.dumps(v, indent=1))
+        print(k, v["tpl"], [(c["name"], c.get("chg"), c["price"]) for c in v["cards"]][:5], flush=True)

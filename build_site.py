@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Assemble docs/ (GitHub Pages) from hub/index.html + rendered reels + concept data (captions)."""
+import json, shutil, subprocess
+from pathlib import Path
+
+R = Path(__file__).parent
+DOCS = R / "docs"; (DOCS / "reels").mkdir(parents=True, exist_ok=True); (DOCS / "data").mkdir(exist_ok=True)
+REELS = R / "site" / "reels"
+CON = R / "data" / "concepts"
+TPL = {"split": "Split Chart", "terminal": "Ticker Terminal", "hero": "Hero Stamp", "race": "Line Race",
+       "spotlight": "3D Spotlight", "grid": "Top 10 Grid", "thennow": "Release vs Now", "poster": "Comic Poster"}
+ORDER = ["poke-gainers", "151-movers", "gengar-movers", "prismatic-top10", "chaos-rising-day1", "destined-rivals",
+         "poke-drops", "mewtwo-movers", "one-piece-movers", "marvel-movers", "dbz-fusion-movers", "magic-movers"]
+TAGS = {"Pokémon": "#pokemon #pokemoncards #pokemontcg #pokemoncollector #tcg",
+        "One Piece": "#onepiece #onepiecetcg #onepiececardgame #optcg #tcg",
+        "Magic": "#mtg #magicthegathering #mtgfinance #mtgcommunity #tcg",
+        "Dragon Ball": "#dragonball #dbz #fusionworld #dbsfusionworld #tcg"}
+
+def dur(f):
+    out = subprocess.run([str(Path.home() / "video-tools/bin/ffprobe"), "-v", "error", "-show_entries", "format=duration",
+                          "-of", "csv=p=0", str(f)], capture_output=True, text=True).stdout.strip()
+    return round(float(out)) if out else 0
+
+def pct(v): return f"{'+' if v >= 0 else '−'}{abs(v):.1f}%"
+def money(v): return f"${v:,.0f}" if v >= 100 else f"${v:,.2f}"
+
+def caption(D):
+    head = " ".join(D["hook"]).title().replace("Pokémon", "Pokémon")
+    L = [head + (" 📈" if D["tpl"] != "terminal" or D["accent"] != "#FF4D6D" else " 📉"), ""]
+    cards = D["cards"]
+    if D["tpl"] == "thennow":
+        c = cards[0]
+        L.append(f"{c['name']} ({c['set']}): {money(c['day1'])} on release day → {money(c['price'])} today ({pct(c['chg_since'])}).")
+    elif D["tpl"] == "grid":
+        for i, c in enumerate(cards): L.append(f"{i+1}. {c['name']} #{c['num']}: {money(c['price'])}")
+    else:
+        for i, c in enumerate(cards): L.append(f"{i+1}. {c['name']} ({c['set']}) {pct(c['chg'])} → {money(c['price'])}")
+    L += ["", f"{' '.join(D['end']).capitalize()} 👇", "",
+          "Raw TCGplayer market prices, last 30 days. Prices move fast: check before you buy or sell. Not financial advice.", "",
+          TAGS.get(D["game"], "#tcg")]
+    return "\n".join(L)
+
+posts, asof = [], ""
+for k in ORDER + sorted(p.stem for p in CON.glob("*.json") if p.stem not in ORDER):
+    f = CON / f"{k}.json"; v = REELS / f"{k}.mp4"
+    if not f.exists() or not v.exists(): continue
+    D = json.loads(f.read_text()); asof = max(asof, D["asof"])
+    shutil.copy2(v, DOCS / "reels" / v.name); shutil.copy2(REELS / f"{k}-cover.jpg", DOCS / "reels" / f"{k}-cover.jpg")
+    posts.append(dict(key=k, title=" ".join(D["hook"]).title(), sub=D["sub"], game=D["game"], template=TPL[D["tpl"]],
+                      accent=D["accent"], video=f"reels/{k}.mp4", cover=f"reels/{k}-cover.jpg", dur=dur(v), caption=caption(D)))
+(DOCS / "data" / "posts.json").write_text(json.dumps(dict(asof=asof, posts=posts), indent=1))
+shutil.copy2(R / "hub" / "index.html", DOCS / "index.html")
+(DOCS / ".nojekyll").write_text("")
+print(len(posts), "reels ->", DOCS)
