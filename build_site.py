@@ -34,7 +34,10 @@ def caption(D):
     elif D["tpl"] == "grid":
         for i, c in enumerate(cards): L.append(f"{i+1}. {c['name']} #{c['num']}: {money(c['price'])}")
     else:
-        for i, c in enumerate(cards): L.append(f"{i+1}. {c['name']} ({c['set']}) {pct(c['chg'])} → {money(c['price'])}")
+        one_set = len({c["set"] for c in cards}) == 1
+        for i, c in enumerate(cards):
+            tag = f"#{c['num']}" if one_set and c.get("num") else c["set"]
+            L.append(f"{i+1}. {c['name']} ({tag}) {pct(c['chg'])} → {money(c['price'])}")
     L += ["", f"{' '.join(D['end']).capitalize()} 👇", "",
           "Raw TCGplayer market prices, last 30 days. Prices move fast: check before you buy or sell. Not financial advice.", "",
           TAGS.get(D["game"], "#tcg")]
@@ -43,7 +46,7 @@ def caption(D):
 posts, asof = [], ""
 for k in ORDER + sorted(p.stem for p in CON.glob("*.json") if p.stem not in ORDER):
     f = CON / f"{k}.json"; v = REELS / f"{k}.mp4"
-    if not f.exists() or not v.exists(): continue
+    if not f.exists() or not v.exists() or not (REELS / f"{k}-cover.jpg").exists(): continue
     D = json.loads(f.read_text()); asof = max(asof, D["asof"])
     shutil.copy2(v, DOCS / "reels" / v.name); shutil.copy2(REELS / f"{k}-cover.jpg", DOCS / "reels" / f"{k}-cover.jpg")
     posts.append(dict(key=k, title=" ".join(D["hook"]).title(), sub=D["sub"], game=D["game"], template=TPL[D["tpl"]],

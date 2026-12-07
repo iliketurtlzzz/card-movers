@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05060a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Card Movers · Reel Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#05060a;--card:#0e1016;--line:rgba(255,255,255,.08);--mute:rgba(255,255,255,.55);--up:#2BF59A;--dn:#FF4D6D}
+html,body{background:var(--bg);color:#fff;font-family:Inter,system-ui,sans-serif}
+body{min-height:100vh;background:radial-gradient(1200px 600px at 20% -10%,rgba(43,245,154,.12),transparent 60%),radial-gradient(900px 600px at 110% 10%,rgba(166,107,255,.12),transparent 60%),var(--bg)}
+header{padding:calc(22px + env(safe-area-inset-top)) 18px 10px;max-width:1200px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font:800 13px/1 Inter;letter-spacing:.2em;color:var(--up)}
+.brand b{width:9px;height:9px;border-radius:50%;background:var(--up);box-shadow:0 0 12px var(--up)}
+h1{font:400 54px/.92 Anton;text-transform:uppercase;margin-top:14px}
+h1 span{color:var(--up)}
+.lede{color:var(--mute);font-size:15px;line-height:1.45;margin-top:10px;max-width:640px}
+.asof{font:700 12px/1 "JetBrains Mono";color:var(--mute);margin-top:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 18px 6px;max-width:1200px;margin:0 auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:#fff;font:700 14px/1 Inter;padding:11px 15px;border-radius:999px;cursor:pointer}
+.chip.on{background:#fff;color:#05060a}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px 18px 60px;max-width:1200px;margin:0 auto}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+.tile{position:relative;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.tile .th{position:relative;aspect-ratio:9/16;background:#111}
+.tile video,.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .tag{position:absolute;left:8px;top:8px;font:800 10px/1 Inter;letter-spacing:.12em;padding:6px 8px;border-radius:999px;background:rgba(5,6,10,.75);backdrop-filter:blur(6px)}
+.tile .dur{position:absolute;right:8px;top:8px;font:700 11px/1 "JetBrains Mono";padding:6px 7px;border-radius:7px;background:rgba(5,6,10,.75)}
+.tile .play{position:absolute;inset:0;display:grid;place-items:center;opacity:.9}
+.tile .play i{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);display:grid;place-items:center}
+.tile .play i:after{content:"";margin-left:4px;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.tile .meta{padding:10px 11px 12px}
+.tile .t{font:800 14px/1.2 Inter}
+.tile .s{font:600 11px/1.3 Inter;color:var(--mute);margin-top:4px}
+.tile .sv{margin-top:10px;width:100%;border:0;border-radius:10px;padding:11px 0;font:800 13px/1 Inter;background:#fff;color:#05060a;cursor:pointer}
+/* player */
+.pl{position:fixed;inset:0;background:#000;z-index:50;display:none;flex-direction:column}
+.pl.on{display:flex}
+.pl .vw{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.pl video{max-width:100%;max-height:100%;aspect-ratio:9/16;background:#000}
+.pl .x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font:700 22px/1 Inter;backdrop-filter:blur(8px);cursor:pointer;z-index:3}
+.pl .nav{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font:800 20px/1 Inter;cursor:pointer;z-index:3}
+.pl .pv{left:10px}.pl .nx{right:10px}
+.pl .bar{padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:#05060a;border-top:1px solid var(--line)}
+.pl .bt{display:flex;gap:10px}
+.pl .bt button{flex:1;border:0;border-radius:12px;padding:15px 0;font:800 15px/1 Inter;cursor:pointer}
+.pl .save{background:var(--up);color:#05060a}
+.pl .copy{background:#1a1d26;color:#fff}
+.pl .ti{font:800 15px/1.2 Inter;margin-bottom:4px}
+.pl .tp{font:600 12px/1.3 Inter;color:var(--mute);margin-bottom:12px}
+.pl .cap{display:none;white-space:pre-wrap;font:500 13px/1.45 Inter;color:rgba(255,255,255,.8);background:#0e1016;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;max-height:28vh;overflow:auto}
+.pl .cap.on{display:block}
+.toast{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;color:#05060a;font:800 14px/1 Inter;padding:12px 16px;border-radius:999px;opacity:0;transition:opacity .2s;z-index:60;pointer-events:none}
+.toast.on{opacity:1}
+footer{color:var(--mute);font-size:12px;line-height:1.5;padding:0 18px 40px;max-width:1200px;margin:0 auto}
+</style></head><body>
+<header>
+  <div class="brand"><b></b>CARD MOVERS · REEL HUB</div>
+  <h1>Price movers, <span>ready to post</span></h1>
+  <p class="lede">Dark 9:16 reels built from public TCGplayer market prices. Tap one to watch, hit <b>Save video</b> to put it on your phone, copy the caption, post as a trial reel.</p>
+  <div class="asof" id="asof"></div>
+</header>
+<div class="chips" id="chips"></div>
+<main class="grid" id="grid"></main>
+<footer>Prices: raw (ungraded) TCGplayer market prices via tcgcsv.com daily archives. Changes compare 7-day median prices so one odd sale doesn't skew a mover. Not financial advice. One Piece art comes from Bandai's official card list, which stamps "SAMPLE" on every image.</footer>
+
+<div class="pl" id="pl">
+  <div class="vw"><video id="pv" playsinline muted loop controls preload="auto"></video>
+    <button class="x" id="px" aria-label="Close">✕</button><button class="nav pv" id="pprev" aria-label="Previous">‹</button><button class="nav nx" id="pnext" aria-label="Next">›</button></div>
+  <div class="bar"><div class="ti" id="pti"></div><div class="tp" id="ptp"></div>
+    <div class="bt"><button class="save" id="psave">Save video</button><button class="copy" id="pcopy">Copy caption</button></div>
+    <div class="cap" id="pcap"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let POSTS=[],SHOWN=[],cur=-1,filter="All";
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2200);};
+const blobs={};
+function getBlob(p){if(!blobs[p.key])blobs[p.key]=fetch(p.video).then(r=>{if(!r.ok)throw 0;return r.blob();});return blobs[p.key];}
+async function save(p,btn){
+  const label=btn.textContent;btn.textContent="Preparing…";
+  try{
+    const blob=await getBlob(p);const file=new File([blob],p.key+".mp4",{type:"video/mp4"});
+    const touch=matchMedia("(pointer:coarse)").matches;
+    if(touch&&navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:p.title});btn.textContent=label;return;}catch(e){if(e.name==="AbortError"){btn.textContent=label;return;}}
+    }
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=p.key+".mp4";document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);toast("Downloading "+p.key+".mp4");
+  }catch(e){window.open(p.video,"_blank");}
+  btn.textContent=label;
+}
+function render(){
+  SHOWN=POSTS.filter(p=>filter==="All"||p.game===filter||p.template===filter);
+  $("grid").innerHTML=SHOWN.map((p,i)=>`<div class="tile" data-i="${i}"><div class="th"><img src="${p.cover}" alt="" loading="lazy"><span class="tag" style="color:${p.accent}">${p.template.toUpperCase()}</span><span class="dur">${p.dur}s</span><div class="play"><i></i></div></div>
+    <div class="meta"><div class="t">${p.title}</div><div class="s">${p.game} · ${p.sub}</div><button class="sv" data-s="${i}">Save video</button></div></div>`).join("");
+}
+function chips(){
+  const games=[...new Set(POSTS.map(p=>p.game))],tpls=[...new Set(POSTS.map(p=>p.template))];
+  $("chips").innerHTML=["All",...games,...tpls].map(c=>`<button class="chip ${c===filter?"on":""}" data-c="${c}">${c}</button>`).join("");
+}
+function open(i){cur=i;const p=SHOWN[i],v=$("pv");v.src=p.video;v.poster=p.cover;v.play().catch(()=>{});
+  $("pti").textContent=p.title;$("ptp").textContent=`${p.template} template · ${p.game} · ${p.dur}s`;$("pcap").textContent=p.caption;$("pcap").classList.remove("on");
+  $("pl").classList.add("on");document.body.style.overflow="hidden";getBlob(p).catch(()=>{});}
+function close(){$("pl").classList.remove("on");$("pv").pause();document.body.style.overflow="";}
+document.addEventListener("click",e=>{
+  const s=e.target.closest("[data-s]");if(s){e.stopPropagation();save(SHOWN[+s.dataset.s],s);return;}
+  const t=e.target.closest(".tile");if(t){open(+t.dataset.i);return;}
+  const c=e.target.closest(".chip");if(c){filter=c.dataset.c;chips();render();}
+});
+$("px").onclick=close;
+$("pprev").onclick=()=>open((cur-1+SHOWN.length)%SHOWN.length);
+$("pnext").onclick=()=>open((cur+1)%SHOWN.length);
+$("psave").onclick=()=>save(SHOWN[cur],$("psave"));
+$("pcopy").onclick=async()=>{const p=SHOWN[cur];$("pcap").classList.add("on");try{await navigator.clipboard.writeText(p.caption);toast("Caption copied");}catch(e){toast("Select the caption below to copy");}};
+document.addEventListener("keydown",e=>{if(!$("pl").classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowRight")$("pnext").click();if(e.key==="ArrowLeft")$("pprev").click();});
+fetch("data/posts.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{POSTS=d.posts;$("asof").textContent=`${POSTS.length} reels · prices as of ${d.asof}`;chips();render();});
+</script></body></html>
