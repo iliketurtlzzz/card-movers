@@ -49,7 +49,7 @@ def pid_group(cat):
     if not f.exists(): tcg.build_pidmap(days()[-1])
     return {int(k): v for k, v in json.loads(f.read_text()).items()}
 
-def candidates(cat, gids=None, name=None, period=30, min_price=MIN_PRICE):
+def candidates(cat, gids=None, name=None, period=30, min_price=MIN_PRICE, liquid=8):
     last = days()[-1]
     start = (date.fromisoformat(last) - timedelta(days=period)).isoformat()
     today = day(last)
@@ -68,6 +68,8 @@ def candidates(cat, gids=None, name=None, period=30, min_price=MIN_PRICE):
         if not now or not then or then < min_price * 0.5 or now < min_price: continue
         pts = [day(d).get(key) for d in days() if d >= start and day(d)]
         if sum(1 for x in pts if x) < 20: continue          # needs steady daily prices
+        xs = [x for x in pts if x]
+        if sum(1 for a, b in zip(xs, xs[1:]) if abs(a - b) > 0.005) < liquid: continue   # price must actually trade, not one stale jump
         sub_lbl = "" if sub in ("Normal", "Holofoil") else f" ({sub.replace('Reverse Holofoil', 'Reverse Holo')})"
         out.append(dict(key=key, pid=pid, cat=cat, name=clean(p["fullname"]) + sub_lbl, set=set_name(gi[gid]["name"]),
                         num=p["num"], rarity=p["rarity"], img=p["img"], price=round(now, 2), from_=round(then, 2),
@@ -143,7 +145,7 @@ POKE, MTG, OP, DBF = "3", "1", "68", "80"
 
 def build():
     C = {}
-    allp = [c for c in candidates(POKE, min_price=15) if not re.search(r"Reverse|Staff|Prerelease", c["name"])]
+    allp = [c for c in candidates(POKE, min_price=15) if not re.search(r"Reverse|Staff|Prerelease|- (19|20)\d\d \(", c["name"])]
     C["poke-gainers"] = dict(tpl="split", accent="#2BF59A", kicker="30-DAY GAINERS", hook=["BIGGEST", "POKÉMON", "GAINERS"],
         sub=f"This month · {stamp(30)}", cards=top_up(allp), end=["WHICH ONE", "DID YOU", "SELL EARLY?"], game="Pokémon")
     C["poke-drops"] = dict(tpl="terminal", accent="#FF4D6D", kicker="30-DAY DROPS", hook=["POKÉMON", "CARDS", "CRASHING"],
@@ -154,10 +156,10 @@ def build():
     dr = candidates(POKE, gids=set(gid_by_name(POKE, "SV10: Destined Rivals")), min_price=15)
     C["destined-rivals"] = dict(tpl="race", accent="#FF9F1C", kicker="DESTINED RIVALS", hook=["DESTINED", "RIVALS", "MOVERS"],
         sub=f"30-day race · {stamp(30)}", cards=top_abs(dr), end=["WHO WINS", "NEXT", "MONTH?"], game="Pokémon")
-    gg = candidates(POKE, name=r"\bgengar\b", min_price=10)
+    gg = candidates(POKE, name=r"\bgengar\b", min_price=10, liquid=5)
     C["gengar-movers"] = dict(tpl="spotlight", accent="#A66BFF", kicker="GENGAR WATCH", hook=["BIGGEST", "GENGAR", "MOVERS"],
         sub=f"Every Gengar card · {stamp(30)}", cards=top_abs(gg), end=["WHICH", "GENGAR", "IS YOUR GRAIL?"], game="Pokémon")
-    mt = candidates(POKE, name=r"\bmewtwo\b", min_price=10)
+    mt = candidates(POKE, name=r"\bmewtwo\b", min_price=10, liquid=5)
     C["mewtwo-movers"] = dict(tpl="split", accent="#E77BFF", kicker="MEWTWO WATCH", hook=["BIGGEST", "MEWTWO", "MOVERS"],
         sub=f"Every Mewtwo card · {stamp(30)}", cards=top_abs(mt), end=["WHICH", "MEWTWO", "IS YOUR GRAIL?"], game="Pokémon")
     pe = candidates(POKE, gids=set(gid_by_name(POKE, "SV: Prismatic Evolutions")), min_price=20)
@@ -172,7 +174,7 @@ def build():
     ms = candidates(MTG, gids=set(gid_by_name(MTG, "Marvel Super Heroes")), min_price=5)
     C["marvel-movers"] = dict(tpl="poster", accent="#E62429", kicker="MARVEL SUPER HEROES", hook=["MARVEL", "CARDS", "MOVING"],
         sub=f"Magic: Marvel Super Heroes · {stamp(30)}", cards=top_abs(ms), end=["WHICH HERO", "ARE YOU", "HOLDING?"], game="Magic")
-    db = candidates(DBF, min_price=8)
+    db = [c for c in candidates(DBF, min_price=8) if not re.search(r"Energy Marker", c["name"])]
     C["dbz-fusion-movers"] = dict(tpl="hero", accent="#FF8A00", kicker="DBS FUSION WORLD", hook=["DRAGON BALL", "FUSION WORLD", "MOVERS"],
         sub=f"This month · {stamp(30)}", cards=top_up(db), end=["WHICH ONE", "POWERS", "YOUR DECK?"], game="Dragon Ball")
     mg = candidates(MTG, min_price=20)
