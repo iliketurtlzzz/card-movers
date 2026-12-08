@@ -48,6 +48,20 @@ h1 span{color:var(--up)}
 .pl .bt button{flex:1;border:0;border-radius:12px;padding:15px 0;font:800 15px/1 Inter;cursor:pointer}
 .pl .save{background:var(--up);color:#05060a}
 .pl .copy{background:#1a1d26;color:#fff}
+.pl .ig{width:100%;border:0;border-radius:12px;padding:16px 0;margin-bottom:10px;font:800 16px/1 Inter;color:#fff;cursor:pointer;background:linear-gradient(90deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 80%,#4f5bd5)}
+.sheet{position:fixed;inset:0;z-index:70;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+.sheet.on{display:flex}
+.sheet .in{width:100%;max-width:520px;background:#0b0d13;border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.sheet h3{font:800 19px/1.2 Inter;margin:0 0 4px}.sheet .sb{font:600 13px/1.4 Inter;color:var(--mute);margin:0 0 16px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.step .n{flex:none;width:28px;height:28px;border-radius:50%;background:#1a1d26;font:800 13px/28px Inter;text-align:center}
+.step.done .n{background:var(--up);color:#05060a}
+.step .tx{flex:1;font:600 14px/1.4 Inter}.step .tx small{display:block;color:var(--mute);font-weight:500;font-size:12.5px;margin-top:2px}
+.step button{margin-top:10px;width:100%;border:0;border-radius:11px;padding:13px 0;font:800 14px/1 Inter;cursor:pointer;background:#1a1d26;color:#fff}
+.step button.pri{background:linear-gradient(90deg,#fa7e1e,#d62976 50%,#962fbf);color:#fff}
+.sheet .row{display:flex;gap:10px;margin-top:14px}.sheet .row button{flex:1;border:0;border-radius:11px;padding:13px 0;font:800 14px/1 Inter;cursor:pointer;background:#1a1d26;color:#fff}
+.sheet .row .mk{background:var(--up);color:#05060a}
+.tile .posted{position:absolute;left:10px;bottom:10px;background:var(--up);color:#05060a;font:800 11px/1 Inter;letter-spacing:.06em;padding:6px 8px;border-radius:7px}
 .pl .ti{font:800 15px/1.2 Inter;margin-bottom:4px}
 .pl .tp{font:600 12px/1.3 Inter;color:var(--mute);margin-bottom:12px}
 .pl .cap{display:none;white-space:pre-wrap;font:500 13px/1.45 Inter;color:rgba(255,255,255,.8);background:#0e1016;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;max-height:28vh;overflow:auto}
@@ -59,7 +73,7 @@ footer{color:var(--mute);font-size:12px;line-height:1.5;padding:0 18px 40px;max-
 <header>
   <div class="brand"><b></b>CARD MOVERS · REEL HUB</div>
   <h1>Price movers, <span>ready to post</span></h1>
-  <p class="lede">Dark 9:16 reels built from public TCGplayer market prices. Tap one to watch, hit <b>Save video</b> to put it on your phone, copy the caption, post as a trial reel.</p>
+  <p class="lede">Dark 9:16 reels built from public TCGplayer market prices. Tap one to watch, then hit <b>Post to Instagram</b>: it copies the caption and sends the video straight to the Instagram app.</p>
   <div class="asof" id="asof"></div>
 </header>
 <div class="chips" id="chips"></div>
@@ -70,9 +84,17 @@ footer{color:var(--mute);font-size:12px;line-height:1.5;padding:0 18px 40px;max-
   <div class="vw"><video id="pv" playsinline muted loop controls preload="auto"></video>
     <button class="x" id="px" aria-label="Close">✕</button><button class="nav pv" id="pprev" aria-label="Previous">‹</button><button class="nav nx" id="pnext" aria-label="Next">›</button></div>
   <div class="bar"><div class="ti" id="pti"></div><div class="tp" id="ptp"></div>
+    <button class="ig" id="pig">Post to Instagram</button>
     <div class="bt"><button class="save" id="psave">Save video</button><button class="copy" id="pcopy">Copy caption</button></div>
     <div class="cap" id="pcap"></div></div>
 </div>
+<div class="sheet" id="sh"><div class="in">
+  <h3>Post to Instagram</h3><p class="sb" id="shsub"></p>
+  <div class="step" id="st1"><div class="n">1</div><div class="tx">Caption copied<small>It's on your clipboard, ready to paste into Instagram.</small><button id="shcap">Copy caption again</button></div></div>
+  <div class="step" id="st2"><div class="n">2</div><div class="tx">Send the video to Instagram<small id="st2s">Tap Instagram in the share sheet and pick Reel. Paste the caption, set it as a trial reel, then share.</small><button class="pri" id="shshare">Share video to Instagram</button></div></div>
+  <div class="step" id="st3"><div class="n">3</div><div class="tx">Didn't see Instagram in the share sheet?<small>Save the video, open Instagram, tap + then Reel, and pick it from your camera roll.</small><button id="shsave">Save video</button><button id="shopen">Open Instagram</button></div></div>
+  <div class="row"><button id="shclose">Close</button><button class="mk" id="shmark">Mark as posted</button></div>
+</div></div>
 <div class="toast" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -93,9 +115,32 @@ async function save(p,btn){
   }catch(e){window.open(p.video,"_blank");}
   btn.textContent=label;
 }
+const PK="cm-posted";const postedMap=()=>{try{return JSON.parse(localStorage.getItem(PK)||"{}")}catch(e){return{}}};
+const posted=p=>postedMap()[p.key+"@"+(window.ASOF||"")];
+const mobile=()=>matchMedia("(pointer:coarse)").matches;
+async function copyCap(p){try{await navigator.clipboard.writeText(p.caption);return true;}catch(e){$("pcap").classList.add("on");return false;}}
+async function shareIG(p,btn){
+  const label=btn.textContent;btn.textContent="Getting video…";
+  try{const blob=await getBlob(p);const file=new File([blob],p.key+".mp4",{type:"video/mp4"});
+    if(mobile()&&navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file]});$("st2").classList.add("done");}
+      catch(e){if(e.name!=="AbortError"){btn.textContent="Tap again to share";return;}}
+    }else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=p.key+".mp4";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);
+      window.open("https://www.instagram.com/","_blank");$("st2").classList.add("done");toast("Video downloaded. In Instagram: Create → Reel");}
+  }catch(e){toast("Couldn't load the video. Try Save video.");}
+  btn.textContent=label;
+}
+function openSheet(){const p=SHOWN[cur];
+  ["st1","st2"].forEach(id=>$(id).classList.remove("done"));
+  $("shsub").textContent=p.title;$("shmark").textContent=posted(p)?"Posted ✓":"Mark as posted";
+  $("st2s").textContent=mobile()?"Tap Instagram in the share sheet and pick Reel. Paste the caption, turn on trial reel if you want, then share.":"On a computer this downloads the video and opens instagram.com. Click Create → Reel, upload it and paste the caption.";
+  $("shshare").textContent=mobile()?"Share video to Instagram":"Download + open Instagram";
+  $("sh").classList.add("on");
+  copyCap(p).then(ok=>{if(ok)$("st1").classList.add("done");});
+}
 function render(){
   SHOWN=POSTS.filter(p=>filter==="All"||p.game===filter||p.template===filter);
-  $("grid").innerHTML=SHOWN.map((p,i)=>`<div class="tile" data-i="${i}"><div class="th"><img src="${p.cover}" alt="" loading="lazy"><span class="tag" style="color:${p.accent}">${p.template.toUpperCase()}</span><span class="dur">${p.dur}s</span><div class="play"><i></i></div></div>
+  $("grid").innerHTML=SHOWN.map((p,i)=>`<div class="tile" data-i="${i}"><div class="th"><img src="${p.cover}" alt="" loading="lazy"><span class="tag" style="color:${p.accent}">${p.template.toUpperCase()}</span><span class="dur">${p.dur}s</span>${posted(p)?`<span class="posted">POSTED ✓</span>`:""}<div class="play"><i></i></div></div>
     <div class="meta"><div class="t">${p.title}</div><div class="s">${p.game} · ${p.sub}</div><button class="sv" data-s="${i}">Save video</button></div></div>`).join("");
 }
 function chips(){
@@ -114,8 +159,16 @@ document.addEventListener("click",e=>{
 $("px").onclick=close;
 $("pprev").onclick=()=>open((cur-1+SHOWN.length)%SHOWN.length);
 $("pnext").onclick=()=>open((cur+1)%SHOWN.length);
+$("pig").onclick=openSheet;
+$("shcap").onclick=()=>copyCap(SHOWN[cur]).then(ok=>{toast(ok?"Caption copied":"Select the caption under the video");if(ok)$("st1").classList.add("done");});
+$("shshare").onclick=()=>shareIG(SHOWN[cur],$("shshare"));
+$("shsave").onclick=()=>save(SHOWN[cur],$("shsave"));
+$("shopen").onclick=()=>{if(mobile()){location.href="instagram://camera";}else window.open("https://www.instagram.com/","_blank");};
+$("shclose").onclick=()=>$("sh").classList.remove("on");
+$("sh").onclick=e=>{if(e.target===$("sh"))$("sh").classList.remove("on");};
+$("shmark").onclick=()=>{const p=SHOWN[cur],m=postedMap(),k=p.key+"@"+(window.ASOF||"");if(m[k])delete m[k];else m[k]=1;localStorage.setItem(PK,JSON.stringify(m));$("shmark").textContent=m[k]?"Posted ✓":"Mark as posted";render();};
 $("psave").onclick=()=>save(SHOWN[cur],$("psave"));
 $("pcopy").onclick=async()=>{const p=SHOWN[cur];$("pcap").classList.add("on");try{await navigator.clipboard.writeText(p.caption);toast("Caption copied");}catch(e){toast("Select the caption below to copy");}};
-document.addEventListener("keydown",e=>{if(!$("pl").classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowRight")$("pnext").click();if(e.key==="ArrowLeft")$("pprev").click();});
-fetch("data/posts.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{POSTS=d.posts;$("asof").textContent=`${POSTS.length} reels · prices as of ${d.asof}`;chips();render();});
+document.addEventListener("keydown",e=>{if(!$("pl").classList.contains("on"))return;if(e.key==="Escape"){if($("sh").classList.contains("on"))$("sh").classList.remove("on");else close();}if(e.key==="ArrowRight")$("pnext").click();if(e.key==="ArrowLeft")$("pprev").click();});
+fetch("data/posts.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{POSTS=d.posts;window.ASOF=d.asof;$("asof").textContent=`${POSTS.length} reels · prices as of ${d.asof}`;chips();render();});
 </script></body></html>

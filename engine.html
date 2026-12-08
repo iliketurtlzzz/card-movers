@@ -210,7 +210,7 @@ function endSeek(e){const en=$("end");if(!en)return;en.style.opacity=e>=0?1:0;$(
 /* ---------- templates ---------- */
 const T={};
 /* SPLIT: card left, stats right, chart below, leaderboard recap */
-T.split={beat:3.6,recap:3.4,
+T.split={beat:3.6,recap:6,
  body(){this.dur=NC*this.beat+this.recap;
   return C.map((c,i)=>{const ch=chartSVG(c.hist,950,290,{col:up(c)?"#2BF59A":"#FF4D6D"});c._w=950;
    return `<div class="L sp b" id="b${i}">${CARD(c.imgl,"bc","left:65px;top:370px;width:390px;height:544px")}<span class="rk">#${i+1}</span><h2 class="disp nm ${nmc(c.name)}">${c.name}</h2><p class="st">${c.set}${c.num?" · #"+c.num:""}</p>
@@ -230,7 +230,7 @@ function boardSeek(r,R){const bd=$("board");if(!bd)return;if(r<0||r>R){bd.style.
  QA(bd,".row").forEach((row,i)=>{const p=eo(seg(r,.15+i*.1,.55+i*.1)),f=eio(seg(r,.45+i*.1,1.5+i*.1));row.style.opacity=p;row.style.transform=`translateX(${(1-p)*80}px)`;
   Q(row,".fill").style.width=(Q(row,".fill").dataset.w*f)+"%";Q(row,".v").textContent=pctT(C[i].chg,f);});}
 /* TERMINAL: stock-ticker look */
-T.terminal={beat:3.6,recap:3.2,
+T.terminal={beat:3.6,recap:6,
  body(){this.dur=NC*this.beat+this.recap;
   const tape=C.map(c=>`<span class="${up(c)?"up":"dn"}">${c.name.toUpperCase()} ${up(c)?"▲":"▼"} ${pctT(c.chg)}</span>`).join("");
   return `<div class="scan"></div><div class="tape" id="tape"><div>${tape+tape+tape}</div></div>`+C.map((c,i)=>{const ch=chartSVG(c.hist,950,330,{col:up(c)?"#2BF59A":"#FF4D6D",axis:true,vol:true,pr:120,endl:false});
@@ -246,7 +246,7 @@ T.terminal={beat:3.6,recap:3.2,
    Q(b,".px").style.opacity=seg(v,1,1.3);drawChart(b,v,.6,2.3,950);});
   boardSeek(u-NC*this.beat,this.recap);return cur;}};
 /* HERO: giant card, % stamp */
-T.hero={beat:3.4,recap:3.2,
+T.hero={beat:3.4,recap:6,
  body(){this.dur=NC*this.beat+this.recap;
   return C.map((c,i)=>{const ch=chartSVG(c.hist,420,70,{col:up(c)?"#2BF59A":"#FF4D6D",pl:4,pr:4,pt:8,pb:8,endl:false,dates:false});
    return `<div class="L hero b" id="b${i}"><div class="cdw">${CARD(c.imgl,"bc","inset:0")}</div>
@@ -262,8 +262,8 @@ T.hero={beat:3.4,recap:3.2,
    Q(b,".spark").style.opacity=pp*(1-ex);drawChart(b,v,1,2.2,420);});
   boardSeek(u-NC*this.beat,this.recap);return cur;}};
 /* RACE: every card's % line racing over 30 days, then winner */
-T.race={run:7.5,win:3.2,
- body(){this.dur=this.run+this.win+3.2;
+T.race={run:7.5,win:3.2,recap:6,
+ body(){this.dur=this.run+this.win+this.recap;
   const W=1000,H=820,PL=20,PR=250,PT=60,PB=60;
   const all=new Set();C.forEach(c=>c.hist.forEach(p=>all.add(p[0])));this.dates=[...all].sort();
   const cut=D.raceFrom||this.dates[Math.max(0,this.dates.length-31)];this.dates=this.dates.filter(d=>d>=cut);
@@ -288,9 +288,9 @@ T.race={run:7.5,win:3.2,
   const w=u-run,wn=$("win"),best=C.reduce((a,b)=>Math.abs(b.chg)>Math.abs(a.chg)?b:a);
   if(!wn.innerHTML)wn.innerHTML=`${CARD(best.imgl,"bc rf","left:240px;top:380px;width:600px;height:837px")}<div class="disp" style="position:absolute;left:65px;right:65px;top:1120px;text-align:center;font-size:110px;color:${best._col};text-shadow:0 0 40px ${best._col}">${pctT(best.chg)}</div><div style="position:absolute;left:65px;right:65px;top:360px;text-align:center;font:400 60px/1 Anton;text-transform:uppercase;text-shadow:0 4px 20px #000">${best.name}</div>`;
   if(w>=0&&w<=this.win){wn.style.opacity=seg(w,0,.3)*(1-seg(w,this.win-.3,this.win));const cd=Q(wn,".bc"),p=eb(seg(w,0,.6));cd.style.transform=`perspective(1400px) rotateY(${(1-p)*90+Math.sin(w*1.5)*8}deg) scale(${.8+.2*p})`;shine(cd,w,.3,1.4);bg(0,best.imgl);}else wn.style.opacity=0;
-  boardSeek(u-run-this.win,3.2);return -1;}};
+  boardSeek(u-run-this.win,this.recap);return -1;}};
 /* SPOTLIGHT: 3D ring */
-T.spotlight={step:3,recap:3.2,
+T.spotlight={step:3,recap:6,
  body(){this.dur=NC*this.step+this.recap;
   return `<div class="L spot" id="spot"><div class="beam"></div><div class="ring" id="ring">${C.map((c,i)=>CARD(c.imgl,"rc rf")).join("")}</div>
   ${C.map((c,i)=>{const ch=chartSVG(c.hist,600,64,{col:up(c)?"#2BF59A":"#FF4D6D",pl:6,pr:6,pt:8,pb:8,endl:false,dates:false});return `<div class="info" id="si${i}"><h2 class="disp ${nmc(c.name)}">#${i+1} ${c.name}</h2><p>${c.set} · ${money(c.from)} → <b style="color:#fff">${money(c.price)}</b></p><div class="pct ${up(c)?"up gup":"dn gdn"}"></div><div style="display:flex;justify-content:center;margin-top:4px">${ch.svg}</div></div>`;}).join("")}</div>`+boardHTML();},
@@ -344,7 +344,7 @@ T.thennow={dur0:9.5,
   $("n2").parentElement.style.opacity=b;$("n2").style.transform=`scale(${1.4-.4*eb(b)})`;$("n2").textContent=money(c.day1+(c.price-c.day1)*eo(seg(u,5,6)));
   Q(tn,".ar").style.opacity=seg(u,4.6,5);$("tchg").style.opacity=seg(u,6,6.4);return -1;}};
 /* POSTER: bold color block, giant outlined name, % band */
-T.poster={beat:3.2,recap:3.2,
+T.poster={beat:3.2,recap:6,
  body(){this.dur=NC*this.beat+this.recap;
   return `<div class="L po" id="po"><div class="bgc"></div><div class="rays" id="rays"></div><div class="half"></div></div>`+C.map((c,i)=>`<div class="L po b" id="b${i}"><div class="back">${(c.name.split(" ")[0]+" ").repeat(4)}<br>${(c.name.split(" ")[0]+" ").repeat(4)}</div>
    <div class="cdw">${CARD(c.imgl,"bc","inset:0;box-shadow:0 40px 0 rgba(0,0,0,.35),0 0 0 8px #05060a")}</div><div class="nmp ${nmc(c.name)}">${c.name}</div><div class="rkp">#${i+1}</div>
