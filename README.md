@@ -7,7 +7,7 @@ Dark, animated 9:16 price-mover reels for Pokémon, One Piece, Magic (incl. Marv
 ```bash
 python3 tcg.py sync          # daily price archives from tcgcsv.com (last 35 days + weekly back to ~4 months)
 python3 concepts.py          # pick the movers for every concept -> data/concepts/*.json
-python3 make_reels.py        # render 1080x1920 30fps H.264 reels -> site/reels/
+python3 make_reels.py        # render 4K (2160x3840) 30fps H.264 reels -> site/reels/ (slow: ~1 hr for all)
 python3 build_site.py        # assemble docs/ (hub page, videos, captions)
 ```
 
@@ -37,4 +37,4 @@ Add a concept in `concepts.py` `build()`: pick a game, set (`gid_by_name`) or na
 - Prices are raw (ungraded) TCGplayer market prices from the free tcgcsv.com daily archives.
 - A change compares 7-day median prices at each end of the window and needs 20+ daily prices, so one odd sale doesn't create a fake mover.
 - Card art: TCGplayer product images; One Piece uses Bandai's official card list art (stamped "SAMPLE" by Bandai).
-- Instagram spec: 1080x1920, 30 fps, H.264 High, CRF 16, silent AAC track, text inside the Reels safe zone (top 270px, bottom 670px, 65px sides). No audio: add a trending sound in the app.
+- Export: 4K 2160x3840 (layout is 1080x1920 rendered at 2x), 30 fps, H.264 High@5.1, CRF 15 capped at 24 Mbps, no grain layer, silent AAC track, text inside the Reels safe zone (top 270px, bottom 670px, 65px sides). No audio: add a trending sound in the app.

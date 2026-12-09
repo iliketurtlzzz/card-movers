@@ -143,43 +143,72 @@ def stamp(period):
 
 POKE, MTG, OP, DBF = "3", "1", "68", "80"
 
+
+SETS = [  # key, TCGplayer group names, display name, era line, accent, year
+    ("set-base", ["Base Set"], "BASE SET", "VINTAGE · 1999", "#9D5CFF", "Unlimited"),
+    ("set-neo-genesis", ["Neo Genesis"], "NEO GENESIS", "VINTAGE · 2000", "#9D5CFF", None),
+    ("set-evolutions", ["XY - Evolutions"], "XY EVOLUTIONS", "MID ERA · 2016", "#9D5CFF", None),
+    ("set-hidden-fates", ["Hidden Fates", "Hidden Fates: Shiny Vault"], "HIDDEN FATES", "MID ERA · 2019", "#9D5CFF", None),
+    ("set-evolving-skies", ["SWSH07: Evolving Skies"], "EVOLVING SKIES", "MODERN · 2021", "#9D5CFF", None),
+    ("set-surging-sparks", ["SV08: Surging Sparks"], "SURGING SPARKS", "MODERN · 2024", "#9D5CFF", None),
+    ("set-delta-reign", ["ME06: Delta Reign"], "DELTA REIGN", "NEWEST · 2026", "#9D5CFF", None),
+]
+VAR = {"1st Edition Holofoil": "1st Edition", "1st Edition": "1st Edition", "Unlimited Holofoil": "Unlimited", "Unlimited": "Unlimited",
+       "Reverse Holo": "Reverse Holo", "Holofoil": "Holo"}
+
+def short_tag(c, default=None):
+    parts = re.findall(r"\(([^)]*)\)", c["name"])
+    tags = [VAR.get(x, x) for x in parts if not re.fullmatch(r"[\dA-Za-z]{0,3}\d+", x)]
+    c["short"] = re.sub(r"\s*\([^)]*\)", "", c["name"]).strip()
+    c["tag"] = " · ".join(tags) or default
+    return c
+
+def set_top(groups, n=12, default_tag=None):
+    gids = set(g for name in groups for g in gid_by_name(POKE, name))
+    cs = candidates(POKE, gids=gids, min_price=3, liquid=0)
+    return [short_tag(c, default_tag) for c in top_price(cs, n)]
+
 def build():
     C = {}
     allp = [c for c in candidates(POKE, min_price=15) if not re.search(r"Reverse|Staff|Prerelease|- (19|20)\d\d \(", c["name"])]
-    C["poke-gainers"] = dict(tpl="split", accent="#2BF59A", kicker="30-DAY GAINERS", hook=["BIGGEST", "POKÉMON", "GAINERS"],
+    C["poke-gainers"] = dict(tpl="split", accent="#9D5CFF", kicker="30-DAY GAINERS", hook=["BIGGEST", "POKÉMON", "GAINERS"],
         sub=f"This month · {stamp(30)}", cards=top_up(allp), end=["WHICH ONE", "DID YOU", "SELL EARLY?"], game="Pokémon")
-    C["poke-drops"] = dict(tpl="terminal", accent="#FF4D6D", kicker="30-DAY DROPS", hook=["POKÉMON", "CARDS", "CRASHING"],
+    C["poke-drops"] = dict(tpl="terminal", accent="#9D5CFF", kicker="30-DAY DROPS", hook=["POKÉMON", "CARDS", "CRASHING"],
         sub=f"Biggest drops · {stamp(30)}", cards=top_dn(allp), end=["BUY THE DIP", "OR STAY", "AWAY?"], game="Pokémon")
     s151 = candidates(POKE, gids=set(gid_by_name(POKE, "SV: Scarlet & Violet 151")), min_price=15)
-    C["151-movers"] = dict(tpl="hero", accent="#FF3B5C", kicker="151 · THIS MONTH", hook=["TOP 151", "MOVERS", "THIS MONTH"],
+    C["151-movers"] = dict(tpl="hero", accent="#9D5CFF", kicker="151 · THIS MONTH", hook=["TOP 151", "MOVERS", "THIS MONTH"],
         sub=f"Scarlet & Violet 151 · {stamp(30)}", cards=top_abs(s151), end=["WHICH 151", "CARD ARE YOU", "CHASING?"], game="Pokémon")
     dr = candidates(POKE, gids=set(gid_by_name(POKE, "SV10: Destined Rivals")), min_price=15)
-    C["destined-rivals"] = dict(tpl="race", accent="#FF9F1C", kicker="DESTINED RIVALS", hook=["DESTINED", "RIVALS", "MOVERS"],
+    C["destined-rivals"] = dict(tpl="race", accent="#9D5CFF", kicker="DESTINED RIVALS", hook=["DESTINED", "RIVALS", "MOVERS"],
         sub=f"30-day race · {stamp(30)}", cards=top_abs(dr), end=["WHO WINS", "NEXT", "MONTH?"], game="Pokémon")
     gg = candidates(POKE, name=r"\bgengar\b", min_price=10, liquid=5)
-    C["gengar-movers"] = dict(tpl="spotlight", accent="#A66BFF", kicker="GENGAR WATCH", hook=["BIGGEST", "GENGAR", "MOVERS"],
+    C["gengar-movers"] = dict(tpl="spotlight", accent="#9D5CFF", kicker="GENGAR WATCH", hook=["BIGGEST", "GENGAR", "MOVERS"],
         sub=f"Every Gengar card · {stamp(30)}", cards=top_abs(gg), end=["WHICH", "GENGAR", "IS YOUR GRAIL?"], game="Pokémon")
     mt = candidates(POKE, name=r"\bmewtwo\b", min_price=10, liquid=5)
-    C["mewtwo-movers"] = dict(tpl="split", accent="#E77BFF", kicker="MEWTWO WATCH", hook=["BIGGEST", "MEWTWO", "MOVERS"],
+    C["mewtwo-movers"] = dict(tpl="split", accent="#9D5CFF", kicker="MEWTWO WATCH", hook=["BIGGEST", "MEWTWO", "MOVERS"],
         sub=f"Every Mewtwo card · {stamp(30)}", cards=top_abs(mt), end=["WHICH", "MEWTWO", "IS YOUR GRAIL?"], game="Pokémon")
     pe = candidates(POKE, gids=set(gid_by_name(POKE, "SV: Prismatic Evolutions")), min_price=20)
-    C["prismatic-top10"] = dict(tpl="grid", accent="#7FE7FF", kicker="PRISMATIC EVOLUTIONS", hook=["TOP 10", "MOST", "EXPENSIVE"],
+    C["prismatic-top10"] = dict(tpl="grid", accent="#9D5CFF", kicker="PRISMATIC EVOLUTIONS", hook=["TOP 10", "MOST", "EXPENSIVE"],
         sub="Prismatic Evolutions · raw prices", cards=top_price(pe, 10), end=["WHICH ONE", "DID YOU", "PULL?"], game="Pokémon")
     fd = first_day(POKE, "ME04: Chaos Rising", 1)
-    C["chaos-rising-day1"] = dict(tpl="thennow", accent="#FFD23F", kicker="RELEASE DAY VS NOW", hook=["1ST DAY", "PRICE VS", "TODAY"],
+    C["chaos-rising-day1"] = dict(tpl="thennow", accent="#9D5CFF", kicker="RELEASE DAY VS NOW", hook=["1ST DAY", "PRICE VS", "TODAY"],
         sub="Chaos Rising chase", cards=fd, end=["BUY AT", "RELEASE OR", "WAIT?"], game="Pokémon")
     op = [c for c in candidates(OP, min_price=12) if not re.search(r"Treasure|Prize|Promo|Championship|Judge|Winner|Pre-Release|Store|Manga|SP\b", c["name"])]
-    C["one-piece-movers"] = dict(tpl="poster", accent="#FF2E2E", kicker="ONE PIECE TCG", hook=["ONE PIECE", "BIGGEST", "MOVERS"],
+    C["one-piece-movers"] = dict(tpl="poster", accent="#9D5CFF", kicker="ONE PIECE TCG", hook=["ONE PIECE", "BIGGEST", "MOVERS"],
         sub=f"This month · {stamp(30)}", cards=top_up(op), end=["WHO'S", "YOUR", "CAPTAIN?"], game="One Piece")
     ms = candidates(MTG, gids=set(gid_by_name(MTG, "Marvel Super Heroes")), min_price=5)
-    C["marvel-movers"] = dict(tpl="poster", accent="#E62429", kicker="MARVEL SUPER HEROES", hook=["MARVEL", "CARDS", "MOVING"],
+    C["marvel-movers"] = dict(tpl="poster", accent="#9D5CFF", kicker="MARVEL SUPER HEROES", hook=["MARVEL", "CARDS", "MOVING"],
         sub=f"Magic: Marvel Super Heroes · {stamp(30)}", cards=top_abs(ms), end=["WHICH HERO", "ARE YOU", "HOLDING?"], game="Magic")
     db = [c for c in candidates(DBF, min_price=8) if not re.search(r"Energy Marker", c["name"])]
-    C["dbz-fusion-movers"] = dict(tpl="hero", accent="#FF8A00", kicker="DBS FUSION WORLD", hook=["DRAGON BALL", "FUSION WORLD", "MOVERS"],
+    C["dbz-fusion-movers"] = dict(tpl="hero", accent="#9D5CFF", kicker="DBS FUSION WORLD", hook=["DRAGON BALL", "FUSION WORLD", "MOVERS"],
         sub=f"This month · {stamp(30)}", cards=top_up(db), end=["WHICH ONE", "POWERS", "YOUR DECK?"], game="Dragon Ball")
     mg = candidates(MTG, min_price=20)
-    C["magic-movers"] = dict(tpl="terminal", accent="#2BF59A", kicker="MAGIC: THE GATHERING", hook=["MAGIC", "CARDS", "SPIKING"],
+    C["magic-movers"] = dict(tpl="terminal", accent="#9D5CFF", kicker="MAGIC: THE GATHERING", hook=["MAGIC", "CARDS", "SPIKING"],
         sub=f"This month · {stamp(30)}", cards=top_up(mg), end=["WHAT'S", "SPIKING", "NEXT?"], game="Magic")
+    for key, groups, nm, era, ac, dtag in SETS:
+        cards = set_top(groups, 12, dtag)
+        C[key] = dict(tpl="top12", accent=ac, kicker=era, setname=nm, hook=["TOP 12", "MOST", "EXPENSIVE"],
+            sub=f"{nm.title()} · raw prices", cards=cards, end=["WHICH ONE", "IS YOUR", "GRAIL?"], game="Pokémon")
     return C
 
 if __name__ == "__main__":

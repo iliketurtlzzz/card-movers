@@ -8,9 +8,10 @@ DOCS = R / "docs"; (DOCS / "reels").mkdir(parents=True, exist_ok=True); (DOCS / 
 REELS = R / "site" / "reels"
 CON = R / "data" / "concepts"
 TPL = {"split": "Split Chart", "terminal": "Ticker Terminal", "hero": "Hero Stamp", "race": "Line Race",
-       "spotlight": "3D Spotlight", "grid": "Top 10 Grid", "thennow": "Release vs Now", "poster": "Comic Poster"}
-ORDER = ["poke-gainers", "151-movers", "gengar-movers", "prismatic-top10", "chaos-rising-day1", "destined-rivals",
-         "poke-drops", "mewtwo-movers", "one-piece-movers", "marvel-movers", "dbz-fusion-movers", "magic-movers"]
+       "spotlight": "3D Spotlight", "grid": "Top 10 Grid", "thennow": "Release vs Now", "poster": "Comic Poster", "top12": "Set Top 12"}
+ORDER = ["set-base", "set-neo-genesis", "set-evolutions", "set-hidden-fates", "set-evolving-skies", "set-surging-sparks", "set-delta-reign",
+         "prismatic-top10", "chaos-rising-day1", "destined-rivals", "poke-drops", "mewtwo-movers", "one-piece-movers", "dbz-fusion-movers", "magic-movers"]
+POSTED = {"poke-gainers", "151-movers", "gengar-movers", "marvel-movers"}   # already posted: kept out of the hub
 TAGS = {"Pokémon": "#pokemon #pokemoncards #pokemontcg #pokemoncollector #tcg",
         "One Piece": "#onepiece #onepiecetcg #onepiececardgame #optcg #tcg",
         "Magic": "#mtg #magicthegathering #mtgfinance #mtgcommunity #tcg",
@@ -21,36 +22,46 @@ def dur(f):
                           "-of", "csv=p=0", str(f)], capture_output=True, text=True).stdout.strip()
     return round(float(out)) if out else 0
 
+def res(f):
+    h = subprocess.run([str(Path.home() / "video-tools/bin/ffprobe"), "-v", "error", "-select_streams", "v", "-show_entries", "stream=height",
+                        "-of", "csv=p=0", str(f)], capture_output=True, text=True).stdout.strip()
+    return "4K" if h and int(h) >= 3840 else "1080p"
+
 def pct(v): return f"{'+' if v >= 0 else '−'}{abs(v):.1f}%"
 def money(v): return f"${v:,.0f}" if v >= 100 else f"${v:,.2f}"
 
+def title(D):
+    return f"{D['setname'].title()}: Top 12 Most Expensive" if D["tpl"] == "top12" else " ".join(D["hook"]).title()
+
 def caption(D):
-    head = " ".join(D["hook"]).title().replace("Pokémon", "Pokémon")
-    L = [head + (" 📈" if D["tpl"] != "terminal" or D["accent"] != "#FF4D6D" else " 📉"), ""]
+    head = title(D)
+    L = [head + (" 📉" if D["cards"] and all(c.get("chg", 0) < 0 for c in D["cards"]) and D["tpl"] != "top12" else " 📈"), ""]
     cards = D["cards"]
     if D["tpl"] == "thennow":
         c = cards[0]
         L.append(f"{c['name']} ({c['set']}): {money(c['day1'])} on release day → {money(c['price'])} today ({pct(c['chg_since'])}).")
-    elif D["tpl"] == "grid":
-        for i, c in enumerate(cards): L.append(f"{i+1}. {c['name']} #{c['num']}: {money(c['price'])}")
+    elif D["tpl"] in ("grid", "top12"):
+        for i, c in enumerate(cards):
+            nm = f"{c.get('short', c['name'])}" + (f" ({c['tag']})" if c.get("tag") else "")
+            L.append(f"{i+1}. {nm} #{c['num']}: {money(c['price'])}")
     else:
         one_set = len({c["set"] for c in cards}) == 1
         for i, c in enumerate(cards):
             tag = f"#{c['num']}" if one_set and c.get("num") else c["set"]
             L.append(f"{i+1}. {c['name']} ({tag}) {pct(c['chg'])} → {money(c['price'])}")
     L += ["", f"{' '.join(D['end']).capitalize()} 👇", "",
-          "Raw TCGplayer market prices, last 30 days. Prices move fast: check before you buy or sell. Not financial advice.", "",
+          ("Raw TCGplayer market prices as of " + D["asof"] + "." if D["tpl"] == "top12" else "Raw TCGplayer market prices, last 30 days.") + " Prices move fast: check before you buy or sell. Not financial advice.", "",
           TAGS.get(D["game"], "#tcg")]
     return "\n".join(L)
 
 posts, asof = [], ""
-for k in ORDER + sorted(p.stem for p in CON.glob("*.json") if p.stem not in ORDER):
+for k in ORDER + sorted(p.stem for p in CON.glob("*.json") if p.stem not in ORDER and p.stem not in POSTED):
     f = CON / f"{k}.json"; v = REELS / f"{k}.mp4"
     if not f.exists() or not v.exists() or not (REELS / f"{k}-cover.jpg").exists(): continue
     D = json.loads(f.read_text()); asof = max(asof, D["asof"])
     shutil.copy2(v, DOCS / "reels" / v.name); shutil.copy2(REELS / f"{k}-cover.jpg", DOCS / "reels" / f"{k}-cover.jpg")
-    posts.append(dict(key=k, title=" ".join(D["hook"]).title(), sub=D["sub"], game=D["game"], template=TPL[D["tpl"]],
-                      accent=D["accent"], video=f"reels/{k}.mp4", cover=f"reels/{k}-cover.jpg", dur=dur(v), caption=caption(D)))
+    posts.append(dict(key=k, title=title(D), sub=D["sub"], game=D["game"], template=TPL[D["tpl"]],
+                      accent=D["accent"], video=f"reels/{k}.mp4", res=res(v), mb=round(v.stat().st_size / 1048576), cover=f"reels/{k}-cover.jpg", dur=dur(v), caption=caption(D)))
 (DOCS / "data" / "posts.json").write_text(json.dumps(dict(asof=asof, posts=posts), indent=1))
 shutil.copy2(R / "hub" / "index.html", DOCS / "index.html")
 (DOCS / ".nojekyll").write_text("")

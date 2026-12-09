@@ -3,24 +3,24 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;background:#05060a;overflow:hidden}
-:root{--ac:#2BF59A;--up:#2BF59A;--dn:#FF4D6D}
+:root{--ac:#9D5CFF;--up:#C6F432;--dn:#FF4D6D;--lime:#C6F432;--pur:#9D5CFF}
 .frame{position:relative;width:1080px;height:1920px;overflow:hidden;color:#fff;font-family:Inter}
 .L{position:absolute;inset:0}
 .bgimg{position:absolute;inset:-220px;background-size:cover;background-position:center;filter:blur(80px) saturate(1.7);opacity:.3}
 .glow{position:absolute;width:1500px;height:1500px;left:-210px;top:80px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 40%,transparent) 0,transparent 62%);opacity:.5}
-.glow2{position:absolute;width:1300px;height:1300px;left:300px;top:900px;border-radius:50%;background:radial-gradient(circle,rgba(90,120,255,.22) 0,transparent 62%);opacity:.6}
+.glow2{position:absolute;width:1300px;height:1300px;left:300px;top:900px;border-radius:50%;background:radial-gradient(circle,rgba(198,244,50,.16) 0,transparent 62%);opacity:.6}
 .sweep{position:absolute;left:-600px;top:-200px;width:500px;height:2400px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);transform:rotate(18deg)}
 .floor{position:absolute;left:0;right:0;top:1250px;height:670px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55))}
 .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at 50% 40%,#000 0,transparent 75%)}
 .vign{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(0,0,0,.8) 100%)}
-.noise{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.noise{position:absolute;inset:0;opacity:0;display:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .dots i{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--ac);box-shadow:0 0 12px var(--ac)}
 .kick{position:absolute;left:65px;right:65px;top:282px;display:flex;justify-content:space-between;align-items:center;font:800 24px/1 Inter;letter-spacing:.18em;z-index:20}
 .kick .k{color:var(--ac);display:flex;align-items:center;gap:12px}.kick .k b{width:12px;height:12px;border-radius:50%;background:var(--ac);box-shadow:0 0 14px var(--ac)}
 .kick .n{font-family:"JetBrains Mono";opacity:.7;letter-spacing:.06em}
 .pbar{position:absolute;left:65px;right:65px;top:322px;height:4px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;z-index:20}.pbar i{display:block;height:100%;width:0;background:var(--ac);box-shadow:0 0 10px var(--ac)}
 .disp{font-family:Anton;text-transform:uppercase;line-height:.9;letter-spacing:.005em}
-.chrome{background:linear-gradient(180deg,#fff 0%,#fff 40%,var(--ac) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chrome{background:linear-gradient(180deg,#fff 0%,#fff 35%,var(--lime) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .up{color:var(--up)}.dn{color:var(--dn)}
 .gup{text-shadow:0 0 40px rgba(43,245,154,.55)}.gdn{text-shadow:0 0 40px rgba(255,77,109,.55)}
 /* card */
@@ -80,7 +80,7 @@ html,body{width:1080px;height:1920px;background:#05060a;overflow:hidden}
 .hero .cdw{position:absolute;left:190px;top:360px;width:700px;height:977px}
 .hero .bar1{position:absolute;left:0;right:0;top:300px;height:0}
 .hero .stamp{position:absolute;right:50px;top:930px;padding:22px 30px 18px;border-radius:18px;transform:rotate(-6deg);font:800 112px/1 "JetBrains Mono";letter-spacing:-.04em;box-shadow:0 30px 60px rgba(0,0,0,.6)}
-.hero .stamp.u{background:var(--up);color:#03140b}.hero .stamp.d{background:var(--dn);color:#1c0208}
+.hero .stamp.u{background:var(--up);color:#141a03}.hero .stamp.d{background:var(--dn);color:#1c0208}
 .hero .stamp small{display:block;font:800 26px/1 Inter;letter-spacing:.14em;margin-bottom:8px;opacity:.75}
 .hero .nmb{position:absolute;left:50px;top:370px;max-width:700px;padding:16px 24px;background:rgba(5,6,10,.82);backdrop-filter:blur(10px);border-left:8px solid var(--ac);border-radius:6px}
 .hero .nmb h2{font-size:64px}.hero .nmb p{font:600 24px/1.2 Inter;color:rgba(255,255,255,.65);margin-top:8px}
@@ -111,6 +111,18 @@ html,body{width:1080px;height:1920px;background:#05060a;overflow:hidden}
 .gr .big .rkb{position:absolute;left:-150px;top:10px;z-index:6;font:400 190px/1 Anton;color:var(--ac);-webkit-text-stroke:6px #05060a;paint-order:stroke fill;text-shadow:0 10px 30px rgba(0,0,0,.75),0 0 50px color-mix(in srgb,var(--ac) 60%,transparent)}
 .gr .gt{position:absolute;left:65px;right:65px;top:370px;text-align:center}
 .gr .gt h2{font-size:96px}.gr .gt p{font:800 24px/1 Inter;letter-spacing:.16em;color:var(--ac);margin-top:12px}
+/* top12 */
+.t12 .hd{position:absolute;left:65px;right:65px;top:342px;text-align:center}
+.t12 .hd h2{font-size:80px;white-space:nowrap}.t12 .hd h2.sm{font-size:68px}
+.t12 .hd p{font:800 20px/1 Inter;letter-spacing:.16em;color:var(--ac);margin-top:8px}
+.t12 .sl{position:absolute;width:196px;transform-origin:50% 50%}
+.t12 .sl .pr{height:46px;text-align:center;font:400 44px/46px Anton;letter-spacing:.01em;color:#fff;text-shadow:0 0 22px color-mix(in srgb,var(--ac) 70%,transparent),0 4px 12px rgba(0,0,0,.8);margin-bottom:6px}
+.t12 .sl .cd{position:relative;width:196px;height:273px;box-shadow:0 18px 40px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.1)}
+.t12 .sl.one .cd{box-shadow:0 18px 40px rgba(0,0,0,.7),0 0 0 3px var(--ac),0 0 40px var(--ac)}
+.t12 .info{position:absolute;left:65px;right:65px;top:1175px;text-align:center}
+.t12 .info .rk{display:inline-block;font:900 30px/1 "JetBrains Mono";background:var(--ac);color:#05060a;padding:8px 14px;border-radius:9px;vertical-align:middle;margin-right:14px}
+.t12 .info .pp{font:400 84px/1 Anton;vertical-align:middle;text-shadow:0 0 40px color-mix(in srgb,var(--ac) 70%,transparent)}
+.t12 .info .nm{font:700 28px/1.2 Inter;color:rgba(255,255,255,.8);margin-top:10px}
 /* then/now */
 .tn .cdw{position:absolute;left:65px;top:380px;width:440px;height:614px}
 .tn .meta{position:absolute;left:540px;right:65px;top:384px}
@@ -164,7 +176,7 @@ function bg(t,img){
 /* ---------- chart ---------- */
 let CID=0;
 function chartSVG(hist,W,H,o={}){
-  const id="c"+(CID++),PL=o.pl??30,PR=o.pr??150,PT=o.pt??70,PB=o.pb??46,col=o.col||"#2BF59A";
+  const id="c"+(CID++),PL=o.pl??30,PR=o.pr??150,PT=o.pt??70,PB=o.pb??46,col=o.col||"#C6F432";
   if(!hist||hist.length<2)return {svg:"",id};
   const t0=Date.parse(hist[0][0]),t1=Date.parse(hist[hist.length-1][0]);
   const vs=hist.map(p=>p[1]),lo=Math.min(...vs),hi=Math.max(...vs),pad=(hi-lo)*.12||hi*.05;
@@ -174,7 +186,7 @@ function chartSVG(hist,W,H,o={}){
   const last=pts[pts.length-1];
   const fmtd=s=>new Date(s+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"}).toUpperCase();
   const gl=[0,.5,1].map(f=>{const y=PT+(H-PT-PB)*f,v=(hi+pad)-((hi+pad)-(lo-pad))*f;return `<line x1="${PL}" x2="${W-PR+20}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.08)" stroke-dasharray="4 8"/>`+(o.axis?`<text x="${W-PR+28}" y="${y+6}" fill="rgba(255,255,255,.45)" font-family="JetBrains Mono" font-weight="700" font-size="17">${money(v)}</text>`:"");}).join("");
-  const vol=o.vol?hist.slice(1).map((p,k)=>{const ch=Math.abs(p[1]-hist[k][1])/(hi-lo||1),x=X(p[0]);return `<rect x="${x-3}" y="${H-PB-ch*60}" width="6" height="${ch*60}" fill="${p[1]>=hist[k][1]?"#2BF59A":"#FF4D6D"}" opacity=".45"/>`;}).join(""):"";
+  const vol=o.vol?hist.slice(1).map((p,k)=>{const ch=Math.abs(p[1]-hist[k][1])/(hi-lo||1),x=X(p[0]);return `<rect x="${x-3}" y="${H-PB-ch*60}" width="6" height="${ch*60}" fill="${p[1]>=hist[k][1]?"#C6F432":"#FF4D6D"}" opacity=".45"/>`;}).join(""):"";
   const svg=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".42"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient>
   <clipPath id="${id}c"><rect class="clip" x="0" y="0" width="0" height="${H}"/></clipPath><filter id="${id}f" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>${gl}${vol}
   <g clip-path="url(#${id}c)"><path d="${d} L${last[0]},${H-PB} L${pts[0][0]},${H-PB} Z" fill="url(#${id}g)"/>
@@ -212,7 +224,7 @@ const T={};
 /* SPLIT: card left, stats right, chart below, leaderboard recap */
 T.split={beat:3.6,recap:6,
  body(){this.dur=NC*this.beat+this.recap;
-  return C.map((c,i)=>{const ch=chartSVG(c.hist,950,290,{col:up(c)?"#2BF59A":"#FF4D6D"});c._w=950;
+  return C.map((c,i)=>{const ch=chartSVG(c.hist,950,290,{col:up(c)?"#C6F432":"#FF4D6D"});c._w=950;
    return `<div class="L sp b" id="b${i}">${CARD(c.imgl,"bc","left:65px;top:370px;width:390px;height:544px")}<span class="rk">#${i+1}</span><h2 class="disp nm ${nmc(c.name)}">${c.name}</h2><p class="st">${c.set}${c.num?" · #"+c.num:""}</p>
    <div class="pct ${up(c)?"up gup":"dn gdn"}"></div><div class="px"><s>${money(c.from)}</s><span>→</span><b>${money(c.price)}</b></div>
    <div class="chart" style="left:65px;top:952px;width:950px;height:290px"><span class="lbl">PRICE HISTORY · RAW</span><span class="cs">TCGplayer market</span>${ch.svg}</div></div>`;}).join("")+boardHTML();},
@@ -224,7 +236,7 @@ T.split={beat:3.6,recap:6,
    const ch=Q(b,".chart"),cp=eo(seg(v,.4,.8));ch.style.opacity=cp*(1-ex);ch.style.transform=`translateY(${(1-cp)*60}px)`;drawChart(b,v,.75,2.2,950);});
   boardSeek(u-NC*this.beat,this.recap);return cur;}};
 function boardHTML(){const mx=Math.max(...C.map(c=>Math.abs(c.chg)));
- return `<div class="L board" id="board"><h2 class="disp">THE <span class="chrome">BOARD</span></h2><div class="rows">${C.map((c,i)=>`<div class="row"><div class="th">${CARD(c.imgl,"","inset:0;border-radius:6px")}</div><div class="mid"><div class="t">${c.name}<small>${c.set}</small></div><div class="track"><div class="fill" data-w="${Math.abs(c.chg)/mx*100}" style="background:${up(c)?"linear-gradient(90deg,#0e8f5a,#2BF59A)":"linear-gradient(90deg,#8f1530,#FF4D6D)"};box-shadow:0 0 18px ${up(c)?"rgba(43,245,154,.5)":"rgba(255,77,109,.5)"}"></div></div></div><div class="v ${up(c)?"up":"dn"}"></div></div>`).join("")}</div></div>`;}
+ return `<div class="L board" id="board"><h2 class="disp">THE <span class="chrome">BOARD</span></h2><div class="rows">${C.map((c,i)=>`<div class="row"><div class="th">${CARD(c.imgl,"","inset:0;border-radius:6px")}</div><div class="mid"><div class="t">${c.name}<small>${c.set}</small></div><div class="track"><div class="fill" data-w="${Math.abs(c.chg)/mx*100}" style="background:${up(c)?"linear-gradient(90deg,#6E8F12,#C6F432)":"linear-gradient(90deg,#8f1530,#FF4D6D)"};box-shadow:0 0 18px ${up(c)?"rgba(43,245,154,.5)":"rgba(255,77,109,.5)"}"></div></div></div><div class="v ${up(c)?"up":"dn"}"></div></div>`).join("")}</div></div>`;}
 function boardSeek(r,R){const bd=$("board");if(!bd)return;if(r<0||r>R){bd.style.opacity=0;return;}bd.style.opacity=seg(r,0,.35)*(1-seg(r,R-.3,R));
  const hp=eo(seg(r,0,.5));Q(bd,"h2").style.transform=`translateY(${(1-hp)*40}px)`;
  QA(bd,".row").forEach((row,i)=>{const p=eo(seg(r,.15+i*.1,.55+i*.1)),f=eio(seg(r,.45+i*.1,1.5+i*.1));row.style.opacity=p;row.style.transform=`translateX(${(1-p)*80}px)`;
@@ -233,7 +245,7 @@ function boardSeek(r,R){const bd=$("board");if(!bd)return;if(r<0||r>R){bd.style.
 T.terminal={beat:3.6,recap:6,
  body(){this.dur=NC*this.beat+this.recap;
   const tape=C.map(c=>`<span class="${up(c)?"up":"dn"}">${c.name.toUpperCase()} ${up(c)?"▲":"▼"} ${pctT(c.chg)}</span>`).join("");
-  return `<div class="scan"></div><div class="tape" id="tape"><div>${tape+tape+tape}</div></div>`+C.map((c,i)=>{const ch=chartSVG(c.hist,950,330,{col:up(c)?"#2BF59A":"#FF4D6D",axis:true,vol:true,pr:120,endl:false});
+  return `<div class="scan"></div><div class="tape" id="tape"><div>${tape+tape+tape}</div></div>`+C.map((c,i)=>{const ch=chartSVG(c.hist,950,330,{col:up(c)?"#C6F432":"#FF4D6D",axis:true,vol:true,pr:120,endl:false});
    return `<div class="L tm b" id="b${i}">${CARD(c.imgl,"bc","left:65px;top:440px;width:330px;height:460px")}<div class="tk">#${i+1} · ${D.game.toUpperCase()} · RAW</div><h2 class="nm ${nmc(c.name)}">${c.name}</h2><p class="st">${c.set}${c.num?" #"+c.num:""}</p>
    <div class="big ${up(c)?"up gup":"dn gdn"}"></div><div class="px"><s>${money(c.from)}</s><span>→</span><b>${money(c.price)}</b></div>
    <div class="chart" style="left:65px;top:930px;width:950px;height:330px"><span class="lbl">30D · DAILY CLOSE</span>${ch.svg}</div></div>`;}).join("")+boardHTML();},
@@ -248,7 +260,7 @@ T.terminal={beat:3.6,recap:6,
 /* HERO: giant card, % stamp */
 T.hero={beat:3.4,recap:6,
  body(){this.dur=NC*this.beat+this.recap;
-  return C.map((c,i)=>{const ch=chartSVG(c.hist,420,70,{col:up(c)?"#2BF59A":"#FF4D6D",pl:4,pr:4,pt:8,pb:8,endl:false,dates:false});
+  return C.map((c,i)=>{const ch=chartSVG(c.hist,420,70,{col:up(c)?"#C6F432":"#FF4D6D",pl:4,pr:4,pt:8,pb:8,endl:false,dates:false});
    return `<div class="L hero b" id="b${i}"><div class="cdw">${CARD(c.imgl,"bc","inset:0")}</div>
    <div class="nmb"><h2 class="disp ${nmc(c.name)}">#${i+1} ${c.name}</h2><p>${c.set}${c.num?" · #"+c.num:""}</p></div>
    <div class="stamp ${up(c)?"u":"d"}"><small>${up(c)?"UP":"DOWN"} 30 DAYS</small><span class="sv"></span></div>
@@ -270,7 +282,7 @@ T.race={run:7.5,win:3.2,recap:6,
   C.forEach(c=>{const base=(c.hist.find(p=>p[0]>=cut)||c.hist[0])[1];c._s=this.dates.map(d=>{let v=null;for(const p of c.hist){if(p[0]<=d)v=p[1];}return v==null?0:(v-base)/base*100;});});
   const all2=C.flatMap(c=>c._s),lo=Math.min(0,...all2),hi=Math.max(0,...all2),pad=(hi-lo)*.08;
   this.X=k=>PL+(W-PL-PR)*k/(this.dates.length-1);this.Y=v=>PT+(H-PT-PB)*(1-(v-(lo-pad))/((hi+pad)-(lo-pad)));
-  const cols=["#FF9F1C","#2BF59A","#7FE7FF","#FF4D6D","#C792FF","#FFE14A"];C.forEach((c,i)=>c._col=cols[i%cols.length]);
+  const cols=["#C6F432","#9D5CFF","#FFFFFF","#E3B8FF","#8FB82A","#6A3BD1"];C.forEach((c,i)=>c._col=cols[i%cols.length]);
   const zero=this.Y(0);
   return `<div class="L race" id="race"><div class="date" id="rdate"></div><svg class="rc" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
    <line x1="${PL}" x2="${W-PR}" y1="${zero}" y2="${zero}" stroke="rgba(255,255,255,.35)" stroke-dasharray="6 8"/><text x="${PL}" y="${zero-10}" fill="rgba(255,255,255,.5)" font-family="JetBrains Mono" font-size="18" font-weight="700">0%</text>
@@ -286,14 +298,14 @@ T.race={run:7.5,win:3.2,recap:6,
   }else r.style.opacity=0;
   /* winner card */
   const w=u-run,wn=$("win"),best=C.reduce((a,b)=>Math.abs(b.chg)>Math.abs(a.chg)?b:a);
-  if(!wn.innerHTML)wn.innerHTML=`${CARD(best.imgl,"bc rf","left:240px;top:380px;width:600px;height:837px")}<div class="disp" style="position:absolute;left:65px;right:65px;top:1120px;text-align:center;font-size:110px;color:${best._col};text-shadow:0 0 40px ${best._col}">${pctT(best.chg)}</div><div style="position:absolute;left:65px;right:65px;top:360px;text-align:center;font:400 60px/1 Anton;text-transform:uppercase;text-shadow:0 4px 20px #000">${best.name}</div>`;
+  if(!wn.innerHTML)wn.innerHTML=`${CARD(best.imgl,"bc rf","left:290px;top:450px;width:500px;height:698px")}<div class="disp" style="position:absolute;left:65px;right:65px;top:1168px;text-align:center;font-size:104px;color:${up(best)?"var(--up)":"var(--dn)"};text-shadow:0 0 40px ${up(best)?"var(--up)":"var(--dn)"}">${pctT(best.chg)}</div><div style="position:absolute;left:65px;right:65px;top:360px;text-align:center;font:400 60px/1 Anton;text-transform:uppercase;text-shadow:0 4px 20px #000">${best.name}</div>`;
   if(w>=0&&w<=this.win){wn.style.opacity=seg(w,0,.3)*(1-seg(w,this.win-.3,this.win));const cd=Q(wn,".bc"),p=eb(seg(w,0,.6));cd.style.transform=`perspective(1400px) rotateY(${(1-p)*90+Math.sin(w*1.5)*8}deg) scale(${.8+.2*p})`;shine(cd,w,.3,1.4);bg(0,best.imgl);}else wn.style.opacity=0;
   boardSeek(u-run-this.win,this.recap);return -1;}};
 /* SPOTLIGHT: 3D ring */
 T.spotlight={step:3,recap:6,
  body(){this.dur=NC*this.step+this.recap;
   return `<div class="L spot" id="spot"><div class="beam"></div><div class="ring" id="ring">${C.map((c,i)=>CARD(c.imgl,"rc rf")).join("")}</div>
-  ${C.map((c,i)=>{const ch=chartSVG(c.hist,600,64,{col:up(c)?"#2BF59A":"#FF4D6D",pl:6,pr:6,pt:8,pb:8,endl:false,dates:false});return `<div class="info" id="si${i}"><h2 class="disp ${nmc(c.name)}">#${i+1} ${c.name}</h2><p>${c.set} · ${money(c.from)} → <b style="color:#fff">${money(c.price)}</b></p><div class="pct ${up(c)?"up gup":"dn gdn"}"></div><div style="display:flex;justify-content:center;margin-top:4px">${ch.svg}</div></div>`;}).join("")}</div>`+boardHTML();},
+  ${C.map((c,i)=>{const ch=chartSVG(c.hist,600,64,{col:up(c)?"#C6F432":"#FF4D6D",pl:6,pr:6,pt:8,pb:8,endl:false,dates:false});return `<div class="info" id="si${i}"><h2 class="disp ${nmc(c.name)}">#${i+1} ${c.name}</h2><p>${c.set} · ${money(c.from)} → <b style="color:#fff">${money(c.price)}</b></p><div class="pct ${up(c)?"up gup":"dn gdn"}"></div><div style="display:flex;justify-content:center;margin-top:4px">${ch.svg}</div></div>`;}).join("")}</div>`+boardHTML();},
  seek(u){const sp=$("spot");const R=this.step;
   if(u<=NC*R){sp.style.opacity=1-seg(u,NC*R-.3,NC*R);
    const pos=(()=>{const k=Math.floor(u/R),f=u/R-k;return k+eio(seg(f,0,.28));})(); /* snap rotation */
@@ -327,9 +339,40 @@ T.grid={each:1.9,hold:3.6,
   else{$("gbig").style.opacity=0;const h=u-NC*E,p=eo(seg(h,0,.5));$("gt").style.opacity=p;$("gt").style.transform=`translateY(${(1-p)*-30}px)`;
    QA($("gr"),".slot").forEach((s,i)=>{const w=Math.sin(h*2+i*.6)*4;s.style.transform=`translateY(${w}px)`;shine(Q(s,".cd"),h-i*.08,.2,1.2);});bg(0,C[0].imgl);}
   return cur;}};
+/* TOP12: set's most expensive cards, countdown into a 4x3 grid */
+T.top12={E:1.05,E1:2.4,hold:5.2,
+ body(){const n=NC;this.dur=(n-1)*this.E+this.E1+this.hold;
+  const cols=4,w=196,gap=22,x0=(1080-(cols*w+(cols-1)*gap))/2,y0=474,rh=339;
+  this.sl=C.map((c,i)=>({x:x0+(i%cols)*(w+gap),y:y0+Math.floor(i/cols)*rh}));
+  const asof=new Date(D.asof+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}).toUpperCase();
+  return `<div class="L t12" id="t12"><div class="hd" id="thd"><h2 class="disp chrome ${D.setname.length>14?"sm":""}">${D.setname}</h2><p>TOP ${n} MOST EXPENSIVE · RAW PRICES ${asof}</p></div>
+  ${C.map((c,i)=>`<div class="sl ${i==0?"one":""}" id="ts${i}" style="left:${this.sl[i].x}px;top:${this.sl[i].y}px"><div class="pr">${money(c.price)}</div>${CARD(c.imgl)}</div>`).join("")}
+  <div class="info" id="tin"><div><span class="rk" id="trk"></span><span class="pp" id="tpp"></span></div><div class="nm" id="tnm"></div></div></div>`;},
+ seek(u){const n=NC,E=this.E,run=(n-1)*E+this.E1;let showing=-1;
+  for(let k=0;k<n;k++){const i=n-1-k,el=$("ts"+i),st=k*E,len=k==n-1?this.E1:E,v=u-st,sl=this.sl[i];
+   const pr=Q(el,".pr");
+   if(v<0){el.style.opacity=0;continue;}
+   const cx=540-(sl.x+98),cy=800-(sl.y+52+136.5),S=2.3;
+   const pin=eb(seg(v,0,.28)),fly=eio(seg(v,len-.42,len-.06));
+   if(fly<1)showing=i;
+   const sc=(S*(.8+.2*pin))*(1-fly)+fly,tx=cx*(1-fly),ty=cy*(1-fly)+(1-pin)*120*(1-fly);
+   el.style.opacity=Math.min(1,seg(v,0,.15)*1.2);el.style.zIndex=fly<1?30:1;
+   el.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;
+   pr.style.opacity=fly;shine(Q(el,".cd"),v,.15,.9);
+   if(u>run){const h=u-run,w=Math.sin(h*1.8+i*.55)*3;el.style.transform=`translateY(${w}px)`;shine(Q(el,".cd"),h-i*.12,.3,1.4);}
+  }
+  /* dim landed cards while one is showcased */
+  for(let i=0;i<n;i++){const el=$("ts"+i);if(i!==showing&&+el.style.opacity>0)el.style.filter=showing>=0?"brightness(.45)":"none";else el.style.filter="none";}
+  const inf=$("tin");
+  if(showing>=0){const c=C[showing],k=n-1-showing,v=u-k*E,len=k==n-1?this.E1:E;
+   if(inf.dataset.i!=showing){$("trk").textContent="#"+(showing+1);$("tpp").textContent=money(c.price);$("tnm").textContent=c.short+(c.tag?" · "+c.tag:"")+(c.num?" · #"+c.num:"");inf.dataset.i=showing;}
+   inf.style.opacity=seg(v,.12,.3)*(1-seg(v,len-.5,len-.32));bg(0,c.imgl);}
+  else{inf.style.opacity=0;bg(0,C[0].imgl);}
+  $("thd").style.opacity=eo(seg(u,0,.4));
+  return -1;}};
 /* THEN/NOW: release-day price vs today */
 T.thennow={dur0:9.5,
- body(){this.dur=this.dur0;const c=C[0];const ch=chartSVG(c.hist,475,394,{col:c.chg_since>=0?"#2BF59A":"#FF4D6D",pr:24,pl:20,pt:56,endl:false});
+ body(){this.dur=this.dur0;const c=C[0];const ch=chartSVG(c.hist,475,394,{col:c.chg_since>=0?"#C6F432":"#FF4D6D",pr:24,pl:20,pt:56,endl:false});
   const rel=new Date(c.release+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}).toUpperCase();
   return `<div class="L tn" id="tn"><div class="cdw">${CARD(c.imgl,"bc rf","inset:0")}</div>
   <div class="meta"><h2 class="disp ${nmc(c.name)}">${c.name}</h2><p>${c.set}${c.num?" · #"+c.num:""}${c.rarity?"<br>"+c.rarity:""}</p></div>

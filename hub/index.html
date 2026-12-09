@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#05060a;--card:#0e1016;--line:rgba(255,255,255,.08);--mute:rgba(255,255,255,.55);--up:#2BF59A;--dn:#FF4D6D}
+:root{--bg:#05060a;--card:#0e1016;--line:rgba(255,255,255,.08);--mute:rgba(255,255,255,.55);--up:#C6F432;--pur:#9D5CFF;--dn:#FF4D6D}
 html,body{background:var(--bg);color:#fff;font-family:Inter,system-ui,sans-serif}
 body{min-height:100vh;background:radial-gradient(1200px 600px at 20% -10%,rgba(43,245,154,.12),transparent 60%),radial-gradient(900px 600px at 110% 10%,rgba(166,107,255,.12),transparent 60%),var(--bg)}
 header{padding:calc(22px + env(safe-area-inset-top)) 18px 10px;max-width:1200px;margin:0 auto}
@@ -53,6 +53,7 @@ h1 span{color:var(--up)}
 .sheet.on{display:flex}
 .sheet .in{width:100%;max-width:520px;background:#0b0d13;border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
 .sheet h3{font:800 19px/1.2 Inter;margin:0 0 4px}.sheet .sb{font:600 13px/1.4 Inter;color:var(--mute);margin:0 0 16px}
+.sheet .tip{font:500 12.5px/1.45 Inter;color:rgba(255,255,255,.85);background:rgba(43,245,154,.08);border:1px solid rgba(43,245,154,.35);border-radius:11px;padding:10px 12px;margin:-4px 0 12px}
 .step{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
 .step .n{flex:none;width:28px;height:28px;border-radius:50%;background:#1a1d26;font:800 13px/28px Inter;text-align:center}
 .step.done .n{background:var(--up);color:#05060a}
@@ -90,6 +91,7 @@ footer{color:var(--mute);font-size:12px;line-height:1.5;padding:0 18px 40px;max-
 </div>
 <div class="sheet" id="sh"><div class="in">
   <h3>Post to Instagram</h3><p class="sb" id="shsub"></p>
+  <div class="tip"><b>Sharp, not blurry:</b> in Instagram go to your profile → ☰ → Media quality → turn on <b>Upload at highest quality</b>. Post on Wi-Fi, and give it a few minutes after posting to finish processing the HD version.</div>
   <div class="step" id="st1"><div class="n">1</div><div class="tx">Caption copied<small>It's on your clipboard, ready to paste into Instagram.</small><button id="shcap">Copy caption again</button></div></div>
   <div class="step" id="st2"><div class="n">2</div><div class="tx">Send the video to Instagram<small id="st2s">Tap Instagram in the share sheet and pick Reel. Paste the caption, set it as a trial reel, then share.</small><button class="pri" id="shshare">Share video to Instagram</button></div></div>
   <div class="step" id="st3"><div class="n">3</div><div class="tx">Didn't see Instagram in the share sheet?<small>Save the video, open Instagram, tap + then Reel, and pick it from your camera roll.</small><button id="shsave">Save video</button><button id="shopen">Open Instagram</button></div></div>
@@ -141,14 +143,14 @@ function openSheet(){const p=SHOWN[cur];
 function render(){
   SHOWN=POSTS.filter(p=>filter==="All"||p.game===filter||p.template===filter);
   $("grid").innerHTML=SHOWN.map((p,i)=>`<div class="tile" data-i="${i}"><div class="th"><img src="${p.cover}" alt="" loading="lazy"><span class="tag" style="color:${p.accent}">${p.template.toUpperCase()}</span><span class="dur">${p.dur}s</span>${posted(p)?`<span class="posted">POSTED ✓</span>`:""}<div class="play"><i></i></div></div>
-    <div class="meta"><div class="t">${p.title}</div><div class="s">${p.game} · ${p.sub}</div><button class="sv" data-s="${i}">Save video</button></div></div>`).join("");
+    <div class="meta"><div class="t">${p.title}</div><div class="s">${p.game} · ${p.sub}</div><button class="sv" data-s="${i}">Save video · ${p.res||"HD"}</button></div></div>`).join("");
 }
 function chips(){
   const games=[...new Set(POSTS.map(p=>p.game))],tpls=[...new Set(POSTS.map(p=>p.template))];
   $("chips").innerHTML=["All",...games,...tpls].map(c=>`<button class="chip ${c===filter?"on":""}" data-c="${c}">${c}</button>`).join("");
 }
 function open(i){cur=i;const p=SHOWN[i],v=$("pv");v.src=p.video;v.poster=p.cover;v.play().catch(()=>{});
-  $("pti").textContent=p.title;$("ptp").textContent=`${p.template} template · ${p.game} · ${p.dur}s`;$("pcap").textContent=p.caption;$("pcap").classList.remove("on");
+  $("pti").textContent=p.title;$("ptp").textContent=`${p.template} template · ${p.game} · ${p.dur}s · ${p.res||"HD"} · ${p.mb||"?"} MB`;$("psave").textContent=`Save video · ${p.res||"HD"}`;$("pcap").textContent=p.caption;$("pcap").classList.remove("on");
   $("pl").classList.add("on");document.body.style.overflow="hidden";getBlob(p).catch(()=>{});}
 function close(){$("pl").classList.remove("on");$("pv").pause();document.body.style.overflow="";}
 document.addEventListener("click",e=>{
