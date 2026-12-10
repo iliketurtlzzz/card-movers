@@ -23,6 +23,7 @@ GUIDES = ["Umbreon", "Lugia", "Charizard", "Mewtwo"]
 def label(c):
     tags = [t for t in re.findall(r"\(([^)]*)\)", c["name"]) if not re.fullmatch(r"[A-Za-z]{0,3}\d+[a-z]?", t)]
     base = re.sub(r"\s*\([^)]*\)", "", c["name"]).strip()
+    if c.get("finish"): tags.append(c["finish"])
     return base + (" · " + " · ".join(tags) if tags else "") + (f" · #{c['num'].split('/')[0]}" if c.get("num") else "")
 
 def build(poke):

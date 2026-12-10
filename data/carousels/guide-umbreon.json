@@ -4,6 +4,36 @@
  "asof": "2026-12-08",
  "cards": [
   {
+   "key": "3/610414/Holofoil",
+   "pid": 610414,
+   "cat": "3",
+   "name": "Umbreon",
+   "set": "Prismatic Evolutions",
+   "year": "2025",
+   "num": "059/131",
+   "rarity": "Rare",
+   "img": "https://tcgplayer-cdn.tcgplayer.com/product/610414_in_1000x1000.jpg",
+   "price": 0.38,
+   "ed": "",
+   "imgl": "img/3-610414.jpg",
+   "label": "Umbreon \u00b7 #059"
+  },
+  {
+   "key": "3/696835/Holofoil",
+   "pid": 696835,
+   "cat": "3",
+   "name": "Umbreon ex",
+   "set": "30th Celebration",
+   "year": "2026",
+   "num": "092/128",
+   "rarity": "Double Rare",
+   "img": "https://tcgplayer-cdn.tcgplayer.com/product/696835_in_1000x1000.jpg",
+   "price": 0.75,
+   "ed": "",
+   "imgl": "img/3-696835.jpg",
+   "label": "Umbreon ex \u00b7 #092"
+  },
+  {
    "key": "3/614378/Normal",
    "pid": 614378,
    "cat": "3",
@@ -405,8 +435,9 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/90142_in_1000x1000.jpg",
    "price": 127.33,
    "ed": "",
+   "finish": "Non-Holo",
    "imgl": "img/3-90142.jpg",
-   "label": "Umbreon \u00b7 #32"
+   "label": "Umbreon \u00b7 Non-Holo \u00b7 #32"
   },
   {
    "key": "3/114005/Holofoil",
@@ -574,36 +605,6 @@
    "label": "Umbreon V \u00b7 Alternate Full Art \u00b7 #189"
   },
   {
-   "key": "3/90137/1st Edition Holofoil",
-   "pid": 90137,
-   "cat": "3",
-   "name": "Umbreon (13)",
-   "set": "Neo Discovery",
-   "year": "2001",
-   "num": "13/75",
-   "rarity": "Holo Rare",
-   "img": "https://tcgplayer-cdn.tcgplayer.com/product/90137_in_1000x1000.jpg",
-   "price": 399.99,
-   "ed": "1st Edition",
-   "imgl": "img/3-90137.jpg",
-   "label": "Umbreon \u00b7 #13"
-  },
-  {
-   "key": "3/90142/1st Edition",
-   "pid": 90142,
-   "cat": "3",
-   "name": "Umbreon (32)",
-   "set": "Neo Discovery",
-   "year": "2001",
-   "num": "32/75",
-   "rarity": "Rare",
-   "img": "https://tcgplayer-cdn.tcgplayer.com/product/90142_in_1000x1000.jpg",
-   "price": 399.99,
-   "ed": "1st Edition",
-   "imgl": "img/3-90142.jpg",
-   "label": "Umbreon \u00b7 #32"
-  },
-  {
    "key": "3/90141/Normal",
    "pid": 90141,
    "cat": "3",
@@ -675,8 +676,9 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/90137_in_1000x1000.jpg",
    "price": 817.16,
    "ed": "",
-   "imgl": "img/3-90137.jpg",
-   "label": "Umbreon \u00b7 #13"
+   "finish": "Holo",
+   "imgl": "img/unl/3-90137.jpg",
+   "label": "Umbreon \u00b7 Holo \u00b7 #13"
   },
   {
    "key": "3/610516/Holofoil",
@@ -724,6 +726,6 @@
    "label": "Umbreon VMAX \u00b7 Alternate Art Secret \u00b7 #215"
   }
  ],
- "total": 52,
+ "total": 50,
  "game": "Pok\u00e9mon"
 }

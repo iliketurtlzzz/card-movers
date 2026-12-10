@@ -359,10 +359,12 @@ T.top12={E:1.05,E1:2.4,hold:9,
    el.style.opacity=Math.min(1,seg(v,0,.15)*1.2);el.style.zIndex=fly<1?30:1;
    el.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;
    pr.style.opacity=fly;shine(Q(el,".cd"),v,.15,.9);
+   /* the popped-up card is scaled 2.3x, so its normal drop shadow would grey out the cards and prices around it */
+   Q(el,".cd").style.boxShadow=fly<1?(i==0?"0 5px 12px rgba(0,0,0,.4),0 0 0 2px var(--ac),0 0 16px var(--ac)":"0 5px 12px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.1)"):"";
    if(u>run){const h=u-run,w=Math.sin(h*1.8+i*.55)*3;el.style.transform=`translateY(${w}px)`;shine(Q(el,".cd"),h-i*.12,.3,1.4);}
   }
-  /* dim landed cards while one is showcased */
-  for(let i=0;i<n;i++){const el=$("ts"+i);if(i!==showing&&+el.style.opacity>0)el.style.filter=showing>=0?"brightness(.45)":"none";else el.style.filter="none";}
+  /* landed cards stay at full brightness while one is showcased (no dimming) */
+  for(let i=0;i<n;i++)$("ts"+i).style.filter="none";
   const inf=$("tin");
   if(showing>=0){const c=C[showing],k=n-1-showing,v=u-k*E,len=k==n-1?this.E1:E;
    if(inf.dataset.i!=showing){$("trk").textContent="#"+(showing+1);$("tpp").textContent=money(c.price);$("tnm").textContent=c.short+(c.tag?" · "+c.tag:"")+(c.num?" · #"+c.num:"");inf.dataset.i=showing;}

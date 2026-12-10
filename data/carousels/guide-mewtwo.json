@@ -345,8 +345,9 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/87420_in_1000x1000.jpg",
    "price": 104.78,
    "ed": "",
+   "finish": "Non-Holo",
    "imgl": "img/3-87420.jpg",
-   "label": "Mewtwo \u00b7 #056"
+   "label": "Mewtwo \u00b7 Non-Holo \u00b7 #056"
   },
   {
    "key": "3/197806/Holofoil",
@@ -615,7 +616,7 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/107005_in_1000x1000.jpg",
    "price": 434.99,
    "ed": "",
-   "imgl": "img/3-107005.jpg",
+   "imgl": "img/unl/3-107005.jpg",
    "label": "Mewtwo \u00b7 #010"
   },
   {
@@ -630,8 +631,9 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/87418_in_1000x1000.jpg",
    "price": 550.0,
    "ed": "",
+   "finish": "Holo",
    "imgl": "img/3-87418.jpg",
-   "label": "Mewtwo \u00b7 #020"
+   "label": "Mewtwo \u00b7 Holo \u00b7 #020"
   },
   {
    "key": "3/89167/Unlimited Holofoil",
@@ -645,7 +647,7 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/89167_in_1000x1000.jpg",
    "price": 555.31,
    "ed": "",
-   "imgl": "img/3-89167.jpg",
+   "imgl": "img/unl/3-89167.jpg",
    "label": "Shining Mewtwo \u00b7 #109"
   },
   {

@@ -242,6 +242,23 @@ if __name__ == "__main__":
         (OUTD / f"{k}.json").write_text(json.dumps(v, indent=1))
         print(k, v["tpl"], [(c["name"], c.get("chg"), c["price"]) for c in v["cards"]][:5], flush=True)
 
+# Vintage WOTC scans on TCGplayer: one photo per card, shared by both editions. These pids' photos
+# show the 1st Edition stamp (value = stamp centre x in 1/1000 of card width, y is 0.551 of height).
+# Unlimited entries use a copy with the stamp painted out; 1st Edition entries keep the original.
+STAMPED = {106999: 95, 84572: 75, 84573: 75, 89163: 80, 86903: 80, 86904: 80, 107005: 95, 89167: 80, 90137: 85}
+NOSTAMP = {90142, 42382, 42347, 42479, 42445}       # checked by eye: photo has no stamp
+FIRST_ED_ERA = r"Shadowless|^Jungle|^Fossil|Team Rocket|^Gym|^Neo"
+
+def unstamped(c):
+    """Unlimited copy of a stamped vintage scan: paints the 1st Edition stamp out."""
+    import cv2, numpy as np
+    src = IMG / f"3-{c['pid']}.jpg"; out = IMG / "unl" / src.name; out.parent.mkdir(exist_ok=True)
+    if not out.exists():
+        im = cv2.imread(str(src)); h, w = im.shape[:2]; m = np.zeros((h, w), np.uint8)
+        cv2.ellipse(m, (int(STAMPED[c["pid"]] / 1000 * w), int(.551 * h) - 2), (int(.047 * w), int(.034 * h)), 0, 0, 360, 255, -1)
+        cv2.imwrite(str(out), cv2.inpaint(im, m, 9, cv2.INPAINT_TELEA), [cv2.IMWRITE_JPEG_QUALITY, 95])
+    c["imgl"] = f"img/unl/{out.name}"
+
 GUIDE_SKIP = r"Jumbo|World Championship|Prize Pack|Trick or Trade|Deck Exclusives|Professor Program|Miscellaneous|Blister Exclusives|Alternate Art Promos"
 def price_guide(poke, recent=30, cap=48, min_price=0.25):
     """Every English printing of one Pokemon (one entry per product + edition), latest raw price,
@@ -272,8 +289,28 @@ def price_guide(poke, recent=30, cap=48, min_price=0.25):
         if v < min_price: continue
         out.append(dict(key=k, pid=pid, cat=POKE, name=clean(pr["fullname"]), set=set_name(g["name"]), year=g["publishedOn"][:4],
                         num=pr["num"], rarity=pr["rarity"], img=pr["img"], price=round(v, 2), ed=ed))
+    # 1st Edition rows: keep only when the photo shows the stamp and the price holds up
+    # (steady over the window and above the unlimited copy; TCGplayer 1st Ed vintage data is thin).
+    unl = {c["pid"]: c["price"] for c in out if not c["ed"]}
+    def solid(c):
+        if not c["ed"]: return True
+        seen = sum(1 for d in ds if day(d).get(c["key"]))
+        return c["pid"] in STAMPED and c["pid"] in unl and c["price"] > unl[c["pid"]] and seen >= len(ds) * .66
+    out = [c for c in out if solid(c)]
+    for c in out:
+        g, _ = pids[c["pid"]]
+        if re.search(FIRST_ED_ERA, g["name"]) and c["pid"] not in set(STAMPED) | NOSTAMP:
+            print(f"  ! check the scan for a 1st Edition stamp: {c['name']} ({g['name']}, pid {c['pid']})")
+    # same card name twice in one set (e.g. Dark Charizard 4/82 holo and 21/82 non-holo): say which is which
+    seen = {}
+    for c in out: seen.setdefault((c["set"], re.sub(r"\s*\(\d+\)", "", c["name"])), set()).add(c["pid"])
+    for c in out:
+        if len(seen[(c["set"], re.sub(r"\s*\(\d+\)", "", c["name"]))]) > 1:
+            if int(c["year"]) <= 2003 and re.search("Rare", c["rarity"] or ""): c["finish"] = "Holo" if "Holo" in (c["rarity"] or "") else "Non-Holo"
     global GUIDE_TOTAL; GUIDE_TOTAL = len(out)
     for c in out: c["set"] = re.sub(r"Promo Cards?$", "Promos", re.sub(r"^(SWSH|SM|XY|SV|BW|DP|HGSS|ME): ", "", c["set"]))
     out = sorted(out, key=lambda c: -c["price"])[:cap]
-    for c in out: localize(c)
+    for c in out:
+        localize(c)
+        if not c["ed"] and c["pid"] in STAMPED: unstamped(c)
     return sorted(out, key=lambda c: c["price"])

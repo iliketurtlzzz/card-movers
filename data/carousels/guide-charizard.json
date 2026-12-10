@@ -4,6 +4,36 @@
  "asof": "2026-12-08",
  "cards": [
   {
+   "key": "3/285396/Holofoil",
+   "pid": 285396,
+   "cat": "3",
+   "name": "Charizard VSTAR",
+   "set": "Sword & Shield Promos",
+   "year": "2019",
+   "num": "SWSH262",
+   "rarity": "Promo",
+   "img": "https://tcgplayer-cdn.tcgplayer.com/product/285396_in_1000x1000.jpg",
+   "price": 67.39,
+   "ed": "",
+   "imgl": "img/3-285396.jpg",
+   "label": "Charizard VSTAR \u00b7 #SWSH262"
+  },
+  {
+   "key": "3/205171/Holofoil",
+   "pid": 205171,
+   "cat": "3",
+   "name": "Charizard",
+   "set": "SM Promos",
+   "year": "2016",
+   "num": "SM226",
+   "rarity": "Promo",
+   "img": "https://tcgplayer-cdn.tcgplayer.com/product/205171_in_1000x1000.jpg",
+   "price": 70.43,
+   "ed": "",
+   "imgl": "img/3-205171.jpg",
+   "label": "Charizard \u00b7 #SM226"
+  },
+  {
    "key": "3/84192/Holofoil",
    "pid": 84192,
    "cat": "3",
@@ -90,8 +120,9 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/84573_in_1000x1000.jpg",
    "price": 98.42,
    "ed": "",
-   "imgl": "img/3-84573.jpg",
-   "label": "Dark Charizard \u00b7 #21"
+   "finish": "Non-Holo",
+   "imgl": "img/unl/3-84573.jpg",
+   "label": "Dark Charizard \u00b7 Non-Holo \u00b7 #21"
   },
   {
    "key": "3/205163/Holofoil",
@@ -150,8 +181,9 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/84183_in_1000x1000.jpg",
    "price": 105.0,
    "ed": "",
+   "finish": "Holo",
    "imgl": "img/3-84183.jpg",
-   "label": "Charizard \u00b7 #006"
+   "label": "Charizard \u00b7 Holo \u00b7 #006"
   },
   {
    "key": "3/232496/Holofoil",
@@ -255,8 +287,9 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/84185_in_1000x1000.jpg",
    "price": 152.41,
    "ed": "",
+   "finish": "Non-Holo",
    "imgl": "img/3-84185.jpg",
-   "label": "Charizard \u00b7 #040"
+   "label": "Charizard \u00b7 Non-Holo \u00b7 #040"
   },
   {
    "key": "3/223073/Holofoil",
@@ -300,8 +333,9 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/84573_in_1000x1000.jpg",
    "price": 180.24,
    "ed": "1st Edition",
+   "finish": "Non-Holo",
    "imgl": "img/3-84573.jpg",
-   "label": "Dark Charizard \u00b7 #21"
+   "label": "Dark Charizard \u00b7 Non-Holo \u00b7 #21"
   },
   {
    "key": "3/117267/Holofoil",
@@ -345,8 +379,9 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/84184_in_1000x1000.jpg",
    "price": 216.37,
    "ed": "",
+   "finish": "Non-Holo",
    "imgl": "img/3-84184.jpg",
-   "label": "Charizard \u00b7 #039"
+   "label": "Charizard \u00b7 Non-Holo \u00b7 #039"
   },
   {
    "key": "3/535090/Holofoil",
@@ -394,21 +429,6 @@
    "label": "Charizard V \u00b7 Alternate Full Art \u00b7 #154"
   },
   {
-   "key": "3/84572/1st Edition Holofoil",
-   "pid": 84572,
-   "cat": "3",
-   "name": "Dark Charizard (4)",
-   "set": "Team Rocket",
-   "year": "2000",
-   "num": "04/82",
-   "rarity": "Holo Rare",
-   "img": "https://tcgplayer-cdn.tcgplayer.com/product/84572_in_1000x1000.jpg",
-   "price": 265.83,
-   "ed": "1st Edition",
-   "imgl": "img/3-84572.jpg",
-   "label": "Dark Charizard \u00b7 #04"
-  },
-  {
    "key": "3/517045/Holofoil",
    "pid": 517045,
    "cat": "3",
@@ -439,21 +459,6 @@
    "label": "Charizard EX \u00b7 100 Full Art \u00b7 #100"
   },
   {
-   "key": "3/106999/1st Edition Holofoil",
-   "pid": 106999,
-   "cat": "3",
-   "name": "Charizard",
-   "set": "Base Set (Shadowless)",
-   "year": "1999",
-   "num": "004/102",
-   "rarity": "Holo Rare",
-   "img": "https://tcgplayer-cdn.tcgplayer.com/product/106999_in_1000x1000.jpg",
-   "price": 350.0,
-   "ed": "1st Edition",
-   "imgl": "img/3-106999.jpg",
-   "label": "Charizard \u00b7 #004"
-  },
-  {
    "key": "3/84572/Unlimited Holofoil",
    "pid": 84572,
    "cat": "3",
@@ -465,8 +470,9 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/84572_in_1000x1000.jpg",
    "price": 389.19,
    "ed": "",
-   "imgl": "img/3-84572.jpg",
-   "label": "Dark Charizard \u00b7 #04"
+   "finish": "Holo",
+   "imgl": "img/unl/3-84572.jpg",
+   "label": "Dark Charizard \u00b7 Holo \u00b7 #04"
   },
   {
    "key": "3/84202/Holofoil",
@@ -690,7 +696,7 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/89163_in_1000x1000.jpg",
    "price": 1300.0,
    "ed": "",
-   "imgl": "img/3-89163.jpg",
+   "imgl": "img/unl/3-89163.jpg",
    "label": "Shining Charizard \u00b7 #107"
   },
   {
@@ -720,10 +726,10 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/106999_in_1000x1000.jpg",
    "price": 2172.24,
    "ed": "",
-   "imgl": "img/3-106999.jpg",
+   "imgl": "img/unl/3-106999.jpg",
    "label": "Charizard \u00b7 #004"
   }
  ],
- "total": 96,
+ "total": 94,
  "game": "Pok\u00e9mon"
 }
