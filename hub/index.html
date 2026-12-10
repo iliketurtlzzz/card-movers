@@ -62,6 +62,7 @@ h1 span{color:var(--up)}
 .step button.pri{background:linear-gradient(90deg,#fa7e1e,#d62976 50%,#962fbf);color:#fff}
 .sheet .row{display:flex;gap:10px;margin-top:14px}.sheet .row button{flex:1;border:0;border-radius:11px;padding:13px 0;font:800 14px/1 Inter;cursor:pointer;background:#1a1d26;color:#fff}
 .sheet .row .mk{background:var(--up);color:#05060a}
+.grid .sec{grid-column:1/-1;margin:28px 0 2px;padding-top:22px;border-top:1px solid var(--line)}.grid .sec h3{font:800 20px/1.2 Inter}.grid .sec p{font:600 12px/1.3 Inter;color:var(--mute);margin-top:4px}.tile.done .th{opacity:.6}
 .tile .posted{position:absolute;left:10px;bottom:10px;background:var(--up);color:#05060a;font:800 11px/1 Inter;letter-spacing:.06em;padding:6px 8px;border-radius:7px}
 .pl .ti{font:800 15px/1.2 Inter;margin-bottom:4px}
 .pl .tp{font:600 12px/1.3 Inter;color:var(--mute);margin-bottom:12px}
@@ -118,7 +119,7 @@ async function save(p,btn){
   btn.textContent=label;
 }
 const PK="cm-posted";const postedMap=()=>{try{return JSON.parse(localStorage.getItem(PK)||"{}")}catch(e){return{}}};
-const posted=p=>postedMap()[p.key+"@"+(window.ASOF||"")];
+const posted=p=>p.posted||postedMap()[p.key+"@"+(window.ASOF||"")];
 const mobile=()=>matchMedia("(pointer:coarse)").matches;
 async function copyCap(p){try{await navigator.clipboard.writeText(p.caption);return true;}catch(e){$("pcap").classList.add("on");return false;}}
 async function shareIG(p,btn){
@@ -141,8 +142,9 @@ function openSheet(){const p=SHOWN[cur];
   copyCap(p).then(ok=>{if(ok)$("st1").classList.add("done");});
 }
 function render(){
-  SHOWN=POSTS.filter(p=>filter==="All"||p.game===filter||p.template===filter);
-  $("grid").innerHTML=SHOWN.map((p,i)=>`<div class="tile" data-i="${i}"><div class="th"><img src="${p.cover}" alt="" loading="lazy"><span class="tag" style="color:${p.accent}">${p.template.toUpperCase()}</span><span class="dur">${p.dur}s</span>${posted(p)?`<span class="posted">POSTED ✓</span>`:""}<div class="play"><i></i></div></div>
+  const F=POSTS.filter(p=>filter==="All"||p.game===filter||p.template===filter);
+  SHOWN=[...F.filter(p=>!posted(p)),...F.filter(p=>posted(p))];const nNew=SHOWN.filter(p=>!posted(p)).length;
+  $("grid").innerHTML=SHOWN.map((p,i)=>(i===nNew?`<div class="sec"><h3>Already posted</h3><p>Saved here in case you want to reuse them.</p></div>`:"")+`<div class="tile ${posted(p)?"done":""}" data-i="${i}"><div class="th"><img src="${p.cover}" alt="" loading="lazy"><span class="tag" style="color:${p.accent}">${p.template.toUpperCase()}</span><span class="dur">${p.dur}s</span>${posted(p)?`<span class="posted">POSTED ✓</span>`:""}<div class="play"><i></i></div></div>
     <div class="meta"><div class="t">${p.title}</div><div class="s">${p.game} · ${p.sub}</div><button class="sv" data-s="${i}">Save video · ${p.res||"HD"}</button></div></div>`).join("");
 }
 function chips(){

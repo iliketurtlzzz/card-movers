@@ -11,7 +11,7 @@ TPL = {"split": "Split Chart", "terminal": "Ticker Terminal", "hero": "Hero Stam
        "spotlight": "3D Spotlight", "grid": "Top 10 Grid", "thennow": "Release vs Now", "poster": "Comic Poster", "top12": "Set Top 12"}
 ORDER = ["set-base", "set-neo-genesis", "set-evolutions", "set-hidden-fates", "set-evolving-skies", "set-surging-sparks", "set-delta-reign",
          "prismatic-top10", "chaos-rising-day1", "destined-rivals", "poke-drops", "mewtwo-movers", "one-piece-movers", "dbz-fusion-movers", "magic-movers"]
-POSTED = {"poke-gainers", "151-movers", "gengar-movers", "marvel-movers"}   # already posted: kept out of the hub
+POSTED = {"poke-gainers", "151-movers", "gengar-movers", "marvel-movers", "set-base", "set-neo-genesis"}   # already posted: shown in the hub's "Already posted" section at the bottom
 TAGS = {"Pokémon": "#pokemon #pokemoncards #pokemontcg #pokemoncollector #tcg",
         "One Piece": "#onepiece #onepiecetcg #onepiececardgame #optcg #tcg",
         "Magic": "#mtg #magicthegathering #mtgfinance #mtgcommunity #tcg",
@@ -55,13 +55,14 @@ def caption(D):
     return "\n".join(L)
 
 posts, asof = [], ""
-for k in ORDER + sorted(p.stem for p in CON.glob("*.json") if p.stem not in ORDER and p.stem not in POSTED):
+for k in ORDER + sorted(p.stem for p in CON.glob("*.json") if p.stem not in ORDER):
     f = CON / f"{k}.json"; v = REELS / f"{k}.mp4"
     if not f.exists() or not v.exists() or not (REELS / f"{k}-cover.jpg").exists(): continue
     D = json.loads(f.read_text()); asof = max(asof, D["asof"])
     shutil.copy2(v, DOCS / "reels" / v.name); shutil.copy2(REELS / f"{k}-cover.jpg", DOCS / "reels" / f"{k}-cover.jpg")
     posts.append(dict(key=k, title=title(D), sub=D["sub"], game=D["game"], template=TPL[D["tpl"]],
-                      accent=D["accent"], video=f"reels/{k}.mp4", res=res(v), mb=round(v.stat().st_size / 1048576), cover=f"reels/{k}-cover.jpg", dur=dur(v), caption=caption(D)))
+                      accent=D["accent"], video=f"reels/{k}.mp4", res=res(v), mb=round(v.stat().st_size / 1048576), cover=f"reels/{k}-cover.jpg", dur=dur(v), caption=caption(D), posted=k in POSTED))
+posts.sort(key=lambda p: p["posted"])
 (DOCS / "data" / "posts.json").write_text(json.dumps(dict(asof=asof, posts=posts), indent=1))
 shutil.copy2(R / "hub" / "index.html", DOCS / "index.html")
 (DOCS / ".nojekyll").write_text("")
