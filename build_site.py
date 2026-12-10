@@ -65,6 +65,27 @@ for k in ORDER + sorted(p.stem for p in CON.glob("*.json") if p.stem not in ORDE
     shutil.copy2(REELS / f"{k}-cover.jpg", DOCS / "reels" / f"{k}-cover.jpg")
     posts.append(dict(key=k, title=title(D), sub=D["sub"], game=D["game"], template=TPL[D["tpl"]],
                       accent=D["accent"], video=(f"../card-movers-posted/reels/{k}.mp4" if k in POSTED else f"reels/{k}.mp4"), res=res(v), mb=round(v.stat().st_size / 1048576), cover=f"reels/{k}-cover.jpg", dur=dur(v), caption=caption(D), posted=k in POSTED))
+# price-guide carousels (make_carousels.py): 4:5 JPEG slides, newest first
+CARS = R / "site" / "carousels"; CCON = R / "data" / "carousels"
+EMO = {"Umbreon": "🌙", "Lugia": "🌊", "Charizard": "🔥", "Mewtwo": "🧬"}
+cars = []
+for f in sorted(CCON.glob("*.json")):
+    D = json.loads(f.read_text()); k = D["key"]; src = CARS / k
+    sl = sorted(src.glob("*.jpg")) if src.exists() else []
+    if not sl: continue
+    dst = DOCS / "carousels" / k; shutil.rmtree(dst, ignore_errors=True); dst.mkdir(parents=True)
+    for x in sl: shutil.copy2(x, dst / x.name)
+    cs, n, tot = D["cards"], len(D["cards"]), D.get("total", len(D["cards"]))
+    m = lambda v: f"${v:,.0f}" if v >= 100 else f"${v:.2f}"
+    cap = "\n".join([f"The cost of collecting {D['poke']} {EMO.get(D['poke'], '✨')}", "",
+        f"A raw price guide to {'the ' + str(n) + ' most valuable of ' + str(tot) if tot > n else 'all ' + str(n)} English {D['poke']} printings, from {m(cs[0]['price'])} up to the {m(cs[-1]['price'])} grail.",
+        "Which one is your dream card? 👇", "",
+        f"Raw TCGplayer market prices as of {D['asof']}. Prices move fast: check before you buy or sell. Not financial advice.", "",
+        TAGS["Pokémon"] + f" #{D['poke'].lower()}"])
+    cars.append(dict(key=k, kind="carousel", title=f"{D['poke']} Card Price Guide", sub=f"{n} printings · raw prices", game=D["game"],
+        template="Carousel", accent="#9D5CFF", cover=f"carousels/{k}/{sl[0].name}", slides=[f"carousels/{k}/{x.name}" for x in sl],
+        res="4:5", mb=round(sum(x.stat().st_size for x in sl) / 1048576), dur=0, caption=cap, posted=k in POSTED))
+posts = cars + posts
 posts.sort(key=lambda p: p["posted"])
 (DOCS / "data" / "posts.json").write_text(json.dumps(dict(asof=asof, posts=posts), indent=1))
 shutil.copy2(R / "hub" / "index.html", DOCS / "index.html")

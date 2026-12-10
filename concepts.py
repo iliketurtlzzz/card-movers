@@ -272,6 +272,8 @@ def price_guide(poke, recent=30, cap=48, min_price=0.25):
         if v < min_price: continue
         out.append(dict(key=k, pid=pid, cat=POKE, name=clean(pr["fullname"]), set=set_name(g["name"]), year=g["publishedOn"][:4],
                         num=pr["num"], rarity=pr["rarity"], img=pr["img"], price=round(v, 2), ed=ed))
+    global GUIDE_TOTAL; GUIDE_TOTAL = len(out)
+    for c in out: c["set"] = re.sub(r"Promo Cards?$", "Promos", re.sub(r"^(SWSH|SM|XY|SV|BW|DP|HGSS|ME): ", "", c["set"]))
     out = sorted(out, key=lambda c: -c["price"])[:cap]
     for c in out: localize(c)
     return sorted(out, key=lambda c: c["price"])

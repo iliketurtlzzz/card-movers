@@ -42,7 +42,7 @@ h1 span{color:var(--up)}
 .pl video{max-width:100%;max-height:100%;aspect-ratio:9/16;background:#000}
 .pl .x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font:700 22px/1 Inter;backdrop-filter:blur(8px);cursor:pointer;z-index:3}
 .pl .nav{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font:800 20px/1 Inter;cursor:pointer;z-index:3}
-.pl .pv{left:10px}.pl .nx{right:10px}
+.pl .car{display:none;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;align-items:center}.pl .car.on{display:flex}.pl .car img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:center}.pl .pv{left:10px}.pl .nx{right:10px}
 .pl .bar{padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:#05060a;border-top:1px solid var(--line)}
 .pl .bt{display:flex;gap:10px}
 .pl .bt button{flex:1;border:0;border-radius:12px;padding:15px 0;font:800 15px/1 Inter;cursor:pointer}
@@ -73,9 +73,9 @@ h1 span{color:var(--up)}
 footer{color:var(--mute);font-size:12px;line-height:1.5;padding:0 18px 40px;max-width:1200px;margin:0 auto}
 </style></head><body>
 <header>
-  <div class="brand"><b></b>CARD MOVERS · REEL HUB</div>
+  <div class="brand"><b></b>CARD MOVERS · POST HUB</div>
   <h1>Price movers, <span>ready to post</span></h1>
-  <p class="lede">Dark 9:16 reels built from public TCGplayer market prices. Tap one to watch, then hit <b>Post to Instagram</b>: it copies the caption and sends the video straight to the Instagram app.</p>
+  <p class="lede">Dark 9:16 reels and 4:5 price-guide carousels built from public TCGplayer market prices. Tap one to watch or swipe, then hit <b>Post to Instagram</b>: it copies the caption and sends the video or slides straight to the Instagram app.</p>
   <div class="asof" id="asof"></div>
 </header>
 <div class="chips" id="chips"></div>
@@ -83,7 +83,7 @@ footer{color:var(--mute);font-size:12px;line-height:1.5;padding:0 18px 40px;max-
 <footer>Prices: raw (ungraded) TCGplayer market prices via tcgcsv.com daily archives. Changes compare 7-day median prices so one odd sale doesn't skew a mover. Not financial advice. One Piece art comes from Bandai's official card list, which stamps "SAMPLE" on every image.</footer>
 
 <div class="pl" id="pl">
-  <div class="vw"><video id="pv" playsinline muted loop controls preload="auto"></video>
+  <div class="vw"><div class="car" id="pcar"></div><video id="pv" playsinline muted loop controls preload="auto"></video>
     <button class="x" id="px" aria-label="Close">✕</button><button class="nav pv" id="pprev" aria-label="Previous">‹</button><button class="nav nx" id="pnext" aria-label="Next">›</button></div>
   <div class="bar"><div class="ti" id="pti"></div><div class="tp" id="ptp"></div>
     <button class="ig" id="pig">Post to Instagram</button>
@@ -104,17 +104,18 @@ const $=id=>document.getElementById(id);
 let POSTS=[],SHOWN=[],cur=-1,filter="All";
 const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2200);};
 const blobs={};
-function getBlob(p){if(!blobs[p.key])blobs[p.key]=fetch(p.video).then(r=>{if(!r.ok)throw 0;return r.blob();});return blobs[p.key];}
+function getBlob(p){if(!blobs[p.key])blobs[p.key]=p.kind==="carousel"?Promise.all(p.slides.map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob();}))):fetch(p.video).then(r=>{if(!r.ok)throw 0;return r.blob();});return blobs[p.key];}
+const files=(p,b)=>p.kind==="carousel"?b.map((x,i)=>new File([x],`${p.key}-${String(i+1).padStart(2,"0")}.jpg`,{type:"image/jpeg"})):[new File([b],p.key+".mp4",{type:"video/mp4"})];
+function dl(fs){fs.forEach((f,i)=>setTimeout(()=>{const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);},i*350));}
 async function save(p,btn){
   const label=btn.textContent;btn.textContent="Preparing…";
   try{
-    const blob=await getBlob(p);const file=new File([blob],p.key+".mp4",{type:"video/mp4"});
+    const fs=files(p,await getBlob(p));
     const touch=matchMedia("(pointer:coarse)").matches;
-    if(touch&&navigator.canShare&&navigator.canShare({files:[file]})){
-      try{await navigator.share({files:[file],title:p.title});btn.textContent=label;return;}catch(e){if(e.name==="AbortError"){btn.textContent=label;return;}}
+    if(touch&&navigator.canShare&&navigator.canShare({files:fs})){
+      try{await navigator.share({files:fs,title:p.title});btn.textContent=label;return;}catch(e){if(e.name==="AbortError"){btn.textContent=label;return;}}
     }
-    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=p.key+".mp4";document.body.appendChild(a);a.click();
-    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);toast("Downloading "+p.key+".mp4");
+    dl(fs);toast(p.kind==="carousel"?`Downloading ${fs.length} slides`:"Downloading "+fs[0].name);
   }catch(e){window.open(p.video,"_blank");}
   btn.textContent=label;
 }
@@ -124,12 +125,12 @@ const mobile=()=>matchMedia("(pointer:coarse)").matches;
 async function copyCap(p){try{await navigator.clipboard.writeText(p.caption);return true;}catch(e){$("pcap").classList.add("on");return false;}}
 async function shareIG(p,btn){
   const label=btn.textContent;btn.textContent="Getting video…";
-  try{const blob=await getBlob(p);const file=new File([blob],p.key+".mp4",{type:"video/mp4"});
-    if(mobile()&&navigator.canShare&&navigator.canShare({files:[file]})){
-      try{await navigator.share({files:[file]});$("st2").classList.add("done");}
+  try{const fs=files(p,await getBlob(p));
+    if(mobile()&&navigator.canShare&&navigator.canShare({files:fs})){
+      try{await navigator.share({files:fs});$("st2").classList.add("done");}
       catch(e){if(e.name!=="AbortError"){btn.textContent="Tap again to share";return;}}
-    }else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=p.key+".mp4";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);
-      window.open("https://www.instagram.com/","_blank");$("st2").classList.add("done");toast("Video downloaded. In Instagram: Create → Reel");}
+    }else{dl(fs);
+      window.open("https://www.instagram.com/","_blank");$("st2").classList.add("done");toast(p.kind==="carousel"?"Slides downloaded. In Instagram: Create → Post, select them all":"Video downloaded. In Instagram: Create → Reel");}
   }catch(e){toast("Couldn't load the video. Try Save video.");}
   btn.textContent=label;
 }
@@ -138,21 +139,25 @@ function openSheet(){const p=SHOWN[cur];
   $("shsub").textContent=p.title;$("shmark").textContent=posted(p)?"Posted ✓":"Mark as posted";
   $("st2s").textContent=mobile()?"Tap Instagram in the share sheet and pick Reel. Paste the caption, turn on trial reel if you want, then share.":"On a computer this downloads the video and opens instagram.com. Click Create → Reel, upload it and paste the caption.";
   $("shshare").textContent=mobile()?"Share video to Instagram":"Download + open Instagram";
+  if(p.kind==="carousel"){$("st2s").textContent=mobile()?"Tap Instagram in the share sheet and pick Post (Feed): all slides arrive in order as one carousel. Paste the caption, then share.":"On a computer this downloads every slide and opens instagram.com. Click Create → Post, select all slides in order, and paste the caption.";$("shshare").textContent=mobile()?"Share slides to Instagram":"Download slides + open Instagram";}
   $("sh").classList.add("on");
   copyCap(p).then(ok=>{if(ok)$("st1").classList.add("done");});
 }
 function render(){
   const F=POSTS.filter(p=>filter==="All"||p.game===filter||p.template===filter);
   SHOWN=[...F.filter(p=>!posted(p)),...F.filter(p=>posted(p))];const nNew=SHOWN.filter(p=>!posted(p)).length;
-  $("grid").innerHTML=SHOWN.map((p,i)=>(i===nNew?`<div class="sec"><h3>Already posted</h3><p>Saved here in case you want to reuse them.</p></div>`:"")+`<div class="tile ${posted(p)?"done":""}" data-i="${i}"><div class="th"><img src="${p.cover}" alt="" loading="lazy"><span class="tag" style="color:${p.accent}">${p.template.toUpperCase()}</span><span class="dur">${p.dur}s</span>${posted(p)?`<span class="posted">POSTED ✓</span>`:""}<div class="play"><i></i></div></div>
-    <div class="meta"><div class="t">${p.title}</div><div class="s">${p.game} · ${p.sub}</div><button class="sv" data-s="${i}">Save video · ${p.res||"HD"}</button></div></div>`).join("");
+  $("grid").innerHTML=SHOWN.map((p,i)=>(i===nNew?`<div class="sec"><h3>Already posted</h3><p>Saved here in case you want to reuse them.</p></div>`:"")+`<div class="tile ${posted(p)?"done":""}" data-i="${i}"><div class="th"><img src="${p.cover}" alt="" loading="lazy"><span class="tag" style="color:${p.accent}">${p.template.toUpperCase()}</span><span class="dur">${p.kind==="carousel"?p.slides.length+" slides":p.dur+"s"}</span>${posted(p)?`<span class="posted">POSTED ✓</span>`:""}<div class="play"><i></i></div></div>
+    <div class="meta"><div class="t">${p.title}</div><div class="s">${p.game} · ${p.sub}</div><button class="sv" data-s="${i}">${p.kind==="carousel"?"Save slides":"Save video · "+(p.res||"HD")}</button></div></div>`).join("");
 }
 function chips(){
   const games=[...new Set(POSTS.map(p=>p.game))],tpls=[...new Set(POSTS.map(p=>p.template))];
   $("chips").innerHTML=["All",...games,...tpls].map(c=>`<button class="chip ${c===filter?"on":""}" data-c="${c}">${c}</button>`).join("");
 }
-function open(i){cur=i;const p=SHOWN[i],v=$("pv");v.src=p.video;v.poster=p.cover;v.play().catch(()=>{});
-  $("pti").textContent=p.title;$("ptp").textContent=`${p.template} template · ${p.game} · ${p.dur}s · ${p.res||"HD"} · ${p.mb||"?"} MB`;$("psave").textContent=`Save video · ${p.res||"HD"}`;$("pcap").textContent=p.caption;$("pcap").classList.remove("on");
+function open(i){cur=i;const p=SHOWN[i],v=$("pv"),car=p.kind==="carousel";
+  $("pcar").classList.toggle("on",car);v.style.display=car?"none":"";
+  if(car){v.pause();v.removeAttribute("src");$("pcar").innerHTML=p.slides.map(u=>`<img src="${u}" alt="" loading="lazy">`).join("");$("pcar").scrollLeft=0;}
+  else{v.src=p.video;v.poster=p.cover;v.play().catch(()=>{});}
+  $("pti").textContent=p.title;$("ptp").textContent=car?`Carousel · ${p.slides.length} slides · 4:5 · ${p.mb||"?"} MB · swipe the slides`:`${p.template} template · ${p.game} · ${p.dur}s · ${p.res||"HD"} · ${p.mb||"?"} MB`;$("psave").textContent=car?`Save ${p.slides.length} slides`:`Save video · ${p.res||"HD"}`;$("pcap").textContent=p.caption;$("pcap").classList.remove("on");
   $("pl").classList.add("on");document.body.style.overflow="hidden";getBlob(p).catch(()=>{});}
 function close(){$("pl").classList.remove("on");$("pv").pause();document.body.style.overflow="";}
 document.addEventListener("click",e=>{
@@ -174,5 +179,5 @@ $("shmark").onclick=()=>{const p=SHOWN[cur],m=postedMap(),k=p.key+"@"+(window.AS
 $("psave").onclick=()=>save(SHOWN[cur],$("psave"));
 $("pcopy").onclick=async()=>{const p=SHOWN[cur];$("pcap").classList.add("on");try{await navigator.clipboard.writeText(p.caption);toast("Caption copied");}catch(e){toast("Select the caption below to copy");}};
 document.addEventListener("keydown",e=>{if(!$("pl").classList.contains("on"))return;if(e.key==="Escape"){if($("sh").classList.contains("on"))$("sh").classList.remove("on");else close();}if(e.key==="ArrowRight")$("pnext").click();if(e.key==="ArrowLeft")$("pprev").click();});
-fetch("data/posts.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{POSTS=d.posts;window.ASOF=d.asof;$("asof").textContent=`${POSTS.length} reels · prices as of ${d.asof}`;chips();render();});
+fetch("data/posts.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{POSTS=d.posts;window.ASOF=d.asof;$("asof").textContent=`${POSTS.filter(p=>p.kind!=="carousel").length} reels · ${POSTS.filter(p=>p.kind==="carousel").length} carousels · prices as of ${d.asof}`;chips();render();});
 </script></body></html>

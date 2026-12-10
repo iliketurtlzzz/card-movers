@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@700;800&display=block" rel="stylesheet">
+<style>
+/* 4:5 carousel slides, 1080x1350 layout (rendered at a higher device scale for crisp export) */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;background:#05060a;overflow:hidden}
+:root{--pur:#9D5CFF;--lime:#C6F432;--mute:rgba(255,255,255,.6)}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;color:#fff;font-family:Inter}
+.bgimg{position:absolute;inset:-200px;background-size:cover;background-position:center;filter:blur(90px) saturate(1.6);opacity:.28}
+.g1{position:absolute;width:1300px;height:1300px;left:-420px;top:-520px;border-radius:50%;background:radial-gradient(circle,rgba(157,92,255,.42),transparent 62%)}
+.g2{position:absolute;width:1200px;height:1200px;left:380px;top:620px;border-radius:50%;background:radial-gradient(circle,rgba(198,244,50,.14),transparent 62%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at 50% 45%,#000 0,transparent 75%)}
+.vign{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(0,0,0,.75) 100%)}
+.disp{font-family:Anton;text-transform:uppercase;line-height:.9}
+.chrome{background:linear-gradient(180deg,#fff 0%,#fff 40%,var(--lime) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cd{position:absolute;border-radius:4.2%/3%;overflow:hidden;background:#15161c;box-shadow:0 34px 70px rgba(0,0,0,.7),0 0 50px rgba(157,92,255,.28),0 0 0 2px rgba(255,255,255,.08)}
+.cd img{position:absolute;inset:-.6%;width:101.2%;height:101.2%;object-fit:cover}
+.cd .sh{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);mix-blend-mode:overlay}
+/* cover */
+.cv .kick{position:absolute;left:0;right:0;top:86px;text-align:center;font:800 26px/1 Inter;letter-spacing:.2em;color:var(--pur)}
+.cv .kick b{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--pur);box-shadow:0 0 14px var(--pur);margin-right:12px;vertical-align:3px}
+.cv h1{position:absolute;left:0;right:0;top:140px;text-align:center;font-size:200px}
+.cv h1.md{font-size:168px;top:156px}.cv h1.sm{font-size:136px;top:170px}
+.cv h2{position:absolute;left:0;right:0;top:350px;text-align:center;font-size:86px;color:var(--lime);text-shadow:0 0 40px rgba(198,244,50,.35)}
+.cv .foot{position:absolute;left:70px;right:70px;top:1236px;display:flex;justify-content:space-between;align-items:center}
+.cv .src{font:700 20px/1.3 Inter;color:var(--mute);letter-spacing:.04em}
+.cv .sw{font:800 22px/1 Inter;letter-spacing:.12em;background:var(--pur);color:#05060a;padding:14px 20px;border-radius:999px;box-shadow:0 0 34px rgba(157,92,255,.55)}
+.cv .range{position:absolute;left:0;right:0;top:1160px;text-align:center;font:800 26px/1 Inter;letter-spacing:.14em;color:rgba(255,255,255,.85)}
+.cv .range span{color:var(--lime)}
+/* grid slides */
+.gs .hd{position:absolute;left:70px;right:70px;top:44px;display:flex;justify-content:space-between;align-items:center;font:800 22px/1 Inter;letter-spacing:.18em}
+.gs .hd .t{color:var(--pur)}.gs .hd .t b{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pur);box-shadow:0 0 12px var(--pur);margin-right:12px;vertical-align:2px}
+.gs .hd .n{font-family:"JetBrains Mono";color:var(--mute);letter-spacing:.04em}
+.cell{position:absolute;width:450px;text-align:center}
+.cell .st{font:800 21px/1.15 Inter;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .st i{font-style:normal;color:var(--pur)}
+.cell .nm{font:600 19px/1.2 Inter;color:var(--mute);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .ed{display:inline-block;font:800 14px/1 Inter;letter-spacing:.1em;background:var(--lime);color:#05060a;padding:4px 7px;border-radius:5px;margin-left:8px;vertical-align:2px}
+.cell .cd{position:relative;margin:12px auto 0;width:310px;height:432px}
+.cell .pr{margin-top:14px;font:400 60px/1 Anton;letter-spacing:.01em}
+.cell .pr small{font:800 20px/1 Inter;letter-spacing:.14em;color:var(--mute);margin-right:12px;vertical-align:14px}
+.cell .pr span{color:var(--lime);text-shadow:0 0 30px rgba(198,244,50,.3)}
+.cell.top .pr span{color:#fff;text-shadow:0 0 30px rgba(157,92,255,.8)}
+.gs .ft{position:absolute;left:70px;right:70px;top:1306px;text-align:center;font:600 14px/1.3 Inter;color:rgba(255,255,255,.38)}
+</style></head><body><div id="S"></div>
+<script>
+const D=__DATA__;
+const money=v=>v>=100?"$"+Math.round(v).toLocaleString("en-US"):"$"+v.toFixed(2);
+const asof=new Date(D.asof+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}).toUpperCase();
+const C=D.cards,N=C.length,PAGES=Math.ceil(N/4),TOTAL=PAGES+1;
+const bg=img=>`<div class="bgimg" style="background-image:url('${img}')"></div><div class="g1"></div><div class="g2"></div><div class="grid"></div><div class="vign"></div>`;
+const CD=(c,st="")=>`<div class="cd" style="${st}"><img src="${c.imgl}"><div class="sh"></div></div>`;
+function cover(){
+  const top=C.slice(-3).reverse(),nm=D.poke.toUpperCase(),cls=nm.length>9?"sm":nm.length>7?"md":"";
+  const pos=[["left:305px;top:470px;width:470px;height:656px;z-index:3",""],["left:70px;top:560px;width:360px;height:502px;transform:rotate(-11deg)",""],["left:650px;top:560px;width:360px;height:502px;transform:rotate(11deg)",""]];
+  return `<div class="s cv">${bg(top[0].imgl)}<div class="kick"><b></b>${D.total>N?`TOP ${N} OF ${D.total} ENGLISH PRINTINGS`:`${N} ENGLISH PRINTINGS`}</div>
+   <h1 class="disp chrome ${cls}">${nm}</h1><h2 class="disp">CARD PRICE GUIDE</h2>
+   ${top.map((c,i)=>CD(c,pos[i][0])).join("")}
+   <div class="range">FROM <span>${money(C[0].price)}</span> TO <span>${money(C[N-1].price)}</span></div>
+   <div class="foot"><div class="src">RAW TCGPLAYER PRICES<br>${asof}</div><div class="sw">SWIPE →</div></div></div>`;}
+function page(k){
+  const cs=C.slice(k*4,k*4+4),xs=[70,560],ys=[100,712];
+  return `<div class="s gs">${bg(cs[cs.length-1].imgl)}<div class="hd"><div class="t"><b></b>${D.poke.toUpperCase()} PRICE GUIDE</div><div class="n">${String(k+2).padStart(2,"0")} / ${String(TOTAL).padStart(2,"0")}</div></div>
+   ${cs.map((c,i)=>`<div class="cell ${k*4+i===N-1?"top":""}" style="left:${xs[i%2]}px;top:${ys[Math.floor(i/2)]}px">
+     <div class="st">${c.set} <i>· ${c.year}</i>${c.ed?`<span class="ed">1ST ED</span>`:""}</div><div class="nm">${c.label}</div>
+     ${CD(c)}<div class="pr"><small>RAW</small><span>${money(c.price)}</span></div></div>`).join("")}
+   <div class="ft">Raw TCGplayer market prices as of ${asof}. Not affiliated with Nintendo or The Pokémon Company.</div></div>`;}
+window.TOTAL=TOTAL;
+window.show=i=>{document.getElementById("S").innerHTML=i===0?cover():page(i-1);};
+show(0);
+</script></body></html>
