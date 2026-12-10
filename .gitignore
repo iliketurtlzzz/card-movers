@@ -6,3 +6,4 @@ site/
 *.log
 __pycache__/
 .DS_Store
+posted-site/

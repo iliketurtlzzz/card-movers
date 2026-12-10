@@ -168,6 +168,26 @@ def set_top(groups, n=12, default_tag=None):
     cs = candidates(POKE, gids=gids, min_price=3, liquid=0)
     return [short_tag(c, default_tag) for c in top_price(cs, n)]
 
+
+def gold_stars(n=12, recent=30):
+    """English Gold Star cards (EX era + POP 5). Thin market: use each card's latest TCGplayer price,
+    keeping only cards with a recorded price in the last `recent` days."""
+    last = days()[-1]; cut = (date.fromisoformat(last) - timedelta(days=recent)).isoformat()
+    gi = group_index(POKE); out = []
+    for gid, g in gi.items():
+        if not re.search(r"^EX |^POP Series 5$", g["name"]): continue
+        for pid, pr in prod(POKE, gid).items():
+            if not re.search(r"\bStar\b", pr["name"]) or pr["rarity"] != "Ultra Rare": continue
+            key = f"{POKE}/{pid}/Holofoil"
+            pts = [(d, day(d).get(key)) for d in days() if d >= cut and day(d) and day(d).get(key)]
+            if not pts: continue
+            nm = re.sub(r"\s*Star\b", " Gold Star", clean(pr["fullname"])).replace("  ", " ")
+            delta = "Delta" in pr["name"]
+            out.append(dict(key=key, pid=pid, cat=POKE, name=nm, set=set_name(g["name"]), num=pr["num"], rarity=pr["rarity"],
+                            img=pr["img"], price=round(pts[-1][1], 2), from_=round(pts[0][1], 2), chg=0.0,
+                            short=re.sub(r"\s*\(?Delta Species\)?", "", nm).strip() + (" δ" if delta else ""), tag=re.sub(r"^EX ", "", g["name"])))
+    return top_price(out, n)
+
 def build():
     C = {}
     allp = [c for c in candidates(POKE, min_price=15) if not re.search(r"Reverse|Staff|Prerelease|- (19|20)\d\d \(", c["name"])]
@@ -209,6 +229,8 @@ def build():
         cards = set_top(groups, 12, dtag)
         C[key] = dict(tpl="top12", accent=ac, kicker=era, setname=nm, hook=["TOP 12", "MOST", "EXPENSIVE"],
             sub=f"{nm.title()} · raw prices", cards=cards, end=["WHICH ONE", "IS YOUR", "GRAIL?"], game="Pokémon")
+    C["gold-stars"] = dict(tpl="top12", accent="#9D5CFF", kicker="VINTAGE · 2004-2007", setname="GOLD STARS", hook=["TOP 12", "MOST", "EXPENSIVE"],
+        sub="Gold Star cards · raw prices", cards=gold_stars(), end=["WHICH ONE", "IS YOUR", "GRAIL?"], game="Pokémon")
     return C
 
 if __name__ == "__main__":
@@ -219,3 +241,37 @@ if __name__ == "__main__":
         v["key"] = k; v["asof"] = days()[-1]
         (OUTD / f"{k}.json").write_text(json.dumps(v, indent=1))
         print(k, v["tpl"], [(c["name"], c.get("chg"), c["price"]) for c in v["cards"]][:5], flush=True)
+
+GUIDE_SKIP = r"Jumbo|World Championship|Prize Pack|Trick or Trade|Deck Exclusives|Professor Program|Miscellaneous|Blister Exclusives|Alternate Art Promos"
+def price_guide(poke, recent=30, cap=48, min_price=0.25):
+    """Every English printing of one Pokemon (one entry per product + edition), latest raw price,
+    sorted cheapest -> most expensive. Keeps the `cap` most valuable when there are more."""
+    last = days()[-1]; cut = (date.fromisoformat(last) - timedelta(days=recent)).isoformat()
+    rx = re.compile(rf"^(?:Dark |Light |Shining |Radiant |Detective |[A-Z][a-z]+'s )?{poke}(?![a-z])(?!.*&)", re.I)
+    ds = [d for d in days() if d >= cut]; gi = group_index(POKE); pids = {}
+    for gid, g in gi.items():
+        if re.search(GUIDE_SKIP, g["name"]): continue
+        for pid, pr in prod(POKE, gid).items():
+            if not pr["sealed"] and rx.search(pr["name"]) and not re.search(r"Oversized|Jumbo|Code Card", pr["fullname"]): pids[pid] = (g, pr)
+    best = {}
+    for d in reversed(ds):
+        for k, v in day(d).items():
+            c, pid, sub = meta(k)
+            if c != POKE or pid not in pids or not v or "Reverse" in sub: continue
+            ed = "1st Edition" if sub.startswith("1st") else ""
+            if (pid, ed) not in best: best[(pid, ed, sub)] = best.get((pid, ed, sub)) or (k, v)
+    rows = {}
+    for (pid, ed, sub), (k, v) in best.items():
+        rk = (pid, ed)
+        pref = 0 if "Holofoil" in sub else 1
+        if rk in rows and rows[rk][0] <= pref: continue
+        rows[rk] = (pref, k, v, sub)
+    out = []
+    for (pid, ed), (_, k, v, sub) in rows.items():
+        g, pr = pids[pid]
+        if v < min_price: continue
+        out.append(dict(key=k, pid=pid, cat=POKE, name=clean(pr["fullname"]), set=set_name(g["name"]), year=g["publishedOn"][:4],
+                        num=pr["num"], rarity=pr["rarity"], img=pr["img"], price=round(v, 2), ed=ed))
+    out = sorted(out, key=lambda c: -c["price"])[:cap]
+    for c in out: localize(c)
+    return sorted(out, key=lambda c: c["price"])
