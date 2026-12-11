@@ -169,28 +169,9 @@ def set_top(groups, n=12, default_tag=None):
     return [short_tag(c, default_tag) for c in top_price(cs, n)]
 
 
-def gold_stars(n=12, recent=30):
-    """English Gold Star cards (EX era + POP 5). Thin market: use each card's latest TCGplayer price,
-    keeping only cards with a recorded price in the last `recent` days."""
-    last = days()[-1]; cut = (date.fromisoformat(last) - timedelta(days=recent)).isoformat()
-    gi = group_index(POKE); out = []
-    for gid, g in gi.items():
-        if not re.search(r"^EX |^POP Series 5$", g["name"]): continue
-        for pid, pr in prod(POKE, gid).items():
-            if not re.search(r"\bStar\b", pr["name"]) or pr["rarity"] != "Ultra Rare": continue
-            key = f"{POKE}/{pid}/Holofoil"
-            pts = [(d, day(d).get(key)) for d in days() if d >= cut and day(d) and day(d).get(key)]
-            if not pts: continue
-            nm = re.sub(r"\s*Star\b", " Gold Star", clean(pr["fullname"])).replace("  ", " ")
-            delta = "Delta" in pr["name"]
-            out.append(dict(key=key, pid=pid, cat=POKE, name=nm, set=set_name(g["name"]), num=pr["num"], rarity=pr["rarity"],
-                            img=pr["img"], price=round(pts[-1][1], 2), from_=round(pts[0][1], 2), chg=0.0,
-                            short=re.sub(r"\s*\(?Delta Species\)?", "", nm).strip() + (" δ" if delta else ""), tag=re.sub(r"^EX ", "", g["name"])))
-    return top_price(out, n)
-
 # Gold Stars barely trade on TCGplayer (Rayquaza and Mudkip: no sales in the archive; Mewtwo: one $9,200 listing),
-# so the Gold Star guide uses PriceCharting's ungraded price (average of recent eBay sales) for every card,
-# read from pricecharting.com on GOLD_STAR_ASOF. Refresh by hand when remaking the carousel.
+# so the Gold Star guide and reel use PriceCharting's ungraded price (average of recent eBay sales) for every card,
+# read from pricecharting.com on GOLD_STAR_ASOF. Refresh by hand when remaking them.
 GOLD_STAR_ASOF = "2026-12-11"
 GOLD_STAR_PC = {"Rayquaza": 12251.70, "Umbreon": 7088.13, "Espeon": 6404.05, "Torchic": 5073.82, "Charizard": 4992.45,
     "Mudkip": 4250.00, "Gyarados": 4241.00, "Pikachu": 4097.90, "Treecko": 3000.00, "Mewtwo": 2861.77, "Mew": 2614.07,
@@ -198,6 +179,16 @@ GOLD_STAR_PC = {"Rayquaza": 12251.70, "Umbreon": 7088.13, "Espeon": 6404.05, "To
     "Alakazam": 1477.14, "Jolteon": 1471.05, "Raikou": 1381.07, "Vaporeon": 1349.98, "Regirock": 1180.37, "Registeel": 1170.44,
     "Flareon": 1169.85, "Suicune": 1134.50, "Regice": 1082.18, "Entei": 895.00}
 GOLD_STAR_REPRINTS = {250332: 60.96}   # Celebrations Classic Collection Umbreon Star 17/17
+
+def gold_stars(n=12):
+    """Top Gold Stars by PriceCharting ungraded price (see GOLD_STAR_PC; TCGplayer Gold Star data is too thin)."""
+    cs = [c for c in gold_star_guide() if c["pid"] not in GOLD_STAR_REPRINTS]
+    cs = sorted(cs, key=lambda c: -c["price"])[:n]
+    for c in cs:
+        base = re.sub(r"\s*Star\b.*", "", c["name"]).strip()
+        c.update(key=f"{POKE}/{c['pid']}/Holofoil", short=f"{base} ★" + (" δ" if "Delta" in c["name"] else ""), tag=c["set"],
+                 hist=[], chg=0.0, **{"from": c["price"]})
+    return cs
 
 def gold_star_guide():
     """All 27 English Gold Stars (EX era + POP 5) plus the Celebrations Umbreon reprint, cheapest -> grail."""
@@ -313,17 +304,8 @@ def build():
         C[key] = dict(tpl="top12", accent=ac, kicker=era, setname=nm, hook=["TOP 12", "MOST", "EXPENSIVE"],
             sub=f"{nm.title()} · raw prices", cards=cards, end=["WHICH ONE", "IS YOUR", "GRAIL?"], game="Pokémon")
     C["gold-stars"] = dict(tpl="top12", accent="#9D5CFF", kicker="VINTAGE · 2004-2007", setname="GOLD STARS", hook=["TOP 12", "MOST", "EXPENSIVE"],
-        sub="Gold Star cards · raw prices", cards=gold_stars(), end=["WHICH ONE", "IS YOUR", "GRAIL?"], game="Pokémon")
+        sub="Gold Star cards · ungraded eBay prices", cards=gold_stars(), src="pc", asof=GOLD_STAR_ASOF, end=["WHICH ONE", "IS YOUR", "GRAIL?"], game="Pokémon")
     return C
-
-if __name__ == "__main__":
-    C = build()
-    only = sys.argv[1:]
-    for k, v in C.items():
-        if only and k not in only: continue
-        v["key"] = k; v["asof"] = days()[-1]
-        (OUTD / f"{k}.json").write_text(json.dumps(v, indent=1))
-        print(k, v["tpl"], [(c["name"], c.get("chg"), c["price"]) for c in v["cards"]][:5], flush=True)
 
 # Vintage WOTC scans on TCGplayer: one photo per card, shared by both editions. These pids' photos
 # show the 1st Edition stamp (value = stamp centre: x in 1/1000 of card width, y as a share of height; found by
@@ -413,3 +395,12 @@ def price_guide(poke, recent=30, cap=48, min_price=0.25, lookback=365, min_days=
         localize(c)
         if not c["ed"] and c["pid"] in STAMPED: unstamped(c)
     return sorted(out, key=lambda c: c["price"])
+
+if __name__ == "__main__":
+    C = build()
+    only = sys.argv[1:]
+    for k, v in C.items():
+        if only and k not in only: continue
+        v["key"] = k; v["asof"] = v.get("asof") or days()[-1]
+        (OUTD / f"{k}.json").write_text(json.dumps(v, indent=1))
+        print(k, v["tpl"], [(c["name"], c.get("chg"), c["price"]) for c in v["cards"]][:5], flush=True)

@@ -345,7 +345,7 @@ T.top12={E:1.05,E1:2.4,hold:9,
   const cols=4,w=196,gap=22,x0=(1080-(cols*w+(cols-1)*gap))/2,y0=474,rh=339;
   this.sl=C.map((c,i)=>({x:x0+(i%cols)*(w+gap),y:y0+Math.floor(i/cols)*rh}));
   const asof=new Date(D.asof+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}).toUpperCase();
-  return `<div class="L t12" id="t12"><div class="hd" id="thd"><h2 class="disp chrome ${D.setname.length>14?"sm":""}">${D.setname}</h2><p>TOP ${n} MOST EXPENSIVE · RAW PRICES ${asof}</p></div>
+  return `<div class="L t12" id="t12"><div class="hd" id="thd"><h2 class="disp chrome ${D.setname.length>14?"sm":""}">${D.setname}</h2><p>TOP ${n} MOST EXPENSIVE · ${D.src=="pc"?"UNGRADED EBAY PRICES":"RAW PRICES"} ${asof}</p></div>
   ${C.map((c,i)=>`<div class="sl ${i==0?"one":""}" id="ts${i}" style="left:${this.sl[i].x}px;top:${this.sl[i].y}px"><div class="pr">${money(c.price)}</div>${CARD(c.imgl)}</div>`).join("")}
   <div class="info" id="tin"><div><span class="rk" id="trk"></span><span class="pp" id="tpp"></span></div><div class="nm" id="tnm"></div></div></div>`;},
  seek(u){const n=NC,E=this.E,run=(n-1)*E+this.E1;let showing=-1;

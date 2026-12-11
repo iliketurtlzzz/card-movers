@@ -12,7 +12,7 @@ TPL = {"split": "Split Chart", "terminal": "Ticker Terminal", "hero": "Hero Stam
        "spotlight": "3D Spotlight", "grid": "Top 10 Grid", "thennow": "Release vs Now", "poster": "Comic Poster", "top12": "Set Top 12"}
 ORDER = ["gold-stars", "set-base", "set-neo-genesis", "set-evolutions", "set-hidden-fates", "set-evolving-skies", "set-surging-sparks", "set-delta-reign",
          "prismatic-top10", "chaos-rising-day1", "destined-rivals", "poke-drops", "mewtwo-movers", "one-piece-movers", "dbz-fusion-movers", "magic-movers"]
-POSTED = {"poke-gainers", "151-movers", "gengar-movers", "marvel-movers", "set-base", "set-neo-genesis"}   # already posted: shown in the hub's "Already posted" section at the bottom
+POSTED = {"poke-gainers", "151-movers", "gengar-movers", "marvel-movers", "set-base", "set-neo-genesis", "guide-charizard"}   # already posted: shown in the hub's "Already posted" section at the bottom
 TAGS = {"Pokémon": "#pokemon #pokemoncards #pokemontcg #pokemoncollector #tcg",
         "One Piece": "#onepiece #onepiecetcg #onepiececardgame #optcg #tcg",
         "Magic": "#mtg #magicthegathering #mtgfinance #mtgcommunity #tcg",
@@ -51,7 +51,8 @@ def caption(D):
             tag = f"#{c['num']}" if one_set and c.get("num") else c["set"]
             L.append(f"{i+1}. {c['name']} ({tag}) {pct(c['chg'])} → {money(c['price'])}")
     L += ["", f"{' '.join(D['end']).capitalize()} 👇", "",
-          ("Raw TCGplayer market prices as of " + D["asof"] + "." if D["tpl"] == "top12" else "Raw TCGplayer market prices, last 30 days.") + " Prices move fast: check before you buy or sell. Not financial advice.", "",
+          ("Ungraded prices: average recent eBay sales via PriceCharting, as of " + D["asof"] + "." if D.get("src") == "pc" else
+           "Raw TCGplayer market prices as of " + D["asof"] + "." if D["tpl"] == "top12" else "Raw TCGplayer market prices, last 30 days.") + " Prices move fast: check before you buy or sell. Not financial advice.", "",
           TAGS.get(D["game"], "#tcg")]
     return "\n".join(L)
 

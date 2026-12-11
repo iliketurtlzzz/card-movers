@@ -1,36 +1,6 @@
 {
- "asof": "2026-12-08",
+ "asof": "2026-12-11",
  "posts": [
-  {
-   "key": "guide-charizard",
-   "kind": "carousel",
-   "title": "Charizard Card Price Guide",
-   "sub": "48 cards \u00b7 eBay prices",
-   "game": "Pok\u00e9mon",
-   "template": "Carousel",
-   "accent": "#9D5CFF",
-   "cover": "carousels/guide-charizard/01.jpg",
-   "slides": [
-    "carousels/guide-charizard/01.jpg",
-    "carousels/guide-charizard/02.jpg",
-    "carousels/guide-charizard/03.jpg",
-    "carousels/guide-charizard/04.jpg",
-    "carousels/guide-charizard/05.jpg",
-    "carousels/guide-charizard/06.jpg",
-    "carousels/guide-charizard/07.jpg",
-    "carousels/guide-charizard/08.jpg",
-    "carousels/guide-charizard/09.jpg",
-    "carousels/guide-charizard/10.jpg",
-    "carousels/guide-charizard/11.jpg",
-    "carousels/guide-charizard/12.jpg",
-    "carousels/guide-charizard/13.jpg"
-   ],
-   "res": "4:5",
-   "mb": 10,
-   "dur": 0,
-   "caption": "The cost of collecting Charizard \ud83d\udd25\n\nA price guide to the 48 most valuable English Charizard cards, from $141 up to the $4,992 grail.\nWhich one is your dream card? \ud83d\udc47\n\nUngraded prices: average recent eBay sales via PriceCharting, as of 2026-12-11. Prices move fast: check before you buy or sell. Not financial advice.\n\n#pokemon #pokemoncards #pokemontcg #pokemoncollector #tcg #charizard",
-   "posted": false
-  },
   {
    "key": "guide-gold-stars",
    "kind": "carousel",
@@ -148,7 +118,7 @@
   {
    "key": "gold-stars",
    "title": "Gold Stars: Top 12 Most Expensive",
-   "sub": "Gold Star cards \u00b7 raw prices",
+   "sub": "Gold Star cards \u00b7 ungraded eBay prices",
    "game": "Pok\u00e9mon",
    "template": "Set Top 12",
    "accent": "#9D5CFF",
@@ -157,7 +127,7 @@
    "mb": 74,
    "cover": "reels/gold-stars-cover.jpg",
    "dur": 26,
-   "caption": "Gold Stars: Top 12 Most Expensive \ud83d\udcc8\n\n1. Mewtwo Gold Star (Holon Phantoms) #103/110: $9,200\n2. Mew Gold Star \u03b4 (Dragon Frontiers) #101/101: $3,500\n3. Gyarados Gold Star \u03b4 (Holon Phantoms) #102/110: $3,000\n4. Jolteon Gold Star (Power Keepers) #101/108: $2,374\n5. Regirock Gold Star (Legend Maker) #91/92: $2,200\n6. Latias Gold Star (Deoxys) #105/107: $1,800\n7. Flareon Gold Star (Power Keepers) #100/108: $1,700\n8. Entei Gold Star (Unseen Forces) #113/115: $1,600\n9. Raikou Gold Star (Unseen Forces) #114/115: $1,600\n10. Vaporeon Gold Star (Power Keepers) #102/108: $1,400\n11. Celebi Gold Star (Crystal Guardians) #100/100: $1,300\n12. Suicune Gold Star (Unseen Forces) #115/115: $1,100\n\nWhich one is your grail? \ud83d\udc47\n\nRaw TCGplayer market prices as of 2026-12-08. Prices move fast: check before you buy or sell. Not financial advice.\n\n#pokemon #pokemoncards #pokemontcg #pokemoncollector #tcg",
+   "caption": "Gold Stars: Top 12 Most Expensive \ud83d\udcc8\n\n1. Rayquaza \u2605 (Deoxys) #107/107: $12,252\n2. Umbreon \u2605 (POP Series 5) #017/017: $7,088\n3. Espeon \u2605 (POP Series 5) #016/017: $6,404\n4. Torchic \u2605 (Team Rocket Returns) #108/109: $5,074\n5. Charizard \u2605 \u03b4 (Dragon Frontiers) #100/101: $4,992\n6. Mudkip \u2605 (Team Rocket Returns) #107/109: $4,250\n7. Gyarados \u2605 \u03b4 (Holon Phantoms) #102/110: $4,241\n8. Pikachu \u2605 (Holon Phantoms) #104/110: $4,098\n9. Treecko \u2605 (Team Rocket Returns) #109/109: $3,000\n10. Mewtwo \u2605 (Holon Phantoms) #103/110: $2,862\n11. Mew \u2605 \u03b4 (Dragon Frontiers) #101/101: $2,614\n12. Kyogre \u2605 (Delta Species) #112/113: $2,050\n\nWhich one is your grail? \ud83d\udc47\n\nUngraded prices: average recent eBay sales via PriceCharting, as of 2026-12-11. Prices move fast: check before you buy or sell. Not financial advice.\n\n#pokemon #pokemoncards #pokemontcg #pokemoncollector #tcg",
    "posted": false
   },
   {
@@ -354,6 +324,36 @@
    "dur": 30,
    "caption": "Magic Cards Spiking \ud83d\udcc8\n\n1. Deep Space 9 (Foil) (Star Trek) +316.0% \u2192 $62.74\n2. Deep Space 9 (Extended Art) (Star Trek) +285.4% \u2192 $64.33\n3. Death Is Irrelevant (Borderless) (Foil) (Star Trek) +261.9% \u2192 $59.31\n4. Mr. Spock, Science Officer (Showcase) (Foil) (Star Trek) +220.9% \u2192 $41.78\n5. Orochi Leafcaller (Foil) (Champions of Kamigawa) +217.2% \u2192 $191\n\nWhat's spiking next? \ud83d\udc47\n\nRaw TCGplayer market prices, last 30 days. Prices move fast: check before you buy or sell. Not financial advice.\n\n#mtg #magicthegathering #mtgfinance #mtgcommunity #tcg",
    "posted": false
+  },
+  {
+   "key": "guide-charizard",
+   "kind": "carousel",
+   "title": "Charizard Card Price Guide",
+   "sub": "48 cards \u00b7 eBay prices",
+   "game": "Pok\u00e9mon",
+   "template": "Carousel",
+   "accent": "#9D5CFF",
+   "cover": "carousels/guide-charizard/01.jpg",
+   "slides": [
+    "carousels/guide-charizard/01.jpg",
+    "carousels/guide-charizard/02.jpg",
+    "carousels/guide-charizard/03.jpg",
+    "carousels/guide-charizard/04.jpg",
+    "carousels/guide-charizard/05.jpg",
+    "carousels/guide-charizard/06.jpg",
+    "carousels/guide-charizard/07.jpg",
+    "carousels/guide-charizard/08.jpg",
+    "carousels/guide-charizard/09.jpg",
+    "carousels/guide-charizard/10.jpg",
+    "carousels/guide-charizard/11.jpg",
+    "carousels/guide-charizard/12.jpg",
+    "carousels/guide-charizard/13.jpg"
+   ],
+   "res": "4:5",
+   "mb": 10,
+   "dur": 0,
+   "caption": "The cost of collecting Charizard \ud83d\udd25\n\nA price guide to the 48 most valuable English Charizard cards, from $141 up to the $4,992 grail.\nWhich one is your dream card? \ud83d\udc47\n\nUngraded prices: average recent eBay sales via PriceCharting, as of 2026-12-11. Prices move fast: check before you buy or sell. Not financial advice.\n\n#pokemon #pokemoncards #pokemontcg #pokemoncollector #tcg #charizard",
+   "posted": true
   },
   {
    "key": "set-base",
