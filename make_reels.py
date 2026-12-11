@@ -50,7 +50,7 @@ def render(keys, preview=False):
                             "-framerate", str(FPS), "-i", str(tmp / "f%05d.jpg"),
                             "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000",
                             "-c:v", "libx264", "-profile:v", "high", "-level", "5.1", "-pix_fmt", "yuv420p",
-                            "-crf", "15", "-maxrate", "24M", "-bufsize", "48M", "-preset", "slow", "-tune", "animation",
+                            "-crf", "18", "-maxrate", "16M", "-bufsize", "32M", "-preset", "slow", "-tune", "animation",
                             "-r", str(FPS), "-g", str(FPS), "-bf", "2", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                             "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(out)], check=True)
             pg.evaluate("seek(1.6)"); pg.screenshot(path=str(OUT / f"{k}-cover.jpg"), type="jpeg", quality=90, scale="css")

@@ -12,6 +12,9 @@ TPL = {"split": "Split Chart", "terminal": "Ticker Terminal", "hero": "Hero Stam
        "spotlight": "3D Spotlight", "grid": "Top 10 Grid", "thennow": "Release vs Now", "poster": "Comic Poster", "top12": "Set Top 12"}
 ORDER = ["gold-stars", "set-base", "set-neo-genesis", "set-evolutions", "set-hidden-fates", "set-evolving-skies", "set-surging-sparks", "set-delta-reign",
          "prismatic-top10", "chaos-rising-day1", "destined-rivals", "poke-drops", "mewtwo-movers", "one-piece-movers", "dbz-fusion-movers", "magic-movers"]
+# not posted yet, but stored on the card-movers-posted site: the main site has to stay well under GitHub's
+# 1 GB Pages limit (at ~940 MB its deploys timed out)
+OVERFLOW = {"one-piece-movers", "dbz-fusion-movers", "magic-movers", "poke-drops", "mewtwo-movers", "set-hidden-fates"}
 POSTED = {"poke-gainers", "151-movers", "gengar-movers", "marvel-movers", "set-base", "set-neo-genesis", "guide-charizard"}   # already posted: shown in the hub's "Already posted" section at the bottom
 from captions import CAPTIONS
 TAGS = {"Pokémon": "#pokemon #pokemoncards #pokemontcg #pokemoncollector #tcg",
@@ -72,11 +75,12 @@ for k in ORDER + sorted(p.stem for p in CON.glob("*.json") if p.stem not in ORDE
     f = CON / f"{k}.json"; v = REELS / f"{k}.mp4"
     if not f.exists() or not v.exists() or not (REELS / f"{k}-cover.jpg").exists(): continue
     D = json.loads(f.read_text()); asof = max(asof, D["asof"])
-    vdst = (ARCH if k in POSTED else DOCS) / "reels" / v.name; shutil.copy2(v, vdst)
-    (DOCS if k in POSTED else ARCH).joinpath("reels", v.name).unlink(missing_ok=True)
+    away = k in POSTED or k in OVERFLOW      # video lives on the card-movers-posted site
+    vdst = (ARCH if away else DOCS) / "reels" / v.name; shutil.copy2(v, vdst)
+    (DOCS if away else ARCH).joinpath("reels", v.name).unlink(missing_ok=True)
     shutil.copy2(REELS / f"{k}-cover.jpg", DOCS / "reels" / f"{k}-cover.jpg")
     posts.append(dict(key=k, title=title(D), sub=D["sub"], game=D["game"], template=TPL[D["tpl"]],
-                      accent=D["accent"], video=(f"../card-movers-posted/reels/{k}.mp4" if k in POSTED else f"reels/{k}.mp4"), res=res(v), mb=round(v.stat().st_size / 1048576), cover=f"reels/{k}-cover.jpg", dur=dur(v), caption=final_caption(k, D), posted=k in POSTED))
+                      accent=D["accent"], video=(f"../card-movers-posted/reels/{k}.mp4" if away else f"reels/{k}.mp4"), res=res(v), mb=round(v.stat().st_size / 1048576), cover=f"reels/{k}-cover.jpg", dur=dur(v), caption=final_caption(k, D), posted=k in POSTED))
 # price-guide carousels (make_carousels.py): 4:5 JPEG slides, newest first
 CARS = R / "site" / "carousels"; CCON = R / "data" / "carousels"
 EMO = {"Gold Star": "⭐", "Umbreon": "🌙", "Lugia": "🌊", "Charizard": "🔥", "Mewtwo": "🧬"}
