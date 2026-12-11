@@ -15,6 +15,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/716510_in_1000x1000.jpg",
    "price": 0.31,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-716510.jpg",
    "label": "Lugia \u00b7 #121"
   },
@@ -30,6 +32,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/250317_in_1000x1000.jpg",
    "price": 0.4,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-250317.jpg",
    "label": "Lugia \u00b7 #022"
   },
@@ -45,6 +49,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/219340_in_1000x1000.jpg",
    "price": 0.59,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-219340.jpg",
    "label": "Lugia \u00b7 #140"
   },
@@ -60,6 +66,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/610437_in_1000x1000.jpg",
    "price": 1.27,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-610437.jpg",
    "label": "Lugia ex \u00b7 #082"
   },
@@ -75,6 +83,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/527905_in_1000x1000.jpg",
    "price": 1.72,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-527905.jpg",
    "label": "Lugia ex \u00b7 #017"
   },
@@ -90,6 +100,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/226588_in_1000x1000.jpg",
    "price": 1.87,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-226588.jpg",
    "label": "Lugia \u00b7 #132"
   },
@@ -105,6 +117,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/451396_in_1000x1000.jpg",
    "price": 7.09,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-451396.jpg",
    "label": "Lugia VSTAR \u00b7 #139"
   },
@@ -120,6 +134,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/117853_in_1000x1000.jpg",
    "price": 7.31,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-117853.jpg",
    "label": "Lugia \u00b7 #78"
   },
@@ -135,6 +151,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/450289_in_1000x1000.jpg",
    "price": 15.62,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-450289.jpg",
    "label": "Lugia V \u00b7 #138"
   },
@@ -150,6 +168,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/451833_in_1000x1000.jpg",
    "price": 21.82,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-451833.jpg",
    "label": "Lugia V \u00b7 Full Art \u00b7 #185"
   },
@@ -165,6 +185,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/452009_in_1000x1000.jpg",
    "price": 28.56,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-452009.jpg",
    "label": "Lugia VSTAR \u00b7 Secret \u00b7 #211"
   },
@@ -180,6 +202,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/183920_in_1000x1000.jpg",
    "price": 33.47,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-183920.jpg",
    "label": "Lugia \u00b7 #131"
   },
@@ -195,6 +219,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/101490_in_1000x1000.jpg",
    "price": 34.37,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-101490.jpg",
    "label": "Lugia EX \u00b7 #68"
   },
@@ -210,6 +236,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/86906_in_1000x1000.jpg",
    "price": 34.8,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-86906.jpg",
    "label": "Lugia \u00b7 #29"
   },
@@ -225,8 +253,10 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/224364_in_1000x1000.jpg",
    "price": 43.19,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-224364.jpg",
-   "label": "Lugia - SWSH069 \u00b7 Prerelease \u00b7 #SWSH069"
+   "label": "Lugia \u00b7 Prerelease \u00b7 #SWSH069"
   },
   {
    "key": "3/451995/Holofoil",
@@ -240,6 +270,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/451995_in_1000x1000.jpg",
    "price": 43.22,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-451995.jpg",
    "label": "Lugia VSTAR \u00b7 Secret \u00b7 #202"
   },
@@ -255,6 +287,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/505996_in_1000x1000.jpg",
    "price": 43.61,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-505996.jpg",
    "label": "Lugia V \u00b7 #SWSH301"
   },
@@ -270,6 +304,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/117854_in_1000x1000.jpg",
    "price": 46.8,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-117854.jpg",
    "label": "Lugia BREAK \u00b7 #79"
   },
@@ -285,6 +321,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/121950_in_1000x1000.jpg",
    "price": 52.85,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-121950.jpg",
    "label": "Lugia \u00b7 #XY156"
   },
@@ -300,6 +338,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/178980_in_1000x1000.jpg",
    "price": 59.74,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-178980.jpg",
    "label": "Lugia GX \u00b7 #159"
   },
@@ -315,6 +355,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/86914_in_1000x1000.jpg",
    "price": 71.69,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-86914.jpg",
    "label": "Lugia EX \u00b7 Team Plasma \u00b7 #BW83"
   },
@@ -330,6 +372,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/86904_in_1000x1000.jpg",
    "price": 81.11,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/unl/3-86904.jpg",
    "label": "Lugia \u00b7 #20"
   },
@@ -345,6 +389,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/86915_in_1000x1000.jpg",
    "price": 83.66,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-86915.jpg",
    "label": "Lugia EX \u00b7 Team Plasma \u00b7 #102"
   },
@@ -360,6 +406,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/86907_in_1000x1000.jpg",
    "price": 115.0,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-86907.jpg",
    "label": "Lugia \u00b7 #002"
   },
@@ -375,6 +423,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/86913_in_1000x1000.jpg",
    "price": 126.09,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-86913.jpg",
    "label": "Lugia EX \u00b7 Team Plasma \u00b7 #108"
   },
@@ -390,6 +440,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/714386_in_1000x1000.jpg",
    "price": 135.96,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-714386.jpg",
    "label": "Lugia \u00b7 #149"
   },
@@ -405,6 +457,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/178981_in_1000x1000.jpg",
    "price": 145.62,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-178981.jpg",
    "label": "Lugia GX \u00b7 Full Art \u00b7 #207"
   },
@@ -420,6 +474,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/86904_in_1000x1000.jpg",
    "price": 147.99,
    "ed": "1st Edition",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-86904.jpg",
    "label": "Lugia \u00b7 #20"
   },
@@ -435,6 +491,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/148428_in_1000x1000.jpg",
    "price": 158.94,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-148428.jpg",
    "label": "Shining Lugia \u00b7 #SM82"
   },
@@ -450,6 +508,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/86910_in_1000x1000.jpg",
    "price": 207.35,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-86910.jpg",
    "label": "Lugia \u00b7 #15"
   },
@@ -465,8 +525,10 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/224363_in_1000x1000.jpg",
    "price": 265.91,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-224363.jpg",
-   "label": "Lugia - SWSH069 [Staff] \u00b7 Prerelease \u00b7 #SWSH069"
+   "label": "Lugia \u00b7 Prerelease \u00b7 Staff \u00b7 #SWSH069"
   },
   {
    "key": "3/101516/Holofoil",
@@ -480,6 +542,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/101516_in_1000x1000.jpg",
    "price": 307.95,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-101516.jpg",
    "label": "Lugia EX \u00b7 94 Full Art \u00b7 #94"
   },
@@ -495,6 +559,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/86917_in_1000x1000.jpg",
    "price": 335.87,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-86917.jpg",
    "label": "Lugia Legend \u00b7 Bottom \u00b7 #114"
   },
@@ -510,6 +576,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/451834_in_1000x1000.jpg",
    "price": 419.51,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-451834.jpg",
    "label": "Lugia V \u00b7 Alternate Full Art \u00b7 #186"
   },
@@ -525,6 +593,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/178982_in_1000x1000.jpg",
    "price": 422.68,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-178982.jpg",
    "label": "Lugia GX \u00b7 Secret \u00b7 #227"
   },
@@ -540,6 +610,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/86908_in_1000x1000.jpg",
    "price": 432.76,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-86908.jpg",
    "label": "Lugia \u00b7 #14"
   },
@@ -555,6 +627,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/86918_in_1000x1000.jpg",
    "price": 434.99,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-86918.jpg",
    "label": "Lugia Legend \u00b7 Top \u00b7 #113"
   },
@@ -570,6 +644,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/86909_in_1000x1000.jpg",
    "price": 485.99,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-86909.jpg",
    "label": "Lugia \u00b7 #HGSS02"
   },
@@ -585,6 +661,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/86903_in_1000x1000.jpg",
    "price": 513.49,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/unl/3-86903.jpg",
    "label": "Lugia \u00b7 #009"
   },
@@ -600,6 +678,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/86911_in_1000x1000.jpg",
    "price": 650.0,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-86911.jpg",
    "label": "Lugia \u00b7 Shiny \u00b7 #SL7"
   },
@@ -615,6 +695,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/86903_in_1000x1000.jpg",
    "price": 1300.0,
    "ed": "1st Edition",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-86903.jpg",
    "label": "Lugia \u00b7 #009"
   },
@@ -630,6 +712,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/86912_in_1000x1000.jpg",
    "price": 2500.0,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-86912.jpg",
    "label": "Lugia ex \u00b7 #105"
   },
@@ -645,6 +729,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/86916_in_1000x1000.jpg",
    "price": 3010.39,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-86916.jpg",
    "label": "Lugia EX \u00b7 Team Plasma \u00b7 134 Full Art \u00b7 #134"
   },
@@ -660,6 +746,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/86905_in_1000x1000.jpg",
    "price": 4500.0,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-86905.jpg",
    "label": "Lugia \u00b7 #149"
   }

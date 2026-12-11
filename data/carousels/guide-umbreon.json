@@ -4,36 +4,6 @@
  "asof": "2026-12-08",
  "cards": [
   {
-   "key": "3/610414/Holofoil",
-   "pid": 610414,
-   "cat": "3",
-   "name": "Umbreon",
-   "set": "Prismatic Evolutions",
-   "year": "2025",
-   "num": "059/131",
-   "rarity": "Rare",
-   "img": "https://tcgplayer-cdn.tcgplayer.com/product/610414_in_1000x1000.jpg",
-   "price": 0.38,
-   "ed": "",
-   "imgl": "img/3-610414.jpg",
-   "label": "Umbreon \u00b7 #059"
-  },
-  {
-   "key": "3/696835/Holofoil",
-   "pid": 696835,
-   "cat": "3",
-   "name": "Umbreon ex",
-   "set": "30th Celebration",
-   "year": "2026",
-   "num": "092/128",
-   "rarity": "Double Rare",
-   "img": "https://tcgplayer-cdn.tcgplayer.com/product/696835_in_1000x1000.jpg",
-   "price": 0.75,
-   "ed": "",
-   "imgl": "img/3-696835.jpg",
-   "label": "Umbreon ex \u00b7 #092"
-  },
-  {
    "key": "3/614378/Normal",
    "pid": 614378,
    "cat": "3",
@@ -45,6 +15,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/614378_in_1000x1000.jpg",
    "price": 1.42,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-614378.jpg",
    "label": "Umbreon \u00b7 #009"
   },
@@ -60,6 +32,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/610578_in_1000x1000.jpg",
    "price": 2.59,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-610578.jpg",
    "label": "Umbreon \u00b7 Poke Ball Pattern \u00b7 #059"
   },
@@ -75,6 +49,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/268712_in_1000x1000.jpg",
    "price": 5.98,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-268712.jpg",
    "label": "Umbreon V \u00b7 #SWSH203"
   },
@@ -90,6 +66,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/610415_in_1000x1000.jpg",
    "price": 6.98,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-610415.jpg",
    "label": "Umbreon ex \u00b7 #060"
   },
@@ -105,6 +83,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/246716_in_1000x1000.jpg",
    "price": 9.12,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-246716.jpg",
    "label": "Umbreon V \u00b7 #094"
   },
@@ -120,6 +100,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/178933_in_1000x1000.jpg",
    "price": 11.55,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-178933.jpg",
    "label": "Umbreon \u00b7 #120"
   },
@@ -135,6 +117,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/90149_in_1000x1000.jpg",
    "price": 19.37,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-90149.jpg",
    "label": "Umbreon \u00b7 #61"
   },
@@ -150,6 +134,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/247294_in_1000x1000.jpg",
    "price": 19.37,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-247294.jpg",
    "label": "Umbreon \u00b7 #SWSH129"
   },
@@ -165,6 +151,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/655094_in_1000x1000.jpg",
    "price": 23.57,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-655094.jpg",
    "label": "Umbreon ex \u00b7 #176"
   },
@@ -180,6 +168,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/126952_in_1000x1000.jpg",
    "price": 23.87,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-126952.jpg",
    "label": "Umbreon GX \u00b7 #80"
   },
@@ -195,6 +185,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/90148_in_1000x1000.jpg",
    "price": 25.32,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-90148.jpg",
    "label": "Umbreon \u00b7 #60"
   },
@@ -210,6 +202,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/246720_in_1000x1000.jpg",
    "price": 26.46,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-246720.jpg",
    "label": "Umbreon VMAX \u00b7 #095"
   },
@@ -225,6 +219,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/127014_in_1000x1000.jpg",
    "price": 45.83,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-127014.jpg",
    "label": "Umbreon GX \u00b7 Full Art \u00b7 #142"
   },
@@ -240,6 +236,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/137526_in_1000x1000.jpg",
    "price": 49.23,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-137526.jpg",
    "label": "Umbreon GX \u00b7 #SM36"
   },
@@ -255,8 +253,10 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/713259_in_1000x1000.jpg",
    "price": 51.19,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-713259.jpg",
-   "label": "Umbreon ex - 110 \u00b7 30th Celebration \u00b7 #110"
+   "label": "Umbreon ex \u00b7 30th Celebration \u00b7 #110"
   },
   {
    "key": "3/610679/Holofoil",
@@ -270,6 +270,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/610679_in_1000x1000.jpg",
    "price": 51.23,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-610679.jpg",
    "label": "Umbreon \u00b7 Master Ball Pattern \u00b7 #059"
   },
@@ -285,6 +287,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/264207_in_1000x1000.jpg",
    "price": 58.71,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-264207.jpg",
    "label": "Umbreon V \u00b7 #TG22"
   },
@@ -300,6 +304,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/246717_in_1000x1000.jpg",
    "price": 60.91,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-246717.jpg",
    "label": "Umbreon V \u00b7 Full Art \u00b7 #188"
   },
@@ -315,6 +321,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/117812_in_1000x1000.jpg",
    "price": 61.42,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-117812.jpg",
    "label": "Umbreon EX \u00b7 #55"
   },
@@ -330,6 +338,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/90138_in_1000x1000.jpg",
    "price": 62.97,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-90138.jpg",
    "label": "Umbreon \u00b7 #24"
   },
@@ -345,8 +355,10 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/250332_in_1000x1000.jpg",
    "price": 67.03,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-250332.jpg",
-   "label": "Umbreon Star \u00b7 #17"
+   "label": "Umbreon \u2605 \u00b7 #17"
   },
   {
    "key": "3/90144/Normal",
@@ -360,6 +372,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/90144_in_1000x1000.jpg",
    "price": 72.79,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-90144.jpg",
    "label": "Umbreon \u00b7 #32"
   },
@@ -375,6 +389,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/246722_in_1000x1000.jpg",
    "price": 76.79,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-246722.jpg",
    "label": "Umbreon VMAX \u00b7 Secret \u00b7 #214"
   },
@@ -390,6 +406,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/264206_in_1000x1000.jpg",
    "price": 81.72,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-264206.jpg",
    "label": "Umbreon VMAX \u00b7 #TG23"
   },
@@ -405,6 +423,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/195083_in_1000x1000.jpg",
    "price": 89.81,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-195083.jpg",
    "label": "Umbreon & Darkrai GX \u00b7 #125"
   },
@@ -420,6 +440,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/127193_in_1000x1000.jpg",
    "price": 118.74,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-127193.jpg",
    "label": "Umbreon GX \u00b7 Secret \u00b7 #154"
   },
@@ -435,6 +457,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/90142_in_1000x1000.jpg",
    "price": 127.33,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "finish": "Non-Holo",
    "imgl": "img/3-90142.jpg",
    "label": "Umbreon \u00b7 Non-Holo \u00b7 #32"
@@ -451,6 +475,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/114005_in_1000x1000.jpg",
    "price": 139.13,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-114005.jpg",
    "label": "Umbreon \u00b7 #XY96"
   },
@@ -466,6 +492,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/117891_in_1000x1000.jpg",
    "price": 163.48,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-117891.jpg",
    "label": "Umbreon EX \u00b7 Full Art \u00b7 #119"
   },
@@ -481,6 +509,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/90152_in_1000x1000.jpg",
    "price": 173.6,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-90152.jpg",
    "label": "Umbreon \u00b7 Team Plasma \u00b7 #64"
   },
@@ -496,6 +526,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/90145_in_1000x1000.jpg",
    "price": 180.61,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-90145.jpg",
    "label": "Umbreon \u00b7 #10"
   },
@@ -511,6 +543,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/211452_in_1000x1000.jpg",
    "price": 183.12,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-211452.jpg",
    "label": "Umbreon & Darkrai GX \u00b7 #SM241"
   },
@@ -526,8 +560,28 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/90147_in_1000x1000.jpg",
    "price": 236.42,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-90147.jpg",
    "label": "Umbreon \u00b7 #22"
+  },
+  {
+   "key": "3/90143/Reverse Holofoil",
+   "pid": 90143,
+   "cat": "3",
+   "name": "Umbreon",
+   "set": "Aquapolis",
+   "year": "2003",
+   "num": "041/147",
+   "rarity": "Rare",
+   "img": "https://tcgplayer-cdn.tcgplayer.com/product/90143_in_1000x1000.jpg",
+   "price": 269.99,
+   "ed": "",
+   "reverse": true,
+   "sold": null,
+   "finish": "Reverse Holo",
+   "imgl": "img/3-90143.jpg",
+   "label": "Umbreon \u00b7 Reverse Holo \u00b7 #041"
   },
   {
    "key": "3/212992/Holofoil",
@@ -541,6 +595,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/212992_in_1000x1000.jpg",
    "price": 278.0,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-212992.jpg",
    "label": "Umbreon \u00b7 Regional Championships \u00b7 #060"
   },
@@ -556,6 +612,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/90150_in_1000x1000.jpg",
    "price": 278.73,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-90150.jpg",
    "label": "Umbreon \u00b7 #BW93"
   },
@@ -571,6 +629,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/90143_in_1000x1000.jpg",
    "price": 279.99,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-90143.jpg",
    "label": "Umbreon \u00b7 #041"
   },
@@ -586,6 +646,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/197823_in_1000x1000.jpg",
    "price": 314.83,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-197823.jpg",
    "label": "Umbreon GX \u00b7 #SV69"
   },
@@ -601,6 +663,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/246719_in_1000x1000.jpg",
    "price": 362.77,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-246719.jpg",
    "label": "Umbreon V \u00b7 Alternate Full Art \u00b7 #189"
   },
@@ -616,6 +680,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/90141_in_1000x1000.jpg",
    "price": 422.18,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-90141.jpg",
    "label": "Umbreon \u00b7 #032"
   },
@@ -631,6 +697,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/90154_in_1000x1000.jpg",
    "price": 500.0,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-90154.jpg",
    "label": "Umbreon ex \u00b7 #112"
   },
@@ -646,6 +714,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/90151_in_1000x1000.jpg",
    "price": 579.84,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-90151.jpg",
    "label": "Umbreon \u00b7 Delta Species \u00b7 #17"
   },
@@ -661,8 +731,28 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/90146_in_1000x1000.jpg",
    "price": 706.25,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-90146.jpg",
    "label": "Umbreon \u00b7 Prime \u00b7 #86"
+  },
+  {
+   "key": "3/90141/Reverse Holofoil",
+   "pid": 90141,
+   "cat": "3",
+   "name": "Umbreon (32)",
+   "set": "Skyridge",
+   "year": "2003",
+   "num": "032/144",
+   "rarity": "Rare",
+   "img": "https://tcgplayer-cdn.tcgplayer.com/product/90141_in_1000x1000.jpg",
+   "price": 750.0,
+   "ed": "",
+   "reverse": true,
+   "sold": "2026-11-05",
+   "finish": "Reverse Holo",
+   "imgl": "img/3-90141.jpg",
+   "label": "Umbreon \u00b7 Reverse Holo \u00b7 #032"
   },
   {
    "key": "3/90137/Unlimited Holofoil",
@@ -676,6 +766,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/90137_in_1000x1000.jpg",
    "price": 817.16,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "finish": "Holo",
    "imgl": "img/unl/3-90137.jpg",
    "label": "Umbreon \u00b7 Holo \u00b7 #13"
@@ -692,6 +784,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/610516_in_1000x1000.jpg",
    "price": 1033.0,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-610516.jpg",
    "label": "Umbreon ex \u00b7 #161"
   },
@@ -707,6 +801,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/90139_in_1000x1000.jpg",
    "price": 2120.0,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-90139.jpg",
    "label": "Umbreon \u00b7 #H29"
   },
@@ -722,10 +818,12 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/246723_in_1000x1000.jpg",
    "price": 2120.07,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-246723.jpg",
    "label": "Umbreon VMAX \u00b7 Alternate Art Secret \u00b7 #215"
   }
  ],
- "total": 50,
+ "total": 52,
  "game": "Pok\u00e9mon"
 }

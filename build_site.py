@@ -77,13 +77,19 @@ for f in sorted(CCON.glob("*.json")):
     for x in sl: shutil.copy2(x, dst / x.name)
     cs, n, tot = D["cards"], len(D["cards"]), D.get("total", len(D["cards"]))
     m = lambda v: f"${v:,.0f}" if v >= 100 else f"${v:.2f}"
-    cap = "\n".join([f"The cost of collecting {D['poke']}{'s' if D.get('count') else ''} {EMO.get(D['poke'], '✨')}", "",
+    if k == "guide-gold-stars":
+        cap = "\n".join(["The cost of collecting every Gold Star ⭐", "",
+            f"All 27 English Gold Star cards (plus the Celebrations Umbreon reprint), from {m(cs[0]['price'])} up to the {m(cs[-1]['price'])} Rayquaza grail.",
+            "Which one is your dream card? 👇", "",
+            f"Ungraded prices: average recent eBay sales via PriceCharting, as of {D['asof']}. Prices move fast: check before you buy or sell. Not financial advice.", "",
+            TAGS["Pokémon"] + " #goldstar #goldstarpokemon"])
+    else: cap = "\n".join([f"The cost of collecting {D['poke']}{'s' if D.get('count') else ''} {EMO.get(D['poke'], '✨')}", "",
         f"A raw price guide to {'the ' + str(n) + ' most valuable of ' + str(tot) if tot > n else 'all ' + str(n)} English {D['poke']} {'cards with a recent price' if D.get('count') else 'printings'}, from {m(cs[0]['price'])} up to the {m(cs[-1]['price'])} grail.",
         *([f"Not shown, too few sales to price: {', '.join(D['missing'])}.", ""] if D.get("missing") else []),
         "Which one is your dream card? 👇", "",
         f"Raw TCGplayer market prices as of {D['asof']}. Prices move fast: check before you buy or sell. Not financial advice.", "",
         TAGS["Pokémon"] + f" #{D['poke'].lower().replace(' ', '')}"])
-    cars.append(dict(key=k, kind="carousel", title=f"{D['poke']} Card Price Guide", sub=f"{n} {'cards' if D.get('count') else 'printings'} · raw prices", game=D["game"],
+    cars.append(dict(key=k, kind="carousel", title=f"{D['poke']} Card Price Guide", sub=f"{n} {'cards' if D.get('count') else 'printings'} · {'eBay prices' if D.get('src') else 'raw prices'}", game=D["game"],
         template="Carousel", accent="#9D5CFF", cover=f"carousels/{k}/{sl[0].name}", slides=[f"carousels/{k}/{x.name}" for x in sl],
         res="4:5", mb=round(sum(x.stat().st_size for x in sl) / 1048576), dur=0, caption=cap, posted=k in POSTED))
 posts = cars + posts

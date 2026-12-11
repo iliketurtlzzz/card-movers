@@ -4,96 +4,6 @@
  "asof": "2026-12-08",
  "cards": [
   {
-   "key": "3/125254/Holofoil",
-   "pid": 125254,
-   "cat": "3",
-   "name": "Mewtwo EX",
-   "set": "XY Promos",
-   "year": "2013",
-   "num": "XY183",
-   "rarity": "Promo",
-   "img": "https://tcgplayer-cdn.tcgplayer.com/product/125254_in_1000x1000.jpg",
-   "price": 27.29,
-   "ed": "",
-   "imgl": "img/3-125254.jpg",
-   "label": "Mewtwo EX \u00b7 #XY183"
-  },
-  {
-   "key": "3/87430/Holofoil",
-   "pid": 87430,
-   "cat": "3",
-   "name": "Mewtwo EX",
-   "set": "Black and White Promos",
-   "year": "2011",
-   "num": "BW45",
-   "rarity": "Promo",
-   "img": "https://tcgplayer-cdn.tcgplayer.com/product/87430_in_1000x1000.jpg",
-   "price": 31.29,
-   "ed": "",
-   "imgl": "img/3-87430.jpg",
-   "label": "Mewtwo EX \u00b7 #BW45"
-  },
-  {
-   "key": "3/277024/Holofoil",
-   "pid": 277024,
-   "cat": "3",
-   "name": "Mewtwo VSTAR (86) (Secret)",
-   "set": "Pokemon GO",
-   "year": "2022",
-   "num": "086/078",
-   "rarity": "Secret Rare",
-   "img": "https://tcgplayer-cdn.tcgplayer.com/product/277024_in_1000x1000.jpg",
-   "price": 32.03,
-   "ed": "",
-   "imgl": "img/3-277024.jpg",
-   "label": "Mewtwo VSTAR \u00b7 Secret \u00b7 #086"
-  },
-  {
-   "key": "3/87429/Holofoil",
-   "pid": 87429,
-   "cat": "3",
-   "name": "Mewtwo EX",
-   "set": "Next Destinies",
-   "year": "2012",
-   "num": "54/99",
-   "rarity": "Ultra Rare",
-   "img": "https://tcgplayer-cdn.tcgplayer.com/product/87429_in_1000x1000.jpg",
-   "price": 32.89,
-   "ed": "",
-   "imgl": "img/3-87429.jpg",
-   "label": "Mewtwo EX \u00b7 #54"
-  },
-  {
-   "key": "3/146696/Holofoil",
-   "pid": 146696,
-   "cat": "3",
-   "name": "Mewtwo GX (Full Art)",
-   "set": "Shining Legends",
-   "year": "2017",
-   "num": "72/73",
-   "rarity": "Ultra Rare",
-   "img": "https://tcgplayer-cdn.tcgplayer.com/product/146696_in_1000x1000.jpg",
-   "price": 33.32,
-   "ed": "",
-   "imgl": "img/3-146696.jpg",
-   "label": "Mewtwo GX \u00b7 Full Art \u00b7 #72"
-  },
-  {
-   "key": "3/87417/Normal",
-   "pid": 87417,
-   "cat": "3",
-   "name": "Mewtwo (14)",
-   "set": "WoTC Promo",
-   "year": "1999",
-   "num": "14/53",
-   "rarity": "Promo",
-   "img": "https://tcgplayer-cdn.tcgplayer.com/product/87417_in_1000x1000.jpg",
-   "price": 34.65,
-   "ed": "",
-   "imgl": "img/3-87417.jpg",
-   "label": "Mewtwo \u00b7 #14"
-  },
-  {
    "key": "3/717603/Holofoil",
    "pid": 717603,
    "cat": "3",
@@ -105,6 +15,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/717603_in_1000x1000.jpg",
    "price": 35.48,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-717603.jpg",
    "label": "Mewtwo ex \u00b7 #151"
   },
@@ -120,6 +32,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/87424_in_1000x1000.jpg",
    "price": 36.06,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-87424.jpg",
    "label": "Mewtwo \u00b7 #53"
   },
@@ -135,6 +49,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/108623_in_1000x1000.jpg",
    "price": 36.35,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-108623.jpg",
    "label": "Mewtwo \u00b7 #XY100"
   },
@@ -150,6 +66,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/518872_in_1000x1000.jpg",
    "price": 38.49,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-518872.jpg",
    "label": "Mewtwo \u00b7 #052"
   },
@@ -165,6 +83,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/87414_in_1000x1000.jpg",
    "price": 38.73,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-87414.jpg",
    "label": "Mewtwo \u00b7 Movie Promo \u00b7 #03"
   },
@@ -180,6 +100,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/277011_in_1000x1000.jpg",
    "price": 44.34,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-277011.jpg",
    "label": "Mewtwo VSTAR \u00b7 Secret \u00b7 #079"
   },
@@ -195,6 +117,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/274470_in_1000x1000.jpg",
    "price": 46.7,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-274470.jpg",
    "label": "Mewtwo V \u00b7 Alternate Full Art \u00b7 #072"
   },
@@ -210,6 +134,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/124116_in_1000x1000.jpg",
    "price": 47.89,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-124116.jpg",
    "label": "Mewtwo EX \u00b7 Full Art \u00b7 #103"
   },
@@ -225,6 +151,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/108624_in_1000x1000.jpg",
    "price": 48.04,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-108624.jpg",
    "label": "Mewtwo \u00b7 #XY101"
   },
@@ -240,6 +168,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/146982_in_1000x1000.jpg",
    "price": 56.45,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-146982.jpg",
    "label": "Mewtwo \u00b7 #SM77"
   },
@@ -255,6 +185,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/87426_in_1000x1000.jpg",
    "price": 61.53,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-87426.jpg",
    "label": "Mewtwo \u00b7 Delta Species \u00b7 #24"
   },
@@ -270,6 +202,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/42347_in_1000x1000.jpg",
    "price": 79.64,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-42347.jpg",
    "label": "Mewtwo \u00b7 #010"
   },
@@ -285,6 +219,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/87419_in_1000x1000.jpg",
    "price": 81.05,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-87419.jpg",
    "label": "Mewtwo \u00b7 #029"
   },
@@ -300,6 +236,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/107277_in_1000x1000.jpg",
    "price": 84.77,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-107277.jpg",
    "label": "Mewtwo EX \u00b7 157 Full Art \u00b7 #157"
   },
@@ -315,6 +253,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/107278_in_1000x1000.jpg",
    "price": 86.21,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-107278.jpg",
    "label": "Mewtwo EX \u00b7 158 Full Art \u00b7 #158"
   },
@@ -330,6 +270,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/146697_in_1000x1000.jpg",
    "price": 99.13,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-146697.jpg",
    "label": "Mewtwo GX \u00b7 Secret \u00b7 #76"
   },
@@ -345,6 +287,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/87420_in_1000x1000.jpg",
    "price": 104.78,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "finish": "Non-Holo",
    "imgl": "img/3-87420.jpg",
    "label": "Mewtwo \u00b7 Non-Holo \u00b7 #056"
@@ -361,6 +305,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/197806_in_1000x1000.jpg",
    "price": 144.04,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-197806.jpg",
    "label": "Mewtwo GX \u00b7 #SV59"
   },
@@ -376,6 +322,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/194997_in_1000x1000.jpg",
    "price": 147.83,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-194997.jpg",
    "label": "Mewtwo & Mew GX \u00b7 #71"
   },
@@ -391,6 +339,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/87416_in_1000x1000.jpg",
    "price": 155.59,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-87416.jpg",
    "label": "Mewtwo \u00b7 #12"
   },
@@ -406,6 +356,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/42445_in_1000x1000.jpg",
    "price": 162.65,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-42445.jpg",
    "label": "Mewtwo \u00b7 #010"
   },
@@ -421,6 +373,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/87422_in_1000x1000.jpg",
    "price": 169.63,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-87422.jpg",
    "label": "Mewtwo \u00b7 #11"
   },
@@ -436,6 +390,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/87421_in_1000x1000.jpg",
    "price": 197.9,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-87421.jpg",
    "label": "Mewtwo \u00b7 #9"
   },
@@ -451,6 +407,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/123435_in_1000x1000.jpg",
    "price": 198.18,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-123435.jpg",
    "label": "Mewtwo EX \u00b7 #XY125"
   },
@@ -466,6 +424,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/107283_in_1000x1000.jpg",
    "price": 212.02,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-107283.jpg",
    "label": "Mewtwo EX \u00b7 164 Secret Full Art \u00b7 #164"
   },
@@ -481,6 +441,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/87433_in_1000x1000.jpg",
    "price": 215.0,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-87433.jpg",
    "label": "Mewtwo LV.X \u00b7 #144"
   },
@@ -496,8 +458,28 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/477057_in_1000x1000.jpg",
    "price": 219.61,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-477057.jpg",
    "label": "Mewtwo VSTAR \u00b7 #GG44"
+  },
+  {
+   "key": "3/87420/Reverse Holofoil",
+   "pid": 87420,
+   "cat": "3",
+   "name": "Mewtwo (56)",
+   "set": "Expedition",
+   "year": "2002",
+   "num": "056/165",
+   "rarity": "Rare",
+   "img": "https://tcgplayer-cdn.tcgplayer.com/product/87420_in_1000x1000.jpg",
+   "price": 224.15,
+   "ed": "",
+   "reverse": true,
+   "sold": null,
+   "finish": "Reverse Holo",
+   "imgl": "img/3-87420.jpg",
+   "label": "Mewtwo \u00b7 Reverse Holo \u00b7 #056"
   },
   {
    "key": "3/194998/Holofoil",
@@ -511,6 +493,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/194998_in_1000x1000.jpg",
    "price": 235.31,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-194998.jpg",
    "label": "Mewtwo & Mew GX \u00b7 Full Art \u00b7 #222"
   },
@@ -526,6 +510,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/107282_in_1000x1000.jpg",
    "price": 251.86,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-107282.jpg",
    "label": "Mewtwo EX \u00b7 163 Secret Full Art \u00b7 #163"
   },
@@ -541,6 +527,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/87432_in_1000x1000.jpg",
    "price": 272.68,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-87432.jpg",
    "label": "Mewtwo EX \u00b7 98 Full Art \u00b7 #98"
   },
@@ -556,8 +544,27 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/126020_in_1000x1000.jpg",
    "price": 299.22,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-126020.jpg",
    "label": "Mewtwo \u00b7 XY Evolutions Prerelease \u00b7 #51"
+  },
+  {
+   "key": "3/88777/Unlimited Holofoil",
+   "pid": 88777,
+   "cat": "3",
+   "name": "Rocket's Mewtwo",
+   "set": "Gym Challenge",
+   "year": "2000",
+   "num": "014/132",
+   "rarity": "Holo Rare",
+   "img": "https://tcgplayer-cdn.tcgplayer.com/product/88777_in_1000x1000.jpg",
+   "price": 304.78,
+   "ed": "",
+   "reverse": false,
+   "sold": null,
+   "imgl": "img/unl/3-88777.jpg",
+   "label": "Rocket's Mewtwo \u00b7 #014"
   },
   {
    "key": "3/87434/Holofoil",
@@ -571,6 +578,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/87434_in_1000x1000.jpg",
    "price": 346.97,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-87434.jpg",
    "label": "Mewtwo LV.X \u00b7 #DP28"
   },
@@ -586,6 +595,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/197856_in_1000x1000.jpg",
    "price": 363.75,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-197856.jpg",
    "label": "Mewtwo & Mew GX \u00b7 #SM191"
   },
@@ -601,6 +612,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/194999_in_1000x1000.jpg",
    "price": 429.73,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-194999.jpg",
    "label": "Mewtwo & Mew GX \u00b7 Secret \u00b7 #242"
   },
@@ -616,8 +629,27 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/107005_in_1000x1000.jpg",
    "price": 434.99,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/unl/3-107005.jpg",
    "label": "Mewtwo \u00b7 #010"
+  },
+  {
+   "key": "3/88777/1st Edition Holofoil",
+   "pid": 88777,
+   "cat": "3",
+   "name": "Rocket's Mewtwo",
+   "set": "Gym Challenge",
+   "year": "2000",
+   "num": "014/132",
+   "rarity": "Holo Rare",
+   "img": "https://tcgplayer-cdn.tcgplayer.com/product/88777_in_1000x1000.jpg",
+   "price": 491.69,
+   "ed": "1st Edition",
+   "reverse": false,
+   "sold": null,
+   "imgl": "img/3-88777.jpg",
+   "label": "Rocket's Mewtwo \u00b7 #014"
   },
   {
    "key": "3/87418/Holofoil",
@@ -631,6 +663,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/87418_in_1000x1000.jpg",
    "price": 550.0,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "finish": "Holo",
    "imgl": "img/3-87418.jpg",
    "label": "Mewtwo \u00b7 Holo \u00b7 #020"
@@ -647,6 +681,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/89167_in_1000x1000.jpg",
    "price": 555.31,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/unl/3-89167.jpg",
    "label": "Shining Mewtwo \u00b7 #109"
   },
@@ -662,8 +698,28 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/87423_in_1000x1000.jpg",
    "price": 650.0,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-87423.jpg",
    "label": "Mewtwo \u00b7 #9"
+  },
+  {
+   "key": "3/87418/Reverse Holofoil",
+   "pid": 87418,
+   "cat": "3",
+   "name": "Mewtwo (20)",
+   "set": "Expedition",
+   "year": "2002",
+   "num": "020/165",
+   "rarity": "Holo Rare",
+   "img": "https://tcgplayer-cdn.tcgplayer.com/product/87418_in_1000x1000.jpg",
+   "price": 699.97,
+   "ed": "",
+   "reverse": true,
+   "sold": null,
+   "finish": "Reverse Holo",
+   "imgl": "img/3-87418.jpg",
+   "label": "Mewtwo \u00b7 Reverse Holo \u00b7 #020"
   },
   {
    "key": "3/87425/Holofoil",
@@ -677,6 +733,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/87425_in_1000x1000.jpg",
    "price": 746.84,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-87425.jpg",
    "label": "Mewtwo \u00b7 Delta Species \u00b7 #12"
   },
@@ -692,6 +750,8 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/146698_in_1000x1000.jpg",
    "price": 793.42,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-146698.jpg",
    "label": "Mewtwo GX \u00b7 Secret Shining \u00b7 #78"
   },
@@ -707,8 +767,45 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/87428_in_1000x1000.jpg",
    "price": 855.73,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-87428.jpg",
    "label": "Mewtwo ex \u00b7 #101"
+  },
+  {
+   "key": "3/88778/Holofoil",
+   "pid": 88778,
+   "cat": "3",
+   "name": "Rocket's Mewtwo ex",
+   "set": "EX Team Rocket Returns",
+   "year": "2004",
+   "num": "99/109",
+   "rarity": "Ultra Rare",
+   "img": "https://tcgplayer-cdn.tcgplayer.com/product/88778_in_1000x1000.jpg",
+   "price": 1499.99,
+   "ed": "",
+   "reverse": false,
+   "sold": "2026-10-21",
+   "imgl": "img/3-88778.jpg",
+   "label": "Rocket's Mewtwo ex \u00b7 #99"
+  },
+  {
+   "key": "3/87419/Reverse Holofoil",
+   "pid": 87419,
+   "cat": "3",
+   "name": "Mewtwo",
+   "set": "Legendary Collection",
+   "year": "2002",
+   "num": "029/110",
+   "rarity": "Rare",
+   "img": "https://tcgplayer-cdn.tcgplayer.com/product/87419_in_1000x1000.jpg",
+   "price": 3300.0,
+   "ed": "",
+   "reverse": true,
+   "sold": "2026-10-13",
+   "finish": "Reverse Holo",
+   "imgl": "img/3-87419.jpg",
+   "label": "Mewtwo \u00b7 Reverse Holo \u00b7 #029"
   },
   {
    "key": "3/87427/Holofoil",
@@ -722,10 +819,12 @@
    "img": "https://tcgplayer-cdn.tcgplayer.com/product/87427_in_1000x1000.jpg",
    "price": 9200.0,
    "ed": "",
+   "reverse": false,
+   "sold": null,
    "imgl": "img/3-87427.jpg",
-   "label": "Mewtwo Star \u00b7 #103"
+   "label": "Mewtwo \u2605 \u00b7 #103"
   }
  ],
- "total": 81,
+ "total": 87,
  "game": "Pok\u00e9mon"
 }

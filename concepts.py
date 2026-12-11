@@ -188,26 +188,34 @@ def gold_stars(n=12, recent=30):
                             short=re.sub(r"\s*\(?Delta Species\)?", "", nm).strip() + (" δ" if delta else ""), tag=re.sub(r"^EX ", "", g["name"])))
     return top_price(out, n)
 
-def gold_star_guide(lookback=365, recent=30):
-    """Every English Gold Star with a TCGplayer price in the last `lookback` days, cheapest -> grail.
-    Gold Stars trade rarely, so each card uses its latest recorded price; `sold` marks prices older than `recent` days."""
-    last = days()[-1]; cut = (date.fromisoformat(last) - timedelta(days=lookback)).isoformat()
-    fresh = (date.fromisoformat(last) - timedelta(days=recent)).isoformat()
-    gi = group_index(POKE); out = []; missing = []
+# Gold Stars barely trade on TCGplayer (Rayquaza and Mudkip: no sales in the archive; Mewtwo: one $9,200 listing),
+# so the Gold Star guide uses PriceCharting's ungraded price (average of recent eBay sales) for every card,
+# read from pricecharting.com on GOLD_STAR_ASOF. Refresh by hand when remaking the carousel.
+GOLD_STAR_ASOF = "2026-12-11"
+GOLD_STAR_PC = {"Rayquaza": 12251.70, "Umbreon": 7088.13, "Espeon": 6404.05, "Torchic": 5073.82, "Charizard": 4992.45,
+    "Mudkip": 4250.00, "Gyarados": 4241.00, "Pikachu": 4097.90, "Treecko": 3000.00, "Mewtwo": 2861.77, "Mew": 2614.07,
+    "Kyogre": 2050.00, "Groudon": 1775.85, "Metagross": 1687.05, "Latias": 1589.50, "Celebi": 1583.78, "Latios": 1577.50,
+    "Alakazam": 1477.14, "Jolteon": 1471.05, "Raikou": 1381.07, "Vaporeon": 1349.98, "Regirock": 1180.37, "Registeel": 1170.44,
+    "Flareon": 1169.85, "Suicune": 1134.50, "Regice": 1082.18, "Entei": 895.00}
+GOLD_STAR_REPRINTS = {250332: 60.96}   # Celebrations Classic Collection Umbreon Star 17/17
+
+def gold_star_guide():
+    """All 27 English Gold Stars (EX era + POP 5) plus the Celebrations Umbreon reprint, cheapest -> grail."""
+    gi = group_index(POKE); out = []
     for gid, g in gi.items():
-        if not re.search(r"^EX |^POP Series 5$", g["name"]): continue
+        reprint = g["name"].startswith("Celebrations: Classic")
+        if not (re.search(r"^EX |^POP Series 5$", g["name"]) or reprint): continue
         for pid, pr in prod(POKE, gid).items():
-            if not re.search(r"\bStar\b", pr["name"]) or pr["rarity"] != "Ultra Rare": continue
-            key = f"{POKE}/{pid}/Holofoil"
-            pts = [(d, day(d).get(key)) for d in days() if d >= cut and day(d) and day(d).get(key)]
+            if not re.search(r"\bStar\b", pr["name"]): continue
+            if reprint and pid not in GOLD_STAR_REPRINTS: continue
+            if not reprint and pr["rarity"] != "Ultra Rare": continue
             base = re.sub(r"\s*Star\b.*", "", pr["name"]).strip()
-            if len(pts) < 3: missing.append(base); continue      # 0-2 recorded days: too thin to quote (Registeel: $300 on 2 days)
-            d, v = pts[-1]
-            out.append(dict(key=key, pid=pid, cat=POKE, name=pr["name"], set=re.sub(r"^EX ", "", g["name"]), year=g["publishedOn"][:4],
-                            num=pr["num"], rarity=pr["rarity"], img=pr["img"], price=round(v, 2), ed="",
-                            label=f"{base} ★" + (" · Delta Species" if "Delta" in pr["name"] else "") + f" · #{pr['num'].split('/')[0]}",
-                            sold=(None if d >= fresh else d)))
-    global GUIDE_MISSING; GUIDE_MISSING = sorted(missing)
+            price = GOLD_STAR_REPRINTS[pid] if reprint else GOLD_STAR_PC[base]
+            out.append(dict(pid=pid, cat=POKE, name=pr["name"], set=("Celebrations" if reprint else re.sub(r"^EX ", "", g["name"])),
+                            year=("2007" if g["name"] == "POP Series 5" else g["publishedOn"][:4]),   # TCGplayer dates POP 5 to 2026
+                            num=pr["num"], rarity=pr["rarity"], img=pr["img"], price=price, ed="",
+                            label=f"{base} ★" + (" · Delta Species" if "Delta" in pr["name"] else "") + (" · 25th reprint" if reprint else "") + f" · #{pr['num'].split('/')[0]}"))
+    assert len(out) == 28, len(out)
     for c in out: localize(c)
     return sorted(out, key=lambda c: c["price"])
 
@@ -266,11 +274,13 @@ if __name__ == "__main__":
         print(k, v["tpl"], [(c["name"], c.get("chg"), c["price"]) for c in v["cards"]][:5], flush=True)
 
 # Vintage WOTC scans on TCGplayer: one photo per card, shared by both editions. These pids' photos
-# show the 1st Edition stamp (value = stamp centre x in 1/1000 of card width, y is 0.551 of height).
+# show the 1st Edition stamp (value = stamp centre: x in 1/1000 of card width, y as a share of height; found by
+# template-matching the stamp, Gym cards sit higher than Base/Neo).
 # Unlimited entries use a copy with the stamp painted out; 1st Edition entries keep the original.
-STAMPED = {106999: 95, 84572: 75, 84573: 75, 89163: 80, 86903: 80, 86904: 80, 107005: 95, 89167: 80, 90137: 85}
+STAMPED = {83861: (78, .550), 88777: (77, .470), 106999: (93, .550), 84572: (75, .551), 84573: (72, .552), 89163: (78, .549),
+           86903: (78, .549), 86904: (78, .549), 107005: (95, .551), 89167: (77, .550), 90137: (85, .551)}
 NOSTAMP = {90142, 42382, 42347, 42479, 42445}       # checked by eye: photo has no stamp
-FIRST_ED_ERA = r"Shadowless|^Jungle|^Fossil|Team Rocket|^Gym|^Neo"
+FIRST_ED_ERA = r"Shadowless|^Jungle|^Fossil|^Team Rocket$|^Gym|^Neo"
 
 def unstamped(c):
     """Unlimited copy of a stamped vintage scan: paints the 1st Edition stamp out."""
@@ -278,43 +288,55 @@ def unstamped(c):
     src = IMG / f"3-{c['pid']}.jpg"; out = IMG / "unl" / src.name; out.parent.mkdir(exist_ok=True)
     if not out.exists():
         im = cv2.imread(str(src)); h, w = im.shape[:2]; m = np.zeros((h, w), np.uint8)
-        cv2.ellipse(m, (int(STAMPED[c["pid"]] / 1000 * w), int(.551 * h) - 2), (int(.047 * w), int(.034 * h)), 0, 0, 360, 255, -1)
+        sx, sy = STAMPED[c["pid"]]
+        cv2.ellipse(m, (int(sx / 1000 * w), int(sy * h) - 2), (int(.047 * w), int(.034 * h)), 0, 0, 360, 255, -1)
         cv2.imwrite(str(out), cv2.inpaint(im, m, 9, cv2.INPAINT_TELEA), [cv2.IMWRITE_JPEG_QUALITY, 95])
     c["imgl"] = f"img/unl/{out.name}"
 
 GUIDE_SKIP = r"Jumbo|World Championship|Prize Pack|Trick or Trade|Deck Exclusives|Professor Program|Miscellaneous|Blister Exclusives|Alternate Art Promos"
-def price_guide(poke, recent=30, cap=48, min_price=0.25):
+# Sets where the reverse holo is its own collectible (often worth more than the holo): Legendary Collection's
+# "fireworks" reverses and the e-Card sets. Elsewhere reverse holos are left out of the guides.
+REVERSE_SETS = r"^Legendary Collection$|^Expedition$|^Aquapolis$|^Skyridge$"
+
+def price_guide(poke, recent=30, cap=48, min_price=0.25, lookback=365, min_days=3):
     """Every English printing of one Pokemon (one entry per product + edition), latest raw price,
-    sorted cheapest -> most expensive. Keeps the `cap` most valuable when there are more."""
+    sorted cheapest -> most expensive. Keeps the `cap` most valuable when there are more.
+    Vintage cards trade rarely, so a card counts if it has a price on `min_days`+ days in the last `lookback`
+    days; `sold` holds the date of that price when it is older than `recent` days."""
     last = days()[-1]; cut = (date.fromisoformat(last) - timedelta(days=recent)).isoformat()
-    rx = re.compile(rf"^(?:Dark |Light |Shining |Radiant |Detective |[A-Z][a-z]+'s )?{poke}(?![a-z])(?!.*&)", re.I)
-    ds = [d for d in days() if d >= cut]; gi = group_index(POKE); pids = {}
+    lcut = (date.fromisoformat(last) - timedelta(days=lookback)).isoformat()
+    rx = re.compile(rf"^(?:Dark |Light |Shining |Radiant |Detective |[A-Z][a-z]+'?s )?{poke}(?![a-z])(?!.*&)", re.I)
+    ds = [d for d in days() if d >= cut]; lds = [d for d in days() if d >= lcut]; gi = group_index(POKE); pids = {}
     for gid, g in gi.items():
         if re.search(GUIDE_SKIP, g["name"]): continue
         for pid, pr in prod(POKE, gid).items():
             if not pr["sealed"] and rx.search(pr["name"]) and not re.search(r"Oversized|Jumbo|Code Card", pr["fullname"]): pids[pid] = (g, pr)
-    best = {}
-    for d in reversed(ds):
+    best, count = {}, {}
+    for d in reversed(lds):
         for k, v in day(d).items():
             c, pid, sub = meta(k)
-            if c != POKE or pid not in pids or not v or "Reverse" in sub: continue
-            ed = "1st Edition" if sub.startswith("1st") else ""
-            if (pid, ed) not in best: best[(pid, ed, sub)] = best.get((pid, ed, sub)) or (k, v)
+            if c != POKE or pid not in pids or not v: continue
+            if "Reverse" in sub and not re.search(REVERSE_SETS, pids[pid][0]["name"]): continue
+            ed = "1st Edition" if sub.startswith("1st") else "Reverse" if "Reverse" in sub else ""
+            count[k] = count.get(k, 0) + 1
+            if (pid, ed, sub) not in best: best[(pid, ed, sub)] = (k, v, d)
     rows = {}
-    for (pid, ed, sub), (k, v) in best.items():
+    for (pid, ed, sub), (k, v, d) in best.items():
+        if count[k] < min_days: continue
         rk = (pid, ed)
         pref = 0 if "Holofoil" in sub else 1
         if rk in rows and rows[rk][0] <= pref: continue
-        rows[rk] = (pref, k, v, sub)
+        rows[rk] = (pref, k, v, sub, d)
     out = []
-    for (pid, ed), (_, k, v, sub) in rows.items():
+    for (pid, ed), (_, k, v, sub, d) in rows.items():
         g, pr = pids[pid]
         if v < min_price: continue
         out.append(dict(key=k, pid=pid, cat=POKE, name=clean(pr["fullname"]), set=set_name(g["name"]), year=g["publishedOn"][:4],
-                        num=pr["num"], rarity=pr["rarity"], img=pr["img"], price=round(v, 2), ed=ed))
+                        num=pr["num"], rarity=pr["rarity"], img=pr["img"], price=round(v, 2), ed=("1st Edition" if ed == "1st Edition" else ""),
+                        reverse=ed == "Reverse", sold=(None if d >= cut else d)))
     # 1st Edition rows: keep only when the photo shows the stamp and the price holds up
     # (steady over the window and above the unlimited copy; TCGplayer 1st Ed vintage data is thin).
-    unl = {c["pid"]: c["price"] for c in out if not c["ed"]}
+    unl = {c["pid"]: c["price"] for c in out if not c["ed"] and not c["reverse"]}
     def solid(c):
         if not c["ed"]: return True
         seen = sum(1 for d in ds if day(d).get(c["key"]))
@@ -330,6 +352,8 @@ def price_guide(poke, recent=30, cap=48, min_price=0.25):
     for c in out:
         if len(seen[(c["set"], re.sub(r"\s*\(\d+\)", "", c["name"]))]) > 1:
             if int(c["year"]) <= 2003 and re.search("Rare", c["rarity"] or ""): c["finish"] = "Holo" if "Holo" in (c["rarity"] or "") else "Non-Holo"
+    for c in out:
+        if c["reverse"]: c["finish"] = "Reverse Holo"
     global GUIDE_TOTAL; GUIDE_TOTAL = len(out)
     for c in out: c["set"] = re.sub(r"Promo Cards?$", "Promos", re.sub(r"^(SWSH|SM|XY|SV|BW|DP|HGSS|ME): ", "", c["set"]))
     out = sorted(out, key=lambda c: -c["price"])[:cap]

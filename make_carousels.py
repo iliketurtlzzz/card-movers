@@ -23,6 +23,9 @@ GUIDES = ["Umbreon", "Lugia", "Charizard", "Mewtwo"]
 def label(c):
     tags = [t for t in re.findall(r"\(([^)]*)\)", c["name"]) if not re.fullmatch(r"[A-Za-z]{0,3}\d+[a-z]?", t)]
     base = re.sub(r"\s*\([^)]*\)", "", c["name"]).strip()
+    base = re.sub(r"\bStar\b", "★", base)
+    tags += re.findall(r"\[([^\]]*)\]", base); base = re.sub(r"\s*\[[^\]]*\]", "", base)
+    base = re.sub(r"\s+-\s+\S+$", "", base)              # "Charizard - SWSH066" -> "Charizard" (number shown after)
     if c.get("finish"): tags.append(c["finish"])
     return base + (" · " + " · ".join(tags) if tags else "") + (f" · #{c['num'].split('/')[0]}" if c.get("num") else "")
 
@@ -36,8 +39,8 @@ def build(poke):
 def build_gold_stars():
     cards = concepts.gold_star_guide()
     D = dict(key="guide-gold-stars", poke="Gold Star", title="GOLD STARS", head="GOLD STAR PRICE GUIDE",
-             count=f"{len(cards)} ENGLISH GOLD STARS", asof=concepts.days()[-1], cards=cards, total=len(cards),
-             missing=concepts.GUIDE_MISSING, game="Pokémon")
+             count="ALL 27 ENGLISH GOLD STARS + 1 REPRINT", asof=concepts.GOLD_STAR_ASOF, cards=cards, total=len(cards),
+             src="UNGRADED EBAY SALES<br>PRICECHARTING", foot="Ungraded prices: average recent eBay sales, via PriceCharting, as of", game="Pokémon")
     (CON / f"{D['key']}.json").write_text(json.dumps(D, indent=1))
     return D
 
