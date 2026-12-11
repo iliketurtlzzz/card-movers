@@ -32,6 +32,30 @@
    "posted": false
   },
   {
+   "key": "guide-gold-stars",
+   "kind": "carousel",
+   "title": "Gold Star Card Price Guide",
+   "sub": "21 cards \u00b7 raw prices",
+   "game": "Pok\u00e9mon",
+   "template": "Carousel",
+   "accent": "#9D5CFF",
+   "cover": "carousels/guide-gold-stars/01.jpg",
+   "slides": [
+    "carousels/guide-gold-stars/01.jpg",
+    "carousels/guide-gold-stars/02.jpg",
+    "carousels/guide-gold-stars/03.jpg",
+    "carousels/guide-gold-stars/04.jpg",
+    "carousels/guide-gold-stars/05.jpg",
+    "carousels/guide-gold-stars/06.jpg",
+    "carousels/guide-gold-stars/07.jpg"
+   ],
+   "res": "4:5",
+   "mb": 5,
+   "dur": 0,
+   "caption": "The cost of collecting Gold Stars \u2b50\n\nA raw price guide to all 21 English Gold Star cards with a recent price, from $650 up to the $9,200 grail.\nNot shown, too few sales to price: Espeon, Kyogre, Mudkip, Rayquaza, Registeel, Umbreon.\n\nWhich one is your dream card? \ud83d\udc47\n\nRaw TCGplayer market prices as of 2026-12-08. Prices move fast: check before you buy or sell. Not financial advice.\n\n#pokemon #pokemoncards #pokemontcg #pokemoncollector #tcg #goldstar",
+   "posted": false
+  },
+  {
    "key": "guide-lugia",
    "kind": "carousel",
    "title": "Lugia Card Price Guide",

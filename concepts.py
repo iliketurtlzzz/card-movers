@@ -188,6 +188,29 @@ def gold_stars(n=12, recent=30):
                             short=re.sub(r"\s*\(?Delta Species\)?", "", nm).strip() + (" δ" if delta else ""), tag=re.sub(r"^EX ", "", g["name"])))
     return top_price(out, n)
 
+def gold_star_guide(lookback=365, recent=30):
+    """Every English Gold Star with a TCGplayer price in the last `lookback` days, cheapest -> grail.
+    Gold Stars trade rarely, so each card uses its latest recorded price; `sold` marks prices older than `recent` days."""
+    last = days()[-1]; cut = (date.fromisoformat(last) - timedelta(days=lookback)).isoformat()
+    fresh = (date.fromisoformat(last) - timedelta(days=recent)).isoformat()
+    gi = group_index(POKE); out = []; missing = []
+    for gid, g in gi.items():
+        if not re.search(r"^EX |^POP Series 5$", g["name"]): continue
+        for pid, pr in prod(POKE, gid).items():
+            if not re.search(r"\bStar\b", pr["name"]) or pr["rarity"] != "Ultra Rare": continue
+            key = f"{POKE}/{pid}/Holofoil"
+            pts = [(d, day(d).get(key)) for d in days() if d >= cut and day(d) and day(d).get(key)]
+            base = re.sub(r"\s*Star\b.*", "", pr["name"]).strip()
+            if len(pts) < 3: missing.append(base); continue      # 0-2 recorded days: too thin to quote (Registeel: $300 on 2 days)
+            d, v = pts[-1]
+            out.append(dict(key=key, pid=pid, cat=POKE, name=pr["name"], set=re.sub(r"^EX ", "", g["name"]), year=g["publishedOn"][:4],
+                            num=pr["num"], rarity=pr["rarity"], img=pr["img"], price=round(v, 2), ed="",
+                            label=f"{base} ★" + (" · Delta Species" if "Delta" in pr["name"] else "") + f" · #{pr['num'].split('/')[0]}",
+                            sold=(None if d >= fresh else d)))
+    global GUIDE_MISSING; GUIDE_MISSING = sorted(missing)
+    for c in out: localize(c)
+    return sorted(out, key=lambda c: c["price"])
+
 def build():
     C = {}
     allp = [c for c in candidates(POKE, min_price=15) if not re.search(r"Reverse|Staff|Prerelease|- (19|20)\d\d \(", c["name"])]

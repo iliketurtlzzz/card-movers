@@ -33,6 +33,14 @@ def build(poke):
     (CON / f"{D['key']}.json").write_text(json.dumps(D, indent=1))
     return D
 
+def build_gold_stars():
+    cards = concepts.gold_star_guide()
+    D = dict(key="guide-gold-stars", poke="Gold Star", title="GOLD STARS", head="GOLD STAR PRICE GUIDE",
+             count=f"{len(cards)} ENGLISH GOLD STARS", asof=concepts.days()[-1], cards=cards, total=len(cards),
+             missing=concepts.GUIDE_MISSING, game="Pokémon")
+    (CON / f"{D['key']}.json").write_text(json.dumps(D, indent=1))
+    return D
+
 def render(D, preview=False):
     f = SITE / f"_car-{D['key']}.html"; f.write_text(TPL.replace("__DATA__", json.dumps(D)))
     dest = WORK if preview else OUT / D["key"]
@@ -55,3 +63,5 @@ if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     for poke in [g for g in GUIDES if not args or g.lower() in [a.lower() for a in args]]:
         render(build(poke), preview="--preview" in sys.argv)
+    if not args or "gold-stars" in [a.lower() for a in args]:
+        render(build_gold_stars(), preview="--preview" in sys.argv)

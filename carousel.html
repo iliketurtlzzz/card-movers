@@ -40,6 +40,7 @@ html,body{width:1080px;height:1350px;background:#05060a;overflow:hidden}
 .cell .pr{margin-top:14px;font:400 60px/1 Anton;letter-spacing:.01em}
 .cell .pr small{font:800 20px/1 Inter;letter-spacing:.14em;color:var(--mute);margin-right:12px;vertical-align:14px}
 .cell .pr span{color:var(--lime);text-shadow:0 0 30px rgba(198,244,50,.3)}
+.cell .nm em{font-style:normal;color:#fff}
 .cell.top .pr span{color:#fff;text-shadow:0 0 30px rgba(157,92,255,.8)}
 .gs .ft{position:absolute;left:70px;right:70px;top:1306px;text-align:center;font:600 14px/1.3 Inter;color:rgba(255,255,255,.38)}
 </style></head><body><div id="S"></div>
@@ -51,18 +52,18 @@ const C=D.cards,N=C.length,PAGES=Math.ceil(N/4),TOTAL=PAGES+1;
 const bg=img=>`<div class="bgimg" style="background-image:url('${img}')"></div><div class="g1"></div><div class="g2"></div><div class="grid"></div><div class="vign"></div>`;
 const CD=(c,st="")=>`<div class="cd" style="${st}"><img src="${c.imgl}"><div class="sh"></div></div>`;
 function cover(){
-  const top=C.slice(-3).reverse(),nm=D.poke.toUpperCase(),cls=nm.length>9?"sm":nm.length>7?"md":"";
+  const top=C.slice(-3).reverse(),nm=(D.title||D.poke).toUpperCase(),cls=nm.length>9?"sm":nm.length>7?"md":"";
   const pos=[["left:305px;top:470px;width:470px;height:656px;z-index:3",""],["left:70px;top:560px;width:360px;height:502px;transform:rotate(-11deg)",""],["left:650px;top:560px;width:360px;height:502px;transform:rotate(11deg)",""]];
-  return `<div class="s cv">${bg(top[0].imgl)}<div class="kick"><b></b>${D.total>N?`TOP ${N} OF ${D.total} ENGLISH PRINTINGS`:`${N} ENGLISH PRINTINGS`}</div>
+  return `<div class="s cv">${bg(top[0].imgl)}<div class="kick"><b></b>${D.count||(D.total>N?`TOP ${N} OF ${D.total} ENGLISH PRINTINGS`:`${N} ENGLISH PRINTINGS`)}</div>
    <h1 class="disp chrome ${cls}">${nm}</h1><h2 class="disp">CARD PRICE GUIDE</h2>
    ${top.map((c,i)=>CD(c,pos[i][0])).join("")}
    <div class="range">FROM <span>${money(C[0].price)}</span> TO <span>${money(C[N-1].price)}</span></div>
    <div class="foot"><div class="src">RAW TCGPLAYER PRICES<br>${asof}</div><div class="sw">SWIPE →</div></div></div>`;}
 function page(k){
-  const cs=C.slice(k*4,k*4+4),xs=[70,560],ys=[100,712];
-  return `<div class="s gs">${bg(cs[cs.length-1].imgl)}<div class="hd"><div class="t"><b></b>${D.poke.toUpperCase()} PRICE GUIDE</div><div class="n">${String(k+2).padStart(2,"0")} / ${String(TOTAL).padStart(2,"0")}</div></div>
+  const cs=C.slice(k*4,k*4+4),xs=cs.length==1?[315]:[70,560],ys=cs.length==1?[300]:[100,712];
+  return `<div class="s gs">${bg(cs[cs.length-1].imgl)}<div class="hd"><div class="t"><b></b>${D.head||D.poke.toUpperCase()+" PRICE GUIDE"}</div><div class="n">${String(k+2).padStart(2,"0")} / ${String(TOTAL).padStart(2,"0")}</div></div>
    ${cs.map((c,i)=>`<div class="cell ${k*4+i===N-1?"top":""}" style="left:${xs[i%2]}px;top:${ys[Math.floor(i/2)]}px">
-     <div class="st">${c.set} <i>· ${c.year}</i>${c.ed?`<span class="ed">1ST ED</span>`:""}</div><div class="nm">${c.label}</div>
+     <div class="st">${c.set} <i>· ${c.year}</i>${c.ed?`<span class="ed">1ST ED</span>`:""}</div><div class="nm">${c.label}${c.sold?` · <em>last sold ${new Date(c.sold+"T12:00:00").toLocaleDateString("en-US",{month:"short",year:"numeric"})}</em>`:""}</div>
      ${CD(c)}<div class="pr"><small>RAW</small><span>${money(c.price)}</span></div></div>`).join("")}
    <div class="ft">Raw TCGplayer market prices as of ${asof}. Not affiliated with Nintendo or The Pokémon Company.</div></div>`;}
 window.TOTAL=TOTAL;
