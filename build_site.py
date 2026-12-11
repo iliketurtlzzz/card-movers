@@ -13,6 +13,7 @@ TPL = {"split": "Split Chart", "terminal": "Ticker Terminal", "hero": "Hero Stam
 ORDER = ["gold-stars", "set-base", "set-neo-genesis", "set-evolutions", "set-hidden-fates", "set-evolving-skies", "set-surging-sparks", "set-delta-reign",
          "prismatic-top10", "chaos-rising-day1", "destined-rivals", "poke-drops", "mewtwo-movers", "one-piece-movers", "dbz-fusion-movers", "magic-movers"]
 POSTED = {"poke-gainers", "151-movers", "gengar-movers", "marvel-movers", "set-base", "set-neo-genesis", "guide-charizard"}   # already posted: shown in the hub's "Already posted" section at the bottom
+from captions import CAPTIONS
 TAGS = {"Pokémon": "#pokemon #pokemoncards #pokemontcg #pokemoncollector #tcg",
         "One Piece": "#onepiece #onepiecetcg #onepiececardgame #optcg #tcg",
         "Magic": "#mtg #magicthegathering #mtgfinance #mtgcommunity #tcg",
@@ -33,6 +34,16 @@ def money(v): return f"${v:,.0f}" if v >= 100 else f"${v:,.2f}"
 
 def title(D):
     return f"{D['setname'].title()}: Top 12 Most Expensive" if D["tpl"] == "top12" else " ".join(D["hook"]).title()
+
+def final_caption(k, D, extra_tags="", lo=None, hi=None):
+    """Hand-written caption from captions.py when there is one, else the short default. Hashtags appended."""
+    tags = " ".join(TAGS.get(D["game"], "#tcg").split()[:4] + extra_tags.split())
+    if k in CAPTIONS:
+        txt = CAPTIONS[k].format(lo=lo, hi=hi) if lo is not None else CAPTIONS[k]
+    else:
+        cs = D["cards"]; top = max(cs, key=lambda c: c["price"])
+        txt = f"{title(D)} 📈\n\nTop card: {top.get('short', top['name'])} at {money(top['price'])}.\n\n{' '.join(D.get('end', ['WHICH ONE', 'IS YOUR', 'GRAIL?'])).capitalize()} 👇"
+    return txt + "\n\n" + tags
 
 def caption(D):
     head = title(D)
@@ -65,7 +76,7 @@ for k in ORDER + sorted(p.stem for p in CON.glob("*.json") if p.stem not in ORDE
     (DOCS if k in POSTED else ARCH).joinpath("reels", v.name).unlink(missing_ok=True)
     shutil.copy2(REELS / f"{k}-cover.jpg", DOCS / "reels" / f"{k}-cover.jpg")
     posts.append(dict(key=k, title=title(D), sub=D["sub"], game=D["game"], template=TPL[D["tpl"]],
-                      accent=D["accent"], video=(f"../card-movers-posted/reels/{k}.mp4" if k in POSTED else f"reels/{k}.mp4"), res=res(v), mb=round(v.stat().st_size / 1048576), cover=f"reels/{k}-cover.jpg", dur=dur(v), caption=caption(D), posted=k in POSTED))
+                      accent=D["accent"], video=(f"../card-movers-posted/reels/{k}.mp4" if k in POSTED else f"reels/{k}.mp4"), res=res(v), mb=round(v.stat().st_size / 1048576), cover=f"reels/{k}-cover.jpg", dur=dur(v), caption=final_caption(k, D), posted=k in POSTED))
 # price-guide carousels (make_carousels.py): 4:5 JPEG slides, newest first
 CARS = R / "site" / "carousels"; CCON = R / "data" / "carousels"
 EMO = {"Gold Star": "⭐", "Umbreon": "🌙", "Lugia": "🌊", "Charizard": "🔥", "Mewtwo": "🧬"}
@@ -95,7 +106,8 @@ for f in sorted(CCON.glob("*.json")):
             TAGS["Pokémon"] + f" #{D['poke'].lower().replace(' ', '')}"])
     cars.append(dict(key=k, kind="carousel", title=f"{D['poke']} Card Price Guide", sub=f"{n} {'cards' if D.get('count') else 'printings'} · {'eBay prices' if D.get('src') else 'raw prices'}", game=D["game"],
         template="Carousel", accent="#9D5CFF", cover=f"carousels/{k}/{sl[0].name}", slides=[f"carousels/{k}/{x.name}" for x in sl],
-        res="4:5", mb=round(sum(x.stat().st_size for x in sl) / 1048576), dur=0, caption=cap, posted=k in POSTED))
+        res="4:5", mb=round(sum(x.stat().st_size for x in sl) / 1048576), dur=0,
+        caption=final_caption(k, D, '#goldstar' if k == 'guide-gold-stars' else '#' + D['poke'].lower().replace(' ', ''), m(cs[0]['price']), m(cs[-1]['price'])), posted=k in POSTED))
 posts = cars + posts
 posts.sort(key=lambda p: p["posted"])
 (DOCS / "data" / "posts.json").write_text(json.dumps(dict(asof=asof, posts=posts), indent=1))

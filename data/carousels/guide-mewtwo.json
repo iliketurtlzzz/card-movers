@@ -790,6 +790,23 @@
    "label": "Rocket's Mewtwo ex \u00b7 #99"
   },
   {
+   "key": "3/87427/Holofoil",
+   "pid": 87427,
+   "cat": "3",
+   "name": "Mewtwo Star",
+   "set": "EX Holon Phantoms",
+   "year": "2006",
+   "num": "103/110",
+   "rarity": "Ultra Rare",
+   "img": "https://tcgplayer-cdn.tcgplayer.com/product/87427_in_1000x1000.jpg",
+   "price": 2861.77,
+   "ed": "",
+   "reverse": false,
+   "sold": null,
+   "imgl": "img/3-87427.jpg",
+   "label": "Mewtwo \u2605 \u00b7 #103"
+  },
+  {
    "key": "3/87419/Reverse Holofoil",
    "pid": 87419,
    "cat": "3",
@@ -806,23 +823,6 @@
    "finish": "Reverse Holo",
    "imgl": "img/3-87419.jpg",
    "label": "Mewtwo \u00b7 Reverse Holo \u00b7 #029"
-  },
-  {
-   "key": "3/87427/Holofoil",
-   "pid": 87427,
-   "cat": "3",
-   "name": "Mewtwo Star",
-   "set": "EX Holon Phantoms",
-   "year": "2006",
-   "num": "103/110",
-   "rarity": "Ultra Rare",
-   "img": "https://tcgplayer-cdn.tcgplayer.com/product/87427_in_1000x1000.jpg",
-   "price": 9200.0,
-   "ed": "",
-   "reverse": false,
-   "sold": null,
-   "imgl": "img/3-87427.jpg",
-   "label": "Mewtwo \u2605 \u00b7 #103"
   }
  ],
  "total": 87,

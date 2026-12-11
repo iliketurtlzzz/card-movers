@@ -388,6 +388,22 @@ def price_guide(poke, recent=30, cap=48, min_price=0.25, lookback=365, min_days=
             if int(c["year"]) <= 2003 and re.search("Rare", c["rarity"] or ""): c["finish"] = "Holo" if "Holo" in (c["rarity"] or "") else "Non-Holo"
     for c in out:
         if c["reverse"]: c["finish"] = "Reverse Holo"
+    # Gold Stars: TCGplayer data is too thin, so use the PriceCharting price (as the Gold Star posts do)
+    # and add any Gold Star the TCGplayer window missed (e.g. POP 5 Umbreon Star).
+    have = {c["pid"] for c in out}
+    for gid, g in gi.items():
+        if not re.search(r"^EX |^POP Series 5$", g["name"]): continue
+        for pid, pr in prod(POKE, gid).items():
+            base = re.sub(r"\s*Star\b.*", "", pr["name"]).strip()
+            if pr["rarity"] == "Ultra Rare" and re.search(r"\bStar\b", pr["name"]) and base.lower() == poke.lower() and pid not in have:
+                out.append(dict(key=f"{POKE}/{pid}/Holofoil", pid=pid, cat=POKE, name=clean(pr["fullname"]), set=set_name(g["name"]),
+                                year=("2007" if g["name"] == "POP Series 5" else g["publishedOn"][:4]), num=pr["num"], rarity=pr["rarity"],
+                                img=pr["img"], price=0, ed="", reverse=False, sold=None))
+    for c in out:
+        base = re.sub(r"\s*Star\b.*", "", c["name"]).strip()
+        if re.search(r"\bStar\b", c["name"]) and c["rarity"] == "Ultra Rare" and base in GOLD_STAR_PC:
+            c["price"], c["sold"] = GOLD_STAR_PC[base], None
+            if "POP" in c["set"]: c["year"] = "2007"
     global GUIDE_TOTAL; GUIDE_TOTAL = len(out)
     for c in out: c["set"] = re.sub(r"Promo Cards?$", "Promos", re.sub(r"^(SWSH|SM|XY|SV|BW|DP|HGSS|ME): ", "", c["set"]))
     out = sorted(out, key=lambda c: -c["price"])[:cap]
