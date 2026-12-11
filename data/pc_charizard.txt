@@ -1,0 +1,64 @@
+# PriceCharting ungraded prices (avg recent eBay sales), English Charizard cards, read 2026-12-11.
+# set | number | variant | price      (variant: blank, 1st, Shadowless, RH, Holo, Staff, Prerelease, Prerelease Staff)
+# Left out on purpose: Japanese/Chinese cards, sealed product (UPC, boxes, tins, Jumbo), Poncho Pikachu,
+# stamp variants TCGplayer has no picture of (Prize Pack, Play, Cosmos/Cracked Ice, Nationals), tag teams (&).
+Dragon Frontiers|100|Gold Star|4992.45
+Skyridge|146||4973.44
+Base Set|4|1st|4500.00
+Neo Destiny|107|1st|3750.00
+Legendary Collection|3|RH|1827.88
+Skyridge|146|RH|1604.78
+Evolutions|11|Prerelease Staff|1500.00
+Neo Destiny|107||1401.25
+Base Set|4|Shadowless|1122.16
+Gym Challenge|2|1st|782.35
+Promo|SM158|Staff|710.00
+Dragon|100||648.00
+Plasma Storm|136||635.88
+Team Rocket|4|1st|600.00
+Evolutions|11|Prerelease|564.48
+Fire Red & Leaf Green|105||537.97
+Phantasmal Flames|125||526.86
+Hidden Fates|SV49||516.74
+Promo|SWSH066|Staff|504.75
+Crystal Guardians|4|RH|499.99
+Stormfront|103||425.00
+Expedition|6||350.00
+Gym Challenge|2||340.63
+Base Set|4||328.40
+Burning Shadows|150||297.30
+Crystal Guardians|4||287.25
+Supreme Victors|143||281.42
+Scarlet & Violet 151|199||280.00
+Expedition|6|RH|277.78
+Legendary Collection|3|Holo|257.97
+Expedition|39|RH|235.00
+Base Set 2|4||233.86
+Brilliant Stars|154||231.33
+Flashfire|108||217.96
+Power Keepers|6|RH|216.49
+Paldean Fates|234||212.12
+Ascended Heroes|294||202.09
+Team Rocket|4||196.25
+Phantasmal Flames|130||186.26
+Flashfire|100||175.91
+TCG Classic|3||172.50
+Champion's Path|79||171.91
+Promo|SWSH075||165.16
+Expedition|40|RH|162.81
+Expedition|39||156.21
+Power Keepers|6||153.79
+Flashfire|69||142.17
+30th Celebration|4||141.47
+Flashfire|107||138.44
+Team Rocket|21|1st|134.41
+Celebrations|4||125.00
+Promo|DP45||124.13
+Champion's Path|74||122.00
+Promo|XY121||118.96
+Secret Wonders|3||111.25
+Shining Fates|SV107||105.00
+Expedition|40||92.99
+Obsidian Flames|223||85.01
+Evolutions|101||83.80
+Secret Wonders|3|RH|82.15

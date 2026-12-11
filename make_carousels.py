@@ -29,10 +29,16 @@ def label(c):
     if c.get("finish"): tags.append(c["finish"])
     return base + (" · " + " · ".join(tags) if tags else "") + (f" · #{c['num'].split('/')[0]}" if c.get("num") else "")
 
+# guides priced from a PriceCharting table instead of TCGplayer (TCGplayer vintage data is too thin)
+PC_GUIDES = {"Charizard": ("pc_charizard.txt", r"^(?:Dark |Shining |Blaine'?s |Mega |M |Special Delivery )?Charizard(?![a-z])(?!.*&)")}
+
 def build(poke):
-    cards = concepts.price_guide(poke)
+    pc = PC_GUIDES.get(poke)
+    cards = concepts.pc_guide(*pc) if pc else concepts.price_guide(poke)
     for c in cards: c["label"] = label(c)
     D = dict(key=f"guide-{poke.lower()}", poke=poke, asof=concepts.days()[-1], cards=cards, total=concepts.GUIDE_TOTAL, game="Pokémon")
+    if pc: D.update(asof=concepts.PC_ASOF, count=f"THE {len(cards)} MOST VALUABLE ENGLISH CARDS", src="UNGRADED EBAY SALES<br>PRICECHARTING",
+                    foot="Ungraded prices: average recent eBay sales, via PriceCharting, as of")
     (CON / f"{D['key']}.json").write_text(json.dumps(D, indent=1))
     return D
 

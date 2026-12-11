@@ -219,6 +219,58 @@ def gold_star_guide():
     for c in out: localize(c)
     return sorted(out, key=lambda c: c["price"])
 
+PC_ASOF = "2026-12-11"
+# PriceCharting rows whose card TCGplayer files under another set (promos, prereleases): (set, number, variant) -> pid
+PC_PIDS = {("Evolutions", "11", "Prerelease"): 126022, ("Evolutions", "11", "Prerelease Staff"): 126023,
+           ("Promo", "SM158", "Staff"): 183967, ("Promo", "SWSH066", "Staff"): 224366, ("Promo", "SWSH075", ""): 282259,
+           ("Promo", "DP45", ""): 84202, ("Promo", "XY121", ""): 117267, ("TCG Classic", "3", ""): 527938,
+           ("30th Celebration", "4", ""): 714372, ("Celebrations", "4", ""): 250320, ("Base Set", "4", "1st"): 106999,
+           ("Base Set", "4", "Shadowless"): 106999, ("Base Set", "4", ""): 42382, ("Hidden Fates", "SV49", ""): 197780,
+           ("Shining Fates", "SV107", ""): 232496, ("Dragon", "100", ""): 84187}
+
+def pc_guide(file, poke_rx, cap=48):
+    """Price guide from a hand-copied PriceCharting table (data/<file>): ungraded prices, matched to
+    TCGplayer products for the card pictures. Rows with no TCGplayer match are reported and skipped."""
+    norm = lambda n: re.sub(r"[^a-z0-9]", "", re.sub(r"^(ME\d*|SV\d*|SWSH\d*|SM|XY)\s*[:-]\s*|^EX ", "", n).lower())
+    numk = lambda n: (re.match(r"[A-Z]*\d+", n.split("/")[0].lstrip("0") or "0") or [n])[0].lstrip("0")
+    rx = re.compile(poke_rx, re.I); cards = {}
+    for gid, g in group_index(POKE).items():
+        for pid, pr in prod(POKE, gid).items():
+            if not pr["sealed"] and rx.search(pr["name"]) and "Black Dot" not in pr["name"]:
+                cards.setdefault((norm(g["name"]), numk(pr["num"] or "")), []).append((pid, g, pr))
+    byp = {pid: (g, pr) for v in cards.values() for pid, g, pr in v}
+    out = []
+    for line in (R / "data" / file).read_text().splitlines():
+        if not line.strip() or line.startswith("#"): continue
+        st, num, var, price = [x.strip() for x in line.split("|")]
+        pid = PC_PIDS.get((st, num, var))
+        if not pid:
+            hit = cards.get((norm(st), numk(num)), [])
+            if len(hit) != 1: print(f"  ! no single TCGplayer match for {st} #{num} {var}: {[h[2]['name'] for h in hit]}"); continue
+            pid = hit[0][0]
+        g, pr = byp[pid]
+        c = dict(pid=pid, cat=POKE, name=clean(pr["fullname"]), set=set_name(g["name"]), year=g["publishedOn"][:4], num=pr["num"],
+                 rarity=pr["rarity"], img=pr["img"], price=float(price), ed="1st Edition" if var == "1st" else "", reverse=var == "RH")
+        if var in ("1st", "Shadowless"): c["set"] = "Base Set (Shadowless)" if pid == 106999 and var == "Shadowless" else c["set"]
+        if var == "1st" and pid == 106999: c["set"] = "Base Set"
+        if var in ("Staff", "Prerelease", "Prerelease Staff"): c["name"] = re.sub(r"\s*[-(\[].*$", "", c["name"]) + f" ({var})"
+        if var == "1st" and pid not in STAMPED: print(f"  ! 1st Edition row without a stamped scan, skipped: {c['name']}"); continue
+        out.append(c)
+    seen = {}     # label Holo / Non-Holo only where one set has both kinds of the same card (Dark Charizard 4 and 21)
+    key = lambda c: (c["set"], re.sub(r"\s*\(?\d+\)?$", "", re.sub(r"\s*\(\d+\)", "", c["name"])))
+    for c in out: seen.setdefault(key(c), set()).add(c["rarity"])
+    for c in out:
+        if len(seen[key(c)]) > 1 and int(c["year"]) <= 2003 and re.search("Rare", c["rarity"] or ""):
+            c["finish"] = "Holo" if "Holo" in (c["rarity"] or "") else "Non-Holo"
+        if c["reverse"]: c["finish"] = "Reverse Holo"
+    global GUIDE_TOTAL; GUIDE_TOTAL = len(out)
+    for c in out: c["set"] = re.sub(r"Promo Cards?$", "Promos", re.sub(r"^(ME\d*|SWSH\d*|SV\d*|SM|XY|BW|DP|HGSS)\s*[:-]\s*", "", c["set"]))
+    out = sorted(out, key=lambda c: -c["price"])[:cap]
+    for c in out:
+        localize(c)
+        if not c["ed"] and c["pid"] in STAMPED: unstamped(c)
+    return sorted(out, key=lambda c: c["price"])
+
 def build():
     C = {}
     allp = [c for c in candidates(POKE, min_price=15) if not re.search(r"Reverse|Staff|Prerelease|- (19|20)\d\d \(", c["name"])]

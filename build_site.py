@@ -83,12 +83,15 @@ for f in sorted(CCON.glob("*.json")):
             "Which one is your dream card? 👇", "",
             f"Ungraded prices: average recent eBay sales via PriceCharting, as of {D['asof']}. Prices move fast: check before you buy or sell. Not financial advice.", "",
             TAGS["Pokémon"] + " #goldstar #goldstarpokemon"])
-    else: cap = "\n".join([f"The cost of collecting {D['poke']}{'s' if D.get('count') else ''} {EMO.get(D['poke'], '✨')}", "",
-        f"A raw price guide to {'the ' + str(n) + ' most valuable of ' + str(tot) if tot > n else 'all ' + str(n)} English {D['poke']} {'cards with a recent price' if D.get('count') else 'printings'}, from {m(cs[0]['price'])} up to the {m(cs[-1]['price'])} grail.",
-        *([f"Not shown, too few sales to price: {', '.join(D['missing'])}.", ""] if D.get("missing") else []),
-        "Which one is your dream card? 👇", "",
-        f"Raw TCGplayer market prices as of {D['asof']}. Prices move fast: check before you buy or sell. Not financial advice.", "",
-        TAGS["Pokémon"] + f" #{D['poke'].lower().replace(' ', '')}"])
+    else:
+        pc = bool(D.get("src"))     # priced from PriceCharting (ungraded eBay sales) instead of TCGplayer
+        cap = "\n".join([f"The cost of collecting {D['poke']} {EMO.get(D['poke'], '✨')}", "",
+            (f"A price guide to the {n} most valuable English {D['poke']} cards, from {m(cs[0]['price'])} up to the {m(cs[-1]['price'])} grail." if pc else
+             f"A raw price guide to {'the ' + str(n) + ' most valuable of ' + str(tot) if tot > n else 'all ' + str(n)} English {D['poke']} printings, from {m(cs[0]['price'])} up to the {m(cs[-1]['price'])} grail."),
+            "Which one is your dream card? 👇", "",
+            (f"Ungraded prices: average recent eBay sales via PriceCharting, as of {D['asof']}." if pc else f"Raw TCGplayer market prices as of {D['asof']}.")
+            + " Prices move fast: check before you buy or sell. Not financial advice.", "",
+            TAGS["Pokémon"] + f" #{D['poke'].lower().replace(' ', '')}"])
     cars.append(dict(key=k, kind="carousel", title=f"{D['poke']} Card Price Guide", sub=f"{n} {'cards' if D.get('count') else 'printings'} · {'eBay prices' if D.get('src') else 'raw prices'}", game=D["game"],
         template="Carousel", accent="#9D5CFF", cover=f"carousels/{k}/{sl[0].name}", slides=[f"carousels/{k}/{x.name}" for x in sl],
         res="4:5", mb=round(sum(x.stat().st_size for x in sl) / 1048576), dur=0, caption=cap, posted=k in POSTED))
